@@ -11,7 +11,13 @@ object ScreenPePrefs {
     private const val KEY_UPI_ID = "upi_id"
     private const val KEY_SETUP_DONE = "setup_done"
     private const val KEY_MAPPED_KEYCODE = "mapped_keycode"
+    private const val KEY_SHOW_QR_KEYCODE = "show_qr_keycode"
+    private const val KEY_DRAFT_AMOUNT = "draft_amount"
+    private const val KEY_QR_AUTO_BACK_SECONDS = "qr_auto_back_seconds"
+    private const val KEY_HIDE_MODE = "hide_mode"
+    private const val KEY_MAPPER_ACTIVE = "mapper_active"
     const val NO_MAPPING = -1
+    const val DEFAULT_QR_AUTO_BACK_SECONDS = 30
 
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -31,6 +37,39 @@ object ScreenPePrefs {
     var Context.mappedKeyCode: Int
         get() = prefs(this).getInt(KEY_MAPPED_KEYCODE, NO_MAPPING)
         set(value) = prefs(this).edit().putInt(KEY_MAPPED_KEYCODE, value).apply()
+
+    /** The second taught button: pressing it shows the QR for the draft amount directly. */
+    var Context.showQrKeyCode: Int
+        get() = prefs(this).getInt(KEY_SHOW_QR_KEYCODE, NO_MAPPING)
+        set(value) = prefs(this).edit().putInt(KEY_SHOW_QR_KEYCODE, value).apply()
+
+    /**
+     * The amount currently being typed, stored as the raw input text
+     * (for example "250.50"). The Amount Pad and the Hide screen keep this
+     * updated on every key press, so the Show QR button can use it at any time.
+     */
+    var Context.draftAmount: String
+        get() = prefs(this).getString(KEY_DRAFT_AMOUNT, "") ?: ""
+        set(value) = prefs(this).edit().putString(KEY_DRAFT_AMOUNT, value).apply()
+
+    /** Seconds before the QR screen goes back on its own. 0 means never. */
+    var Context.qrAutoBackSeconds: Int
+        get() = prefs(this).getInt(KEY_QR_AUTO_BACK_SECONDS, DEFAULT_QR_AUTO_BACK_SECONDS)
+        set(value) = prefs(this).edit().putInt(KEY_QR_AUTO_BACK_SECONDS, value).apply()
+
+    /** Hide Mode: opening ScreenPe shows only the logo, no amount screen. */
+    var Context.hideMode: Boolean
+        get() = prefs(this).getBoolean(KEY_HIDE_MODE, false)
+        set(value) = prefs(this).edit().putBoolean(KEY_HIDE_MODE, value).apply()
+
+    /**
+     * True while the Remote Mapper is on screen. KeyMapperService stays quiet
+     * then, so a button press while teaching is captured by the Mapper instead
+     * of triggering the already-saved mapping.
+     */
+    var Context.mapperActive: Boolean
+        get() = prefs(this).getBoolean(KEY_MAPPER_ACTIVE, false)
+        set(value) = prefs(this).edit().putBoolean(KEY_MAPPER_ACTIVE, value).apply()
 
     /** Basic UPI ID check: local part, "@", and a handle, with no spaces. */
     fun isValidUpiId(value: String): Boolean {

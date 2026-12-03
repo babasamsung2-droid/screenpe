@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="56dp">
+        android:padding="40dp">
 
         <TextView
             style="@style/ScreenPeTitle"
@@ -19,7 +19,7 @@
             android:text="Settings" />
 
         <LinearLayout
-            android:layout_width="820dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
             android:orientation="vertical">
@@ -88,7 +88,7 @@
                 android:layout_marginTop="30dp"
                 android:background="@drawable/bg_button"
                 android:focusable="true"
-                android:text="Remote Mapper — Choose Your ScreenPe Button"
+                android:text="Remote Mapper — Choose Your Remote Buttons"
                 android:textColor="@color/screenpe_text_primary"
                 android:textSize="26sp" />
 
@@ -116,7 +116,45 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="To make your chosen remote button work from anywhere: open Accessibility Settings, go to Installed Services, select “ScreenPe Button Listener” and turn it On. You only do this once. If your TV stops listening after a restart, turn it Off and On again there." />
+                android:text="To make your chosen remote buttons work from anywhere: open Accessibility Settings, go to Installed Services, select “ScreenPe Button Listener” and turn it On. You only do this once. If your TV stops listening after a restart, turn it Off and On again there." />
+
+            <Button
+                android:id="@+id/settingsHideModeButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:background="@drawable/bg_button"
+                android:focusable="true"
+                android:text="Hide Mode: Off"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="26sp" />
+
+            <TextView
+                style="@style/ScreenPeSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="When Hide Mode is On, opening ScreenPe shows only the ScreenPe logo — no amount screen. Type the amount on your remote, then press your Show QR button to show the QR. On the logo screen, press the remote's Menu key to open Settings."
+                android:textSize="22sp" />
+
+            <Button
+                android:id="@+id/settingsQrTimerButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_button"
+                android:focusable="true"
+                android:text="QR Screen Auto-Back: 30 seconds"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="26sp" />
+
+            <TextView
+                style="@style/ScreenPeSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="The QR screen goes back on its own after this time. Pressing any key while the QR is showing restarts the timer. Press this button to change the time."
+                android:textSize="22sp" />
 
             <TextView
                 style="@style/ScreenPeTitle"

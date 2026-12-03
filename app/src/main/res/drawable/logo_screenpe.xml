@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ScreenPe logo: a rounded TV screen in deep navy with a white outline,
+     QR finder squares inside (white with amber accents) and an amber stand.
+     No text inside the vector, so it stays sharp at any size. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- TV body: deep navy, white outline -->
+    <path
+        android:fillColor="#0F2B46"
+        android:pathData="M48,32 h144 a24,24 0 0 1 24,24 v96 a24,24 0 0 1 -24,24 h-144 a24,24 0 0 1 -24,-24 v-96 a24,24 0 0 1 24,-24 z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6" />
+
+    <!-- QR finder square: top-left -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,62 h38 v38 h-38 z" />
+    <path
+        android:fillColor="#0F2B46"
+        android:pathData="M62,70 h22 v22 h-22 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M69,77 h8 v8 h-8 z" />
+
+    <!-- QR finder square: top-right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M148,62 h38 v38 h-38 z" />
+    <path
+        android:fillColor="#0F2B46"
+        android:pathData="M156,70 h22 v22 h-22 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M163,77 h8 v8 h-8 z" />
+
+    <!-- QR finder square: bottom-left -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,112 h38 v38 h-38 z" />
+    <path
+        android:fillColor="#0F2B46"
+        android:pathData="M62,120 h22 v22 h-22 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M69,127 h8 v8 h-8 z" />
+
+    <!-- QR data dots: bottom-right, amber and white -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M148,112 h16 v16 h-16 z M172,136 h14 v14 h-14 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M172,112 h10 v10 h-10 z M148,136 h10 v10 h-10 z" />
+
+    <!-- Stand: amber neck and base -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M110,176 h20 v12 h-20 z M82,192 h76 v9 h-76 z" />
+</vector>

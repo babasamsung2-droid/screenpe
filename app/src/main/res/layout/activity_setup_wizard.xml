@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="56dp">
+        android:padding="40dp">
 
         <TextView
             style="@style/ScreenPeTitle"
@@ -38,7 +38,7 @@
         <!-- Step 1: Shop name -->
         <LinearLayout
             android:id="@+id/stepShop"
-            android:layout_width="760dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:orientation="vertical">
@@ -88,7 +88,7 @@
         <!-- Step 2: UPI ID -->
         <LinearLayout
             android:id="@+id/stepUpi"
-            android:layout_width="760dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:orientation="vertical"
@@ -157,7 +157,7 @@
         <!-- Step 3: Confirm + test QR -->
         <LinearLayout
             android:id="@+id/stepConfirm"
-            android:layout_width="900dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:orientation="horizontal"

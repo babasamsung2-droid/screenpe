@@ -3,5 +3,5 @@
     <string name="app_name">ScreenPe</string>
     <string name="tagline">Big Screen. Bada QR. Simple Payment.</string>
     <string name="accessibility_service_label">ScreenPe Button Listener</string>
-    <string name="accessibility_service_description">Opens ScreenPe when you press the remote button you selected in the Remote Mapper. It does not read your screen or collect any data.</string>
+    <string name="accessibility_service_description">Opens ScreenPe, or shows your payment QR directly, when you press the remote buttons you selected in the Remote Mapper. It does not read your screen or collect any data.</string>
 </resources>

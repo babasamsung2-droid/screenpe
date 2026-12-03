@@ -7,7 +7,9 @@ import android.view.KeyEvent
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import `in`.screenpe.app.ScreenPePrefs.draftAmount
 import `in`.screenpe.app.ScreenPePrefs.shopName
+import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
 
 /**
  * Home screen: big calculator-style amount pad.
@@ -84,6 +86,16 @@ class AmountPadActivity : Activity() {
                 // focused button, so only the numpad Enter needs handling here.
                 showQr(); return true
             }
+            else -> {
+                // Fallback for when the Button Listener is off in
+                // Accessibility Settings: the Show QR button press then
+                // reaches this screen directly. (When the listener is on, it
+                // consumes the press and opens the QR from the draft amount,
+                // which this screen keeps updated — same result.)
+                if (keyCode == showQrKeyCode && showQrKeyCode != ScreenPePrefs.NO_MAPPING) {
+                    showQr(); return true
+                }
+            }
         }
         return super.onKeyDown(keyCode, event)
     }
@@ -121,6 +133,9 @@ class AmountPadActivity : Activity() {
 
     private fun updateDisplay() {
         amountDisplay.text = if (input.isEmpty()) "₹0" else "₹$input"
+        // Keep the draft amount in step on every change, so the Show QR
+        // remote button can show the QR for this amount at any moment.
+        draftAmount = input
     }
 
     private fun hideError() {

@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder TV home-screen banner (320x180 recommended).
-     Replace this drawable with a real 320x180 PNG named banner.png before
-     publishing (and delete this file) for a polished Play Store listing. -->
+<!-- TV home-screen banner (320x180 proportions): solid deep-navy
+     background with the ScreenPe logo centered. Drawable XML only. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#1F6FEB" />
+            <solid android:color="#0F2B46" />
         </shape>
     </item>
-    <item>
-        <shape android:shape="rectangle">
-            <solid android:color="#16233C" />
-            <corners android:radius="8dp" />
-            <padding android:left="24dp" android:top="24dp" android:right="24dp" android:bottom="24dp" />
-        </shape>
-    </item>
+    <item
+        android:width="150dp"
+        android:height="150dp"
+        android:drawable="@drawable/logo_screenpe"
+        android:gravity="center" />
 </layer-list>

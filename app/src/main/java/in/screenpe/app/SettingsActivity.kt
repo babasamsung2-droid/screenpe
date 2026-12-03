@@ -8,18 +8,31 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import `in`.screenpe.app.ScreenPePrefs.hideMode
 import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
+import `in`.screenpe.app.ScreenPePrefs.qrAutoBackSeconds
 import `in`.screenpe.app.ScreenPePrefs.shopName
+import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
 import `in`.screenpe.app.ScreenPePrefs.upiId
 
-/** Change shop name / UPI ID, open the Remote Mapper, open Accessibility Settings, About. */
+/**
+ * Change shop name / UPI ID, open the Remote Mapper, open Accessibility
+ * Settings, set Hide Mode and the QR auto-back time, About.
+ */
 class SettingsActivity : Activity() {
+
+    companion object {
+        /** Choices for the QR auto-back button, in cycle order. 0 = Never. */
+        private val QR_TIMER_CHOICES = intArrayOf(15, 30, 60, 0)
+    }
 
     private lateinit var shopNameInput: EditText
     private lateinit var upiIdInput: EditText
     private lateinit var errorView: TextView
     private lateinit var savedView: TextView
     private lateinit var mappedView: TextView
+    private lateinit var hideModeButton: Button
+    private lateinit var qrTimerButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +47,9 @@ class SettingsActivity : Activity() {
         shopNameInput.setText(shopName)
         upiIdInput.setText(upiId)
 
+        hideModeButton = findViewById(R.id.settingsHideModeButton)
+        qrTimerButton = findViewById(R.id.settingsQrTimerButton)
+
         findViewById<Button>(R.id.settingsSaveButton).setOnClickListener { save() }
         findViewById<Button>(R.id.settingsMapperButton).setOnClickListener {
             startActivity(Intent(this, RemoteMapperActivity::class.java))
@@ -41,14 +57,43 @@ class SettingsActivity : Activity() {
         findViewById<Button>(R.id.settingsAccessibilityButton).setOnClickListener {
             openAccessibilitySettings()
         }
+        hideModeButton.setOnClickListener {
+            hideMode = !hideMode
+            refreshOptionButtons()
+        }
+        qrTimerButton.setOnClickListener {
+            val current = QR_TIMER_CHOICES.indexOf(qrAutoBackSeconds)
+            val next = QR_TIMER_CHOICES[(current + 1) % QR_TIMER_CHOICES.size]
+            qrAutoBackSeconds = next
+            refreshOptionButtons()
+        }
+        refreshOptionButtons()
     }
 
     override fun onResume() {
         super.onResume()
-        mappedView.text = if (mappedKeyCode == ScreenPePrefs.NO_MAPPING) {
-            "Your ScreenPe button: not set yet. Use the Remote Mapper above to choose one."
+        mappedView.text = buildString {
+            append("Your Open Button: ")
+            append(
+                if (mappedKeyCode == ScreenPePrefs.NO_MAPPING) "not set yet"
+                else "${ScreenPePrefs.keyName(mappedKeyCode)} (code $mappedKeyCode)"
+            )
+            append("\nYour Show QR Button: ")
+            append(
+                if (showQrKeyCode == ScreenPePrefs.NO_MAPPING) "not set yet"
+                else "${ScreenPePrefs.keyName(showQrKeyCode)} (code $showQrKeyCode)"
+            )
+            append("\nUse the Remote Mapper above to teach or change them.")
+        }
+        refreshOptionButtons()
+    }
+
+    private fun refreshOptionButtons() {
+        hideModeButton.text = if (hideMode) "Hide Mode: On" else "Hide Mode: Off"
+        qrTimerButton.text = if (qrAutoBackSeconds <= 0) {
+            "QR Screen Auto-Back: Never"
         } else {
-            "Your ScreenPe button: ${ScreenPePrefs.keyName(mappedKeyCode)} (code $mappedKeyCode)"
+            "QR Screen Auto-Back: $qrAutoBackSeconds seconds"
         }
     }
 

@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="56dp">
+        android:padding="40dp">
 
         <TextView
             style="@style/ScreenPeTitle"
@@ -20,61 +20,71 @@
 
         <TextView
             style="@style/ScreenPeSubtitle"
-            android:layout_width="900dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="Choose one button on your remote that will open ScreenPe from anywhere — even while YouTube or channels are playing. A colour button, or any button you never use, works best." />
+            android:text="Teach ScreenPe two buttons on your remote: one to open ScreenPe from anywhere, and one to show the payment QR directly. The two buttons must be different. A colour button, or any button you never use, works best." />
 
+        <!-- ===== Open Button ===== -->
         <TextView
-            android:id="@+id/mapperCurrent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
-            android:textColor="@color/screenpe_text_primary"
-            android:textSize="28sp" />
-
-        <Button
-            android:id="@+id/teachButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:background="@drawable/bg_button"
-            android:focusable="true"
-            android:minWidth="420dp"
-            android:padding="18dp"
-            android:text="Teach Your Button"
+            android:layout_marginTop="32dp"
+            android:text="Open Button"
             android:textColor="@color/screenpe_accent"
-            android:textSize="34sp"
+            android:textSize="30sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/mapperStatus"
-            android:layout_width="900dp"
+            android:id="@+id/mapperOpenCurrent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center"
+            android:layout_marginTop="10dp"
             android:textColor="@color/screenpe_text_primary"
-            android:textSize="28sp" />
+            android:textSize="26sp" />
+
+        <Button
+            android:id="@+id/teachOpenButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:minWidth="420dp"
+            android:padding="16dp"
+            android:text="Teach Open Button"
+            android:textColor="@color/screenpe_accent"
+            android:textSize="32sp"
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/mapperWarning"
-            android:layout_width="900dp"
+            android:id="@+id/mapperOpenStatus"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="26sp" />
+
+        <TextView
+            android:id="@+id/mapperOpenWarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:gravity="center"
             android:textColor="@color/screenpe_error"
-            android:textSize="24sp"
+            android:textSize="23sp"
             android:visibility="gone" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:orientation="horizontal">
 
             <Button
-                android:id="@+id/mapperSaveButton"
+                android:id="@+id/mapperSaveOpenButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_button"
@@ -86,7 +96,7 @@
                 android:textSize="28sp" />
 
             <Button
-                android:id="@+id/mapperClearButton"
+                android:id="@+id/mapperClearOpenButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -98,11 +108,103 @@
                 android:textSize="28sp" />
         </LinearLayout>
 
+        <!-- ===== Show QR Button ===== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="44dp"
+            android:text="Show QR Button"
+            android:textColor="@color/screenpe_accent"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/ScreenPeSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Type an amount first, then press this button — the QR opens directly, without opening the amount screen."
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/mapperQrCurrent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="26sp" />
+
+        <Button
+            android:id="@+id/teachQrButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:minWidth="420dp"
+            android:padding="16dp"
+            android:text="Teach Show QR Button"
+            android:textColor="@color/screenpe_accent"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/mapperQrStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="26sp" />
+
+        <TextView
+            android:id="@+id/mapperQrWarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textColor="@color/screenpe_error"
+            android:textSize="23sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/mapperSaveQrButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_button"
+                android:enabled="false"
+                android:focusable="true"
+                android:minWidth="260dp"
+                android:text="Save Button"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="28sp" />
+
+            <Button
+                android:id="@+id/mapperClearQrButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:background="@drawable/bg_button"
+                android:focusable="true"
+                android:minWidth="260dp"
+                android:text="Clear Mapping"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <!-- ===== Listener ===== -->
         <Button
             android:id="@+id/mapperAccessibilityButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="44dp"
             android:background="@drawable/bg_button"
             android:focusable="true"
             android:minWidth="460dp"
@@ -112,10 +214,10 @@
 
         <TextView
             style="@style/ScreenPeSubtitle"
-            android:layout_width="900dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:gravity="center"
-            android:text="After saving your button, turn On “ScreenPe Button Listener” in Accessibility Settings → Installed Services. Without this one-time step, your button can only work while ScreenPe is already open." />
+            android:text="After saving your buttons, turn On “ScreenPe Button Listener” in Accessibility Settings → Installed Services. Without this one-time step, your buttons can only work while ScreenPe is already open." />
     </LinearLayout>
 </ScrollView>
