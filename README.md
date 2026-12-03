@@ -1,1 +1,151 @@
-IyBTY3JlZW5QZSDigJQgQW5kcm9pZCBUViBRUiBQYXkgQXBwCgoqKlNjcmVlblBlKiog4oCUICpCaWcgU2NyZWVuLiBCYWRhIFFSLiBTaW1wbGUgUGF5bWVudC4qCgrwn5OWICoqR3VpZGUgcGFnZToqKiBodHRwczovL2JhYmFzYW1zdW5nMi1kcm9pZC5naXRodWIuaW8vc2NyZWVucGUvIOKAlCB3aGF0IFNjcmVlblBlCmlzLCBob3cgaXQgd29ya3MsIGFuZCBzdGVwLWJ5LXN0ZXAgaW5zdGFsbGF0aW9uLCBzZXR1cCBhbmQgUmVtb3RlIE1hcHBlciBndWlkZXMuCgrwn5STICoqT3BlbiBzb3VyY2U6KiogU2NyZWVuUGUgaXMgZnJlZSBhbmQgb3BlbiBzb3VyY2UgdW5kZXIgdGhlCltNSVQgTGljZW5zZV0oTElDRU5TRSkg4oCUIENvcHlyaWdodCAoYykgMjAyNiBZYXNpciAoQWx0bWFzaCBHcmFwaGljcykuIFJlYWQgdGhlCmNvZGUsIGJ1aWxkIGl0IHlvdXJzZWxmLCBvciBjb250cmlidXRlIG9uIEdpdEh1Yi4KCkEgdmVyeSBzaW1wbGUsIHVuaXZlcnNhbCBBbmRyb2lkIFRWIC8gR29vZ2xlIFRWIGFwcCBmb3Igc2hvcHMuIFRoZSBzaG9wa2VlcGVyCnByZXNzZXMgb25lIGNob3NlbiBidXR0b24gb24gdGhlIFRWIHJlbW90ZSwgdHlwZXMgdGhlIGFtb3VudCwgcHJlc3NlcyBPSywgYW5kCmEgbGFyZ2UgVVBJIHBheW1lbnQgUVIgZm9yIGV4YWN0bHkgdGhhdCBhbW91bnQgYXBwZWFycyBmdWxsLXNjcmVlbiBvbiB0aGUgc2hvcApUVi4gVGhlIHJlc3Qgb2YgdGhlIHRpbWUgU2NyZWVuUGUgc3RheXMgaW4gdGhlIGJhY2tncm91bmQgYW5kIHRoZSBUViBkb2VzIGl0cwpub3JtYWwgd29yay4KCi0gUGFja2FnZTogYGluLnNjcmVlbnBlLmFwcGAKLSBtaW5TZGsgMjQgKEFuZHJvaWQgVFYgNy4wKSwgdGFyZ2V0U2RrIDM0Ci0gTmF0aXZlIEtvdGxpbiwgcGxhaW4gWE1MIFZpZXdzIChubyBDb21wb3NlKSwgWlhpbmcgY29yZSBmb3Igb2ZmbGluZSBRUiBnZW5lcmF0aW9uCi0gTm8gYWNjb3VudCwgbm8gc2VydmVyLCBubyBpbnRlcm5ldCBwZXJtaXNzaW9uIOKAlCBRUiBjb2RlcyBhcmUgZ2VuZXJhdGVkIG9uIHRoZSBUVgoKIyMgSG93IGl0IHdvcmtzCgoxLiAqKk9uZS10aW1lIFNldHVwIFdpemFyZCoqIChmaXJzdCBsYXVuY2gpOiBTaG9wIE5hbWUg4oaSIFVQSSBJRCDihpIgQ29uZmlybQogICBzY3JlZW4gd2l0aCBhIOKCuTEuMDAgdGVzdCBRUiDihpIgU2F2ZSAoc3RvcmVkIGluIFNoYXJlZFByZWZlcmVuY2VzKS4KMi4gKipBbW91bnQgUGFkKiogKGhvbWUgc2NyZWVuKTogYmlnIGNhbGN1bGF0b3Itc3R5bGUgcGFkLiBXb3JrcyB3aXRoIHRoZQogICByZW1vdGUncyBudW1iZXIga2V5cyBhbmQgd2l0aCB0aGUgb24tc2NyZWVuIEQtcGFkIHBhZC4gU3VwcG9ydHMgcnVwZWVzIGFuZAogICBwYWlzZSwgQ2xlYXIgYW5kIEJhY2tzcGFjZS4gQW1vdW50IHJhbmdlIOKCuTEgdG8g4oK5MSwwMCwwMDAuCjMuICoqUVIgU2NyZWVuKio6IGZ1bGwtc2NyZWVuLCB2ZXJ5IGxhcmdlIFFSIGJ1aWx0IG9mZmxpbmUgZnJvbQogICBgdXBpOi8vcGF5P3BhPTx1cGlJZD4mcG49PHNob3BOYW1lPiZhbT08YW1vdW50PiZjdT1JTlJgLCB3aXRoIHRoZSBhbW91bnQgYW5kCiAgIHNob3AgbmFtZSBpbiBsYXJnZSB0ZXh0LiBQcmVzc2luZyAqKkJhY2sqKiByZXR1cm5zIHRvIGEgY2xlYXJlZCBBbW91bnQgUGFkLgo0LiAqKlNldHRpbmdzKio6IGNoYW5nZSBTaG9wIE5hbWUsIGNoYW5nZSBVUEkgSUQsIFJlbW90ZSBNYXBwZXIsCiAgIEFjY2Vzc2liaWxpdHkgU2V0dGluZ3Mgc2hvcnRjdXQsIEFib3V0Lgo1LiAqKlJlbW90ZSBNYXBwZXIqKjogIlRlYWNoIFlvdXIgQnV0dG9uIiDigJQgcHJlc3MgYW55IHJlbW90ZSBidXR0b24gYW5kCiAgIFNjcmVlblBlIGxlYXJucyBpdHMgQW5kcm9pZCBrZXljb2RlIGFuZCBzYXZlcyBpdC4gQmVjYXVzZSB0aGUgY29kZSBpcwogICBsZWFybmVkLCBpdCB3b3JrcyB3aXRoIGFueSBicmFuZCdzIHJlbW90ZS4gQW4gYEFjY2Vzc2liaWxpdHlTZXJ2aWNlYAogICAoYEtleU1hcHBlclNlcnZpY2VgKSBsaXN0ZW5zIGZvciB0aGF0IGtleWNvZGUgc3lzdGVtLXdpZGUgYW5kIG9wZW5zCiAgIFNjcmVlblBlIHdoZW4gaXQgaXMgcHJlc3NlZC4KCiMjIE9wZW4gaW4gQW5kcm9pZCBTdHVkaW8KCjEuIEluc3RhbGwgQW5kcm9pZCBTdHVkaW8gKEhlZGdlaG9nIG9yIG5ld2VyKSB3aXRoIEFuZHJvaWQgU0RLIFBsYXRmb3JtIDM0CiAgIGFuZCBKREsgMTcgKGJ1bmRsZWQgd2l0aCBBbmRyb2lkIFN0dWRpbykuCjIuICoqRmlsZSDihpIgT3BlbioqIGFuZCBzZWxlY3QgdGhpcyBgU2NyZWVuUGVgIGZvbGRlci4KMy4gTGV0IEdyYWRsZSBzeW5jLiBUaGUgcHJvamVjdCB1c2VzIEFHUCA4LjUuMiwgS290bGluIDEuOS4yNCBhbmQKICAgR3JhZGxlIDguNyAoYGdyYWRsZS93cmFwcGVyL2dyYWRsZS13cmFwcGVyLnByb3BlcnRpZXNgKS4KICAgLSBOb3RlOiB0aGlzIHNvdXJjZSB3YXMgcHJlcGFyZWQgb24gYSBtYWNoaW5lIHdpdGhvdXQgYSBKYXZhL0FuZHJvaWQgU0RLLAogICAgIHNvIHRoZSBgZ3JhZGxlLXdyYXBwZXIuamFyYCBhbmQgdGhlIGBncmFkbGV3YCAvIGBncmFkbGV3LmJhdGAgc2NyaXB0cyBhcmUKICAgICBub3QgaW5jbHVkZWQuIEFuZHJvaWQgU3R1ZGlvIGdlbmVyYXRlcyB0aGVtIGF1dG9tYXRpY2FsbHkgb24gZmlyc3Qgc3luYzsKICAgICBmcm9tIGEgdGVybWluYWwgeW91IGNhbiBhbHNvIHJ1biBgZ3JhZGxlIHdyYXBwZXIgLS1ncmFkbGUtdmVyc2lvbiA4LjdgCiAgICAgb25jZSAod2l0aCBhbnkgbG9jYWwgR3JhZGxlIGluc3RhbGwpIHRvIGNyZWF0ZSB0aGVtLgo0LiBSdW4gb24gYW4gQW5kcm9pZCBUViBlbXVsYXRvciAoVFYgcHJvZmlsZSwgMTA4MHApIG9yIGEgcmVhbCBUViAoYmVsb3cpLgoKIyMgQnVpbGQgYW4gQVBLCgotICoqRGVidWcgQVBLKiogKGZvciB0ZXN0aW5nKTogQnVpbGQg4oaSIEJ1aWxkIEFwcCBCdW5kbGUocykgLyBBUEsocykg4oaSCiAgQnVpbGQgQVBLKHMpLiBPdXRwdXQ6IGBhcHAvYnVpbGQvb3V0cHV0cy9hcGsvZGVidWcvYXBwLWRlYnVnLmFwa2AKICAtIFRlcm1pbmFsOiBgLi9ncmFkbGV3IGFzc2VtYmxlRGVidWdgCi0gKipSZWxlYXNlIEFQSyoqIChmb3Igc2hhcmluZyAvIHB1Ymxpc2hpbmcpOiBmaXJzdCBjcmVhdGUgeW91ciBvd24gc2lnbmluZwogIGtleSAoQnVpbGQg4oaSIEdlbmVyYXRlIFNpZ25lZCBBcHAgQnVuZGxlIC8gQVBLIGluIEFuZHJvaWQgU3R1ZGlvLCBvcgogIGBrZXl0b29sYCksIGNvbmZpZ3VyZSBzaWduaW5nIGluIGBhcHAvYnVpbGQuZ3JhZGxlYCwgdGhlbiBCdWlsZCDihpIKICBHZW5lcmF0ZSBTaWduZWQgQXBwIEJ1bmRsZSAvIEFQSy4gT3V0cHV0OgogIGBhcHAvYnVpbGQvb3V0cHV0cy9hcGsvcmVsZWFzZS9gCiAgLSBUZXJtaW5hbDogYC4vZ3JhZGxldyBhc3NlbWJsZVJlbGVhc2VgCgojIyBJbnN0YWxsIG9uIGEgVFYKCioqT3B0aW9uIEEg4oCUIFVTQiAvIGZpbGUgbWFuYWdlcjoqKiBjb3B5IHRoZSBBUEsgdG8gYSBwZW4gZHJpdmUsIHBsdWcgaXQgaW50bwp0aGUgVFYsIG9wZW4gaXQgd2l0aCB0aGUgVFYncyBmaWxlIG1hbmFnZXIsIGFuZCBhbGxvdyAiSW5zdGFsbCB1bmtub3duIGFwcHMiCmZvciB0aGUgZmlsZSBtYW5hZ2VyIHdoZW4gQW5kcm9pZCBhc2tzLgoKKipPcHRpb24gQiDigJQgYWRiIChkZXZlbG9wZXIgbW9kZSk6KioKMS4gT24gdGhlIFRWOiBTZXR0aW5ncyDihpIgQWJvdXQg4oaSIHRhcCBCdWlsZCA3IHRpbWVzIHRvIGVuYWJsZSBEZXZlbG9wZXIKICAgb3B0aW9ucywgdGhlbiBlbmFibGUgVVNCIGRlYnVnZ2luZyAvIE5ldHdvcmsgZGVidWdnaW5nIGluIERldmVsb3BlciBvcHRpb25zLgoyLiBGcm9tIHlvdXIgY29tcHV0ZXIgb24gdGhlIHNhbWUgbmV0d29yazoKICAgYGBgCiAgIGFkYiBjb25uZWN0IDxUVi1JUC1BRERSRVNTPjo1NTU1CiAgIGFkYiBpbnN0YWxsIC1yIGFwcC1kZWJ1Zy5hcGsKICAgYGBgCjMuIFNjcmVlblBlIGFwcGVhcnMgb24gdGhlIFRWIGhvbWUgc2NyZWVuIChBcHBzIHJvdykgd2l0aCBpdHMgYmFubmVyLgoKIyMgT25lLXRpbWUgQWNjZXNzaWJpbGl0eSBwZXJtaXNzaW9uIChmb3IgdGhlIHJlbW90ZSBidXR0b24pCgpUaGUgbWFwcGVkIHJlbW90ZSBidXR0b24gY2FuIG9ubHkgb3BlbiBTY3JlZW5QZSBmcm9tIG90aGVyIGFwcHMgYWZ0ZXIgdGhpcwpvbmUtdGltZSBzdGVwIOKAlCBBbmRyb2lkIGRvZXMgbm90IGFsbG93IGFueSBhcHAgdG8gZW5hYmxlIGl0IGF1dG9tYXRpY2FsbHk6CgoxLiBJbiBTY3JlZW5QZTogKipTZXR0aW5ncyDihpIgUmVtb3RlIE1hcHBlciDihpIgVGVhY2ggWW91ciBCdXR0b24qKiwgcHJlc3MgeW91cgogICBjaG9zZW4gcmVtb3RlIGJ1dHRvbiwgdGhlbiAqKlNhdmUgQnV0dG9uKiouCjIuIEluIFNjcmVlblBlIFNldHRpbmdzIChvciB0aGUgUmVtb3RlIE1hcHBlciBzY3JlZW4pLCB0YXAKICAgKipPcGVuIEFjY2Vzc2liaWxpdHkgU2V0dGluZ3MqKi4KMy4gR28gdG8gKipJbnN0YWxsZWQgU2VydmljZXMqKiAob24gc29tZSBUVnM6ICJJbnN0YWxsZWQgYXBwcyIpLgo0LiBTZWxlY3QgKipTY3JlZW5QZSBCdXR0b24gTGlzdGVuZXIqKiBhbmQgdHVybiBpdCAqKk9uKio7IGNvbmZpcm0gdGhlCiAgIEFuZHJvaWQgd2FybmluZyBkaWFsb2cuCjUuIEdvIGJhY2sgdG8gdGhlIFRWIGhvbWUgc2NyZWVuIGFuZCB0ZXN0IHlvdXIgYnV0dG9uIOKAlCBTY3JlZW5QZSBzaG91bGQgb3Blbi4KCklmIHRoZSBidXR0b24gc3RvcHMgd29ya2luZyBhZnRlciB0aGUgVFYgcmVzdGFydHMgKHNvbWUgbWFudWZhY3R1cmVycyBzdG9wCmFjY2Vzc2liaWxpdHkgc2VydmljZXMgb24gcmVib290KSwgcmVwZWF0IHN0ZXBzIDLigJM0IGFuZCB0b2dnbGUgaXQgT2ZmIGFuZCBPbgpvbmNlLiBUaGUgc2VydmljZSBvbmx5IGxpc3RlbnMgZm9yIHlvdXIgb25lIGNob3NlbiBidXR0b247IGl0IGRvZXMgbm90IHJlYWQKc2NyZWVuIGNvbnRlbnQgYW5kIGNvbGxlY3RzIG5vIGRhdGEuCgojIyBLbm93biBsaW1pdGF0aW9ucyAocmVhZCBiZWZvcmUgcHVibGlzaGluZykKCi0gKipMb2NrZWQgYnV0dG9ucyBjYW5ub3QgYmUgcmVtYXBwZWQuKiogSG9tZSwgYW5kIHRoZSBOZXRmbGl4IC8gWW91VHViZSAvCiAgUHJpbWUgVmlkZW8gLyBBc3Npc3RhbnQgYnV0dG9ucyBvbiBtb3N0IHJlbW90ZXMsIGFyZSBjb250cm9sbGVkIGJ5IHRoZQogIHN5c3RlbSBvciBieSB2ZW5kb3ItcHJpdmlsZWdlZCBhcHBzLiBObyBub3JtYWwgYXBwIGNhbiB0YWtlIHRoZW0gb3ZlcgogIHdpdGhvdXQgcm9vdC4gVGhlIFJlbW90ZSBNYXBwZXIgZGV0ZWN0cyBIb21lIGFuZCBzaW1pbGFyIHN5c3RlbS92ZW5kb3Iga2V5cwogIGFuZCB3YXJucyB5b3UgdG8gcGljayBhbm90aGVyIGJ1dHRvbiAoYSBjb2xvdXIgYnV0dG9uIHdvcmtzIGJlc3QpLgotICoqU2Ftc3VuZyBUVnMgKFRpemVuKSBhbmQgTEcgVFZzICh3ZWJPUykgYXJlIG5vdCBzdXBwb3J0ZWQqKiDigJQgdGhleSBjYW5ub3QKICBydW4gQW5kcm9pZCBhcHBzIGF0IGFsbC4gU2NyZWVuUGUgd29ya3Mgb24gQW5kcm9pZCBUViAvIEdvb2dsZSBUViBkZXZpY2VzOgogIE1pLCBTb255LCBPbmVQbHVzLCBUQ0wsIFZ1LCBNb3Rvcm9sYSwgTm9raWEsIEFtYXpvbiBGaXJlIFRWIChGaXJlIE9TKSwgZXRjLgotICoqTm8gcGF5bWVudCBjb25maXJtYXRpb24uKiogU2NyZWVuUGUgb25seSAqZGlzcGxheXMqIGEgUVIuIEl0IGNhbm5vdCBrbm93CiAgd2hldGhlciB0aGUgY3VzdG9tZXIgYWN0dWFsbHkgcGFpZCDigJQgYWx3YXlzIGNvbmZpcm0gdGhlIHBheW1lbnQgb24geW91cgogIHBob25lIG9yIHNvdW5kYm94LCBhcyB5b3Ugbm9ybWFsbHkgZG8uIFNjcmVlblBlIG5ldmVyIHJlY2VpdmVzLCBob2xkcyBvcgogIHNlbmRzIG1vbmV5OyBwYXltZW50cyBnbyBkaXJlY3RseSBmcm9tIHRoZSBjdXN0b21lciB0byB5b3VyIFVQSSBJRC4KLSAqKkJhY2tncm91bmQgbGlzdGVuaW5nIGRlcGVuZHMgb24gdGhlIFRWIG1ha2VyLioqIFRoZSBhY2Nlc3NpYmlsaXR5CiAgbGlzdGVuZXIgaXMgdGhlIHN0YW5kYXJkIEFuZHJvaWQgd2F5IHRvIGhlYXIgYSByZW1vdGUgYnV0dG9uIHN5c3RlbS13aWRlLAogIGJ1dCBhIGZldyBtYW51ZmFjdHVyZXJzIGFnZ3Jlc3NpdmVseSBzdG9wIGJhY2tncm91bmQgc2VydmljZXMuIFRlc3Qgb24gdGhlCiAgdGFyZ2V0IFRWIG1vZGVsLgotICoqUGxheSBTdG9yZSBwdWJsaXNoaW5nKiogYWRkaXRpb25hbGx5IG5lZWRzOiBhICQyNSBvbmUtdGltZSBkZXZlbG9wZXIKICBhY2NvdW50LCBhIHJlYWwgMzIww5cxODAgYmFubmVyIFBORyAodGhlIGJ1bmRsZWQgYmFubmVyIGlzIGEgcGxhY2Vob2xkZXIKICBkcmF3YWJsZSksIGEgZGVzaWduZWQgbGF1bmNoZXIgaWNvbiAocGxhY2Vob2xkZXIgaW5jbHVkZWQpLCBhIHByaXZhY3kKICBwb2xpY3kgcGFnZSwgYW5kIGFuIEFjY2Vzc2liaWxpdHkgQVBJIGRlY2xhcmF0aW9uIOKAlCBHb29nbGUgbWF5IGFzayB3aHkgdGhlCiAgYXBwIHVzZXMgYW4gYWNjZXNzaWJpbGl0eSBzZXJ2aWNlLiBEaXJlY3QgQVBLIGRpc3RyaWJ1dGlvbiBpcyB0aGUgZmFsbGJhY2suCgojIyBQcm9qZWN0IHN0cnVjdHVyZQoKYGBgClNjcmVlblBlLwrilJzilIDilIAgYnVpbGQuZ3JhZGxlIC8gc2V0dGluZ3MuZ3JhZGxlIC8gZ3JhZGxlLnByb3BlcnRpZXMK4pSU4pSA4pSAIGFwcC8KICAgIOKUnOKUgOKUgCBidWlsZC5ncmFkbGUgICAgICAgICAgICAgICAgIChaWGluZyBjb3JlIDMuNS4zLCBTREsgbGV2ZWxzKQogICAg4pSU4pSA4pSAIHNyYy9tYWluLwogICAgICAgIOKUnOKUgOKUgCBBbmRyb2lkTWFuaWZlc3QueG1sICAgICAgKExlYW5iYWNrIGxhdW5jaGVyLCBUViBmZWF0dXJlcywgc2VydmljZSwgcmVjZWl2ZXIpCiAgICAgICAg4pSc4pSA4pSAIGphdmEvaW4vc2NyZWVucGUvYXBwLwogICAgICAgIOKUgiAgIOKUnOKUgOKUgCBNYWluQWN0aXZpdHkua3QgICAgICAgICAgKHJvdXRlczogc2V0dXAgd2l6YXJkIG9yIGFtb3VudCBwYWQpCiAgICAgICAg4pSCICAg4pSc4pSA4pSAIFNldHVwV2l6YXJkQWN0aXZpdHkua3QgICAoMy1zdGVwIGZpcnN0LWxhdW5jaCBzZXR1cCArIHRlc3QgUVIpCiAgICAgICAg4pSCICAg4pSc4pSA4pSAIEFtb3VudFBhZEFjdGl2aXR5Lmt0ICAgICAoY2FsY3VsYXRvciBwYWQsIHJlbW90ZSBudW1iZXIga2V5cykKICAgICAgICDilIIgICDilJzilIDilIAgUXJBY3Rpdml0eS5rdCAgICAgICAgICAgIChmdWxsLXNjcmVlbiBRUikKICAgICAgICDilIIgICDilJzilIDilIAgU2V0dGluZ3NBY3Rpdml0eS5rdAogICAgICAgIOKUgiAgIOKUnOKUgOKUgCBSZW1vdGVNYXBwZXJBY3Rpdml0eS5rdCAgKHRlYWNoLXlvdXItYnV0dG9uLCBrZXljb2RlIGNhcHR1cmUpCiAgICAgICAg4pSCICAg4pSc4pSA4pSAIEtleU1hcHBlclNlcnZpY2Uua3QgICAgICAoQWNjZXNzaWJpbGl0eVNlcnZpY2UsIG9uS2V5RXZlbnQpCiAgICAgICAg4pSCICAg4pSc4pSA4pSAIEJvb3RSZWNlaXZlci5rdCAgICAgICAgICAoaG9uZXN0IGJvb3Qgbm90ZSDigJQgc2VlIGl0cyBjb21tZW50cykKICAgICAgICDilIIgICDilJzilIDilIAgU2NyZWVuUGVQcmVmcy5rdCAgICAgICAgIChTaGFyZWRQcmVmZXJlbmNlcywgdmFsaWRhdGlvbiwga2V5IHdhcm5pbmdzKQogICAgICAgIOKUgiAgIOKUlOKUgOKUgCBRckhlbHBlci5rdCAgICAgICAgICAgICAgKFVQSSBVUkkgKyBaWGluZyBiaXRtYXAsIG9mZmxpbmUpCiAgICAgICAg4pSU4pSA4pSAIHJlcy8KICAgICAgICAgICAg4pSc4pSA4pSAIGxheW91dC8gIChzZXR1cCwgYW1vdW50IHBhZCwgUVIsIHNldHRpbmdzLCByZW1vdGUgbWFwcGVyKQogICAgICAgICAgICDilJzilIDilIAgdmFsdWVzLyAgKHN0cmluZ3MsIGNvbG9ycywgdGhlbWVzIOKAlCBiaWcgVFYgdGV4dCBzaXplcykKICAgICAgICAgICAg4pSc4pSA4pSAIGRyYXdhYmxlLyAoZm9jdXNhYmxlIGJ1dHRvbi9pbnB1dCBiYWNrZ3JvdW5kcywgYmFubmVyLCBpY29uKQogICAgICAgICAgICDilJTilIDilIAgeG1sL2FjY2Vzc2liaWxpdHlfc2VydmljZV9jb25maWcueG1sIChmbGFnUmVxdWVzdEZpbHRlcktleUV2ZW50cykKYGBgCg==
+# ScreenPe — Android TV QR Pay App
+
+**ScreenPe** — *Big Screen. Bada QR. Simple Payment.*
+
+📖 **Guide page:** https://babasamsung2-droid.github.io/screenpe/ — what ScreenPe
+is, how it works, and step-by-step installation, setup and Remote Mapper guides.
+
+🔓 **Open source:** ScreenPe is free and open source under the
+[MIT License](LICENSE) — Copyright (c) 2026 Yasir (Altmash Graphics). Read the
+code, build it yourself, or contribute on GitHub.
+
+A very simple, universal Android TV / Google TV app for shops. The shopkeeper
+presses one chosen button on the TV remote, types the amount, presses OK, and
+a large UPI payment QR for exactly that amount appears full-screen on the shop
+TV. The rest of the time ScreenPe stays in the background and the TV does its
+normal work.
+
+- Package: `in.screenpe.app`
+- minSdk 24 (Android TV 7.0), targetSdk 34
+- Native Kotlin, plain XML Views (no Compose), ZXing core for offline QR generation
+- No account, no server, no internet permission — QR codes are generated on the TV
+
+## How it works
+
+1. **One-time Setup Wizard** (first launch): Shop Name → UPI ID → Confirm
+   screen with a ₹1.00 test QR → Save (stored in SharedPreferences).
+2. **Amount Pad** (home screen): big calculator-style pad. Works with the
+   remote's number keys and with the on-screen D-pad pad. Supports rupees and
+   paise, Clear and Backspace. Amount range ₹1 to ₹1,00,000.
+3. **QR Screen**: full-screen, very large QR built offline from
+   `upi://pay?pa=<upiId>&pn=<shopName>&am=<amount>&cu=INR`, with the amount and
+   shop name in large text. Pressing **Back** returns to a cleared Amount Pad.
+4. **Settings**: change Shop Name, change UPI ID, Remote Mapper,
+   Accessibility Settings shortcut, About.
+5. **Remote Mapper**: "Teach Your Button" — press any remote button and
+   ScreenPe learns its Android keycode and saves it. Because the code is
+   learned, it works with any brand's remote. An `AccessibilityService`
+   (`KeyMapperService`) listens for that keycode system-wide and opens
+   ScreenPe when it is pressed.
+
+## Open in Android Studio
+
+1. Install Android Studio (Hedgehog or newer) with Android SDK Platform 34
+   and JDK 17 (bundled with Android Studio).
+2. **File → Open** and select this `ScreenPe` folder.
+3. Let Gradle sync. The project uses AGP 8.5.2, Kotlin 1.9.24 and
+   Gradle 8.7 (`gradle/wrapper/gradle-wrapper.properties`).
+   - Note: this source was prepared on a machine without a Java/Android SDK,
+     so the `gradle-wrapper.jar` and the `gradlew` / `gradlew.bat` scripts are
+     not included. Android Studio generates them automatically on first sync;
+     from a terminal you can also run `gradle wrapper --gradle-version 8.7`
+     once (with any local Gradle install) to create them.
+4. Run on an Android TV emulator (TV profile, 1080p) or a real TV (below).
+
+## Build an APK
+
+- **Debug APK** (for testing): Build → Build App Bundle(s) / APK(s) →
+  Build APK(s). Output: `app/build/outputs/apk/debug/app-debug.apk`
+  - Terminal: `./gradlew assembleDebug`
+- **Release APK** (for sharing / publishing): first create your own signing
+  key (Build → Generate Signed App Bundle / APK in Android Studio, or
+  `keytool`), configure signing in `app/build.gradle`, then Build →
+  Generate Signed App Bundle / APK. Output:
+  `app/build/outputs/apk/release/`
+  - Terminal: `./gradlew assembleRelease`
+
+## Install on a TV
+
+**Option A — USB / file manager:** copy the APK to a pen drive, plug it into
+the TV, open it with the TV's file manager, and allow "Install unknown apps"
+for the file manager when Android asks.
+
+**Option B — adb (developer mode):**
+1. On the TV: Settings → About → tap Build 7 times to enable Developer
+   options, then enable USB debugging / Network debugging in Developer options.
+2. From your computer on the same network:
+   ```
+   adb connect <TV-IP-ADDRESS>:5555
+   adb install -r app-debug.apk
+   ```
+3. ScreenPe appears on the TV home screen (Apps row) with its banner.
+
+## One-time Accessibility permission (for the remote button)
+
+The mapped remote button can only open ScreenPe from other apps after this
+one-time step — Android does not allow any app to enable it automatically:
+
+1. In ScreenPe: **Settings → Remote Mapper → Teach Your Button**, press your
+   chosen remote button, then **Save Button**.
+2. In ScreenPe Settings (or the Remote Mapper screen), tap
+   **Open Accessibility Settings**.
+3. Go to **Installed Services** (on some TVs: "Installed apps").
+4. Select **ScreenPe Button Listener** and turn it **On**; confirm the
+   Android warning dialog.
+5. Go back to the TV home screen and test your button — ScreenPe should open.
+
+If the button stops working after the TV restarts (some manufacturers stop
+accessibility services on reboot), repeat steps 2–4 and toggle it Off and On
+once. The service only listens for your one chosen button; it does not read
+screen content and collects no data.
+
+## Known limitations (read before publishing)
+
+- **Locked buttons cannot be remapped.** Home, and the Netflix / YouTube /
+  Prime Video / Assistant buttons on most remotes, are controlled by the
+  system or by vendor-privileged apps. No normal app can take them over
+  without root. The Remote Mapper detects Home and similar system/vendor keys
+  and warns you to pick another button (a colour button works best).
+- **Samsung TVs (Tizen) and LG TVs (webOS) are not supported** — they cannot
+  run Android apps at all. ScreenPe works on Android TV / Google TV devices:
+  Mi, Sony, OnePlus, TCL, Vu, Motorola, Nokia, Amazon Fire TV (Fire OS), etc.
+- **No payment confirmation.** ScreenPe only *displays* a QR. It cannot know
+  whether the customer actually paid — always confirm the payment on your
+  phone or soundbox, as you normally do. ScreenPe never receives, holds or
+  sends money; payments go directly from the customer to your UPI ID.
+- **Background listening depends on the TV maker.** The accessibility
+  listener is the standard Android way to hear a remote button system-wide,
+  but a few manufacturers aggressively stop background services. Test on the
+  target TV model.
+- **Play Store publishing** additionally needs: a $25 one-time developer
+  account, a real 320×180 banner PNG (the bundled banner is a placeholder
+  drawable), a designed launcher icon (placeholder included), a privacy
+  policy page, and an Accessibility API declaration — Google may ask why the
+  app uses an accessibility service. Direct APK distribution is the fallback.
+
+## Project structure
+
+```
+ScreenPe/
+├── build.gradle / settings.gradle / gradle.properties
+└── app/
+    ├── build.gradle                 (ZXing core 3.5.3, SDK levels)
+    └── src/main/
+        ├── AndroidManifest.xml      (Leanback launcher, TV features, service, receiver)
+        ├── java/in/screenpe/app/
+        │   ├── MainActivity.kt          (routes: setup wizard or amount pad)
+        │   ├── SetupWizardActivity.kt   (3-step first-launch setup + test QR)
+        │   ├── AmountPadActivity.kt     (calculator pad, remote number keys)
+        │   ├── QrActivity.kt            (full-screen QR)
+        │   ├── SettingsActivity.kt
+        │   ├── RemoteMapperActivity.kt  (teach-your-button, keycode capture)
+        │   ├── KeyMapperService.kt      (AccessibilityService, onKeyEvent)
+        │   ├── BootReceiver.kt          (honest boot note — see its comments)
+        │   ├── ScreenPePrefs.kt         (SharedPreferences, validation, key warnings)
+        │   └── QrHelper.kt              (UPI URI + ZXing bitmap, offline)
+        └── res/
+            ├── layout/  (setup, amount pad, QR, settings, remote mapper)
+            ├── values/  (strings, colors, themes — big TV text sizes)
+            ├── drawable/ (focusable button/input backgrounds, banner, icon)
+            └── xml/accessibility_service_config.xml (flagRequestFilterKeyEvents)
+```

@@ -1,1 +1,13 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBLZXlNYXBwZXJTZXJ2aWNlIGNvbmZpZ3VyYXRpb24uCiAgICAgZmxhZ1JlcXVlc3RGaWx0ZXJLZXlFdmVudHMgaXMgd2hhdCBsZXRzIHRoZSBzZXJ2aWNlIHJlY2VpdmUgcmVtb3RlLWNvbnRyb2wKICAgICBrZXkgZXZlbnRzIHN5c3RlbS13aWRlIChvbktleUV2ZW50KS4gVGhlIHNlcnZpY2UgZG9lcyBub3QgcmVhZCBzY3JlZW4KICAgICBjb250ZW50IGFuZCBkb2VzIG5vdCB1c2UgYW55IG90aGVyIGFjY2Vzc2liaWxpdHkgY2FwYWJpbGl0eS4gLS0+CjxhY2Nlc3NpYmlsaXR5LXNlcnZpY2UgeG1sbnM6YW5kcm9pZD0iaHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lkIgogICAgYW5kcm9pZDphY2Nlc3NpYmlsaXR5RXZlbnRUeXBlcz0idHlwZUFsbE1hc2siCiAgICBhbmRyb2lkOmFjY2Vzc2liaWxpdHlGZWVkYmFja1R5cGU9ImZlZWRiYWNrR2VuZXJpYyIKICAgIGFuZHJvaWQ6YWNjZXNzaWJpbGl0eUZsYWdzPSJmbGFnUmVxdWVzdEZpbHRlcktleUV2ZW50cyIKICAgIGFuZHJvaWQ6Y2FuUmVxdWVzdEZpbHRlcktleUV2ZW50cz0idHJ1ZSIKICAgIGFuZHJvaWQ6Y2FuUmV0cmlldmVXaW5kb3dDb250ZW50PSJmYWxzZSIKICAgIGFuZHJvaWQ6ZGVzY3JpcHRpb249IkBzdHJpbmcvYWNjZXNzaWJpbGl0eV9zZXJ2aWNlX2Rlc2NyaXB0aW9uIgogICAgYW5kcm9pZDpub3RpZmljYXRpb25UaW1lb3V0PSIxMDAiIC8+Cg==
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KeyMapperService configuration.
+     flagRequestFilterKeyEvents is what lets the service receive remote-control
+     key events system-wide (onKeyEvent). The service does not read screen
+     content and does not use any other accessibility capability. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestFilterKeyEvents"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="100" />

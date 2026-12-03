@@ -1,1 +1,81 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Db250ZXh0CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuU2hhcmVkUHJlZmVyZW5jZXMKaW1wb3J0IGFuZHJvaWQudmlldy5LZXlFdmVudAoKLyoqIEFsbCBTY3JlZW5QZSBkYXRhIGlzIHN0b3JlZCBsb2NhbGx5IG9uIHRoZSBUVi4gTm90aGluZyBpcyBzZW50IGFueXdoZXJlLiAqLwpvYmplY3QgU2NyZWVuUGVQcmVmcyB7CiAgICBwcml2YXRlIGNvbnN0IHZhbCBGSUxFID0gInNjcmVlbnBlX3ByZWZzIgogICAgcHJpdmF0ZSBjb25zdCB2YWwgS0VZX1NIT1BfTkFNRSA9ICJzaG9wX25hbWUiCiAgICBwcml2YXRlIGNvbnN0IHZhbCBLRVlfVVBJX0lEID0gInVwaV9pZCIKICAgIHByaXZhdGUgY29uc3QgdmFsIEtFWV9TRVRVUF9ET05FID0gInNldHVwX2RvbmUiCiAgICBwcml2YXRlIGNvbnN0IHZhbCBLRVlfTUFQUEVEX0tFWUNPREUgPSAibWFwcGVkX2tleWNvZGUiCiAgICBjb25zdCB2YWwgTk9fTUFQUElORyA9IC0xCgogICAgcHJpdmF0ZSBmdW4gcHJlZnMoY29udGV4dDogQ29udGV4dCk6IFNoYXJlZFByZWZlcmVuY2VzID0KICAgICAgICBjb250ZXh0LmdldFNoYXJlZFByZWZlcmVuY2VzKEZJTEUsIENvbnRleHQuTU9ERV9QUklWQVRFKQoKICAgIHZhciBDb250ZXh0LnNob3BOYW1lOiBTdHJpbmcKICAgICAgICBnZXQoKSA9IHByZWZzKHRoaXMpLmdldFN0cmluZyhLRVlfU0hPUF9OQU1FLCAiIikgPzogIiIKICAgICAgICBzZXQodmFsdWUpID0gcHJlZnModGhpcykuZWRpdCgpLnB1dFN0cmluZyhLRVlfU0hPUF9OQU1FLCB2YWx1ZS50cmltKCkpLmFwcGx5KCkKCiAgICB2YXIgQ29udGV4dC51cGlJZDogU3RyaW5nCiAgICAgICAgZ2V0KCkgPSBwcmVmcyh0aGlzKS5nZXRTdHJpbmcoS0VZX1VQSV9JRCwgIiIpID86ICIiCiAgICAgICAgc2V0KHZhbHVlKSA9IHByZWZzKHRoaXMpLmVkaXQoKS5wdXRTdHJpbmcoS0VZX1VQSV9JRCwgdmFsdWUudHJpbSgpKS5hcHBseSgpCgogICAgdmFyIENvbnRleHQuc2V0dXBEb25lOiBCb29sZWFuCiAgICAgICAgZ2V0KCkgPSBwcmVmcyh0aGlzKS5nZXRCb29sZWFuKEtFWV9TRVRVUF9ET05FLCBmYWxzZSkKICAgICAgICBzZXQodmFsdWUpID0gcHJlZnModGhpcykuZWRpdCgpLnB1dEJvb2xlYW4oS0VZX1NFVFVQX0RPTkUsIHZhbHVlKS5hcHBseSgpCgogICAgdmFyIENvbnRleHQubWFwcGVkS2V5Q29kZTogSW50CiAgICAgICAgZ2V0KCkgPSBwcmVmcyh0aGlzKS5nZXRJbnQoS0VZX01BUFBFRF9LRVlDT0RFLCBOT19NQVBQSU5HKQogICAgICAgIHNldCh2YWx1ZSkgPSBwcmVmcyh0aGlzKS5lZGl0KCkucHV0SW50KEtFWV9NQVBQRURfS0VZQ09ERSwgdmFsdWUpLmFwcGx5KCkKCiAgICAvKiogQmFzaWMgVVBJIElEIGNoZWNrOiBsb2NhbCBwYXJ0LCAiQCIsIGFuZCBhIGhhbmRsZSwgd2l0aCBubyBzcGFjZXMuICovCiAgICBmdW4gaXNWYWxpZFVwaUlkKHZhbHVlOiBTdHJpbmcpOiBCb29sZWFuIHsKICAgICAgICB2YWwgdiA9IHZhbHVlLnRyaW0oKQogICAgICAgIGlmICh2LmNvbnRhaW5zKCcgJykgfHwgdi5sZW5ndGggPCA1KSByZXR1cm4gZmFsc2UKICAgICAgICB2YWwgYXQgPSB2LmluZGV4T2YoJ0AnKQogICAgICAgIHJldHVybiBhdCA+PSAyICYmIGF0IDwgdi5sZW5ndGggLSAxICYmIHYuaW5kZXhPZignQCcsIGF0ICsgMSkgPT0gLTEKICAgIH0KCiAgICBmdW4ga2V5TmFtZShrZXlDb2RlOiBJbnQpOiBTdHJpbmcgPSBLZXlFdmVudC5rZXlDb2RlVG9TdHJpbmcoa2V5Q29kZSkKCiAgICAvKioKICAgICAqIEtleXMgdGhhdCBhcmUgc3lzdGVtLW93bmVkIG9yIHZlbmRvci1sb2NrZWQgb24gbW9zdCBUVnMuIEEgbm9ybWFsIGFwcAogICAgICogY2Fubm90IHJlbGlhYmx5IHRha2UgdGhlc2Ugb3ZlciAoSG9tZSBpcyBpbnRlcmNlcHRlZCBieSB0aGUgc3lzdGVtLCBhbmQKICAgICAqIE5ldGZsaXggLyBZb3VUdWJlIC8gUHJpbWUgLyBBc3Npc3RhbnQgYnV0dG9ucyBhcmUgdXN1YWxseSBoYW5kbGVkIGJ5CiAgICAgKiB2ZW5kb3ItcHJpdmlsZWdlZCBhcHBzKSwgc28gdGhlIG1hcHBlciB3YXJucyBpbnN0ZWFkIG9mIHByb21pc2luZy4KICAgICAqLwogICAgZnVuIGxvY2tlZEtleVdhcm5pbmcoa2V5Q29kZTogSW50KTogU3RyaW5nPyA9IHdoZW4gKGtleUNvZGUpIHsKICAgICAgICBLZXlFdmVudC5LRVlDT0RFX0hPTUUgLT4KICAgICAgICAgICAgIlRoaXMgaXMgdGhlIEhvbWUgYnV0dG9uLiBBbmRyb2lkIFRWIHJlc2VydmVzIGl0IGZvciB0aGUgc3lzdGVtLCBzbyBTY3JlZW5QZSBjYW5ub3QgdXNlIGl0LiBQbGVhc2UgY2hvb3NlIGFub3RoZXIgYnV0dG9uLiIKICAgICAgICBLZXlFdmVudC5LRVlDT0RFX0FTU0lTVCwgS2V5RXZlbnQuS0VZQ09ERV9WT0lDRV9BU1NJU1QgLT4KICAgICAgICAgICAgIlRoaXMgaXMgdGhlIEFzc2lzdGFudCBidXR0b24uIEl0IGlzIGNvbnRyb2xsZWQgYnkgdGhlIFRWIHN5c3RlbSBhbmQgY2Fubm90IGJlIHJlYXNzaWduZWQgYnkgYSBub3JtYWwgYXBwLiBQbGVhc2UgY2hvb3NlIGFub3RoZXIgYnV0dG9uLiIKICAgICAgICBLZXlFdmVudC5LRVlDT0RFX1RWLCBLZXlFdmVudC5LRVlDT0RFX1RWX0lOUFVULCBLZXlFdmVudC5LRVlDT0RFX1RWX1BPV0VSLAogICAgICAgIEtleUV2ZW50LktFWUNPREVfU1RCX1BPV0VSLCBLZXlFdmVudC5LRVlDT0RFX0FWUl9QT1dFUiAtPgogICAgICAgICAgICAiVGhpcyBsb29rcyBsaWtlIGEgVFYgLyBwb3dlciAvIGlucHV0IHN5c3RlbSBidXR0b24uIEl0IGlzIGNvbnRyb2xsZWQgYnkgdGhlIFRWIGl0c2VsZiBhbmQgY2Fubm90IGJlIHJlYXNzaWduZWQuIFBsZWFzZSBjaG9vc2UgYW5vdGhlciBidXR0b24uIgogICAgICAgIEtleUV2ZW50LktFWUNPREVfR1VJREUsIEtleUV2ZW50LktFWUNPREVfRFZSLCBLZXlFdmVudC5LRVlDT0RFX0NIQU5ORUxfVVAsCiAgICAgICAgS2V5RXZlbnQuS0VZQ09ERV9DSEFOTkVMX0RPV04sIEtleUV2ZW50LktFWUNPREVfTEFTVF9DSEFOTkVMIC0+CiAgICAgICAgICAgICJUaGlzIGlzIGEgbGl2ZS1UViBmdW5jdGlvbiBidXR0b24uIE1hbnkgVFZzIGhhbmRsZSBpdCBpbiB0aGUgVFYgdHVuZXIgYXBwLCBzbyBpdCBtYXkgbm90IHJlYWNoIFNjcmVlblBlIHJlbGlhYmx5LiBJdCBpcyBzYXZlZCwgYnV0IHBsZWFzZSB0ZXN0IGl0IOKAlCBpZiBpdCBkb2VzIG5vdCBvcGVuIFNjcmVlblBlLCBjaG9vc2UgYW5vdGhlciBidXR0b24sIGZvciBleGFtcGxlIGEgY29sb3VyIGJ1dHRvbi4iCiAgICAgICAgZWxzZSAtPiB7CiAgICAgICAgICAgIC8vIE1hbnkgdmVuZG9yIHN0cmVhbWluZyBidXR0b25zIChOZXRmbGl4LCBZb3VUdWJlLCBQcmltZSBWaWRlby4uLikKICAgICAgICAgICAgLy8gYXJyaXZlIGFzIHVua25vd24gLyB2ZW5kb3Itc3BlY2lmaWMgY29kZXMgYWJvdmUgS0VZQ09ERV9MQVNULgogICAgICAgICAgICBpZiAoa2V5Q29kZSA+IDMwMCkgewogICAgICAgICAgICAgICAgIlRoaXMgYnV0dG9uIHNlbnQgYW4gdW51c3VhbCB2ZW5kb3IgY29kZSAoJGtleUNvZGUpLiBCdXR0b25zIGxpa2UgTmV0ZmxpeCwgWW91VHViZSBhbmQgUHJpbWUgVmlkZW8gYXJlIHVzdWFsbHkgbG9ja2VkIHRvIHRoZWlyIG93biBhcHBzIGJ5IHRoZSBUViBtYWtlciwgc28gdGhpcyBtYXkgb3BlbiB0aGF0IGFwcCBpbnN0ZWFkIG9mIFNjcmVlblBlLiBJdCBpcyBzYXZlZCDigJQgcGxlYXNlIHRlc3QgaXQsIGFuZCBpZiBpdCBkb2VzIG5vdCB3b3JrLCB0ZWFjaCBhIGRpZmZlcmVudCBidXR0b24sIGZvciBleGFtcGxlIGEgY29sb3VyIGJ1dHRvbi4iCiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICBudWxsCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgLyoqIEJ1dHRvbnMgdGhlIGFtb3VudCBwYWQgaXRzZWxmIG5lZWRzIOKAlCBuZXZlciBhbGxvdyB0aGVzZSBhcyB0aGUgbGF1bmNoIGJ1dHRvbi4gKi8KICAgIGZ1biBpc1Jlc2VydmVkRm9yQXBwKGtleUNvZGU6IEludCk6IEJvb2xlYW4gPSB3aGVuIChrZXlDb2RlKSB7CiAgICAgICAgS2V5RXZlbnQuS0VZQ09ERV9CQUNLLCBLZXlFdmVudC5LRVlDT0RFX0RQQURfQ0VOVEVSLCBLZXlFdmVudC5LRVlDT0RFX0VOVEVSLAogICAgICAgIEtleUV2ZW50LktFWUNPREVfTlVNUEFEX0VOVEVSLCBLZXlFdmVudC5LRVlDT0RFX0RQQURfVVAsIEtleUV2ZW50LktFWUNPREVfRFBBRF9ET1dOLAogICAgICAgIEtleUV2ZW50LktFWUNPREVfRFBBRF9MRUZULCBLZXlFdmVudC5LRVlDT0RFX0RQQURfUklHSFQgLT4gdHJ1ZQogICAgICAgIGVsc2UgLT4ga2V5Q29kZSBpbiBLZXlFdmVudC5LRVlDT0RFXzAuLktleUV2ZW50LktFWUNPREVfOSB8fAogICAgICAgICAgICAgICAga2V5Q29kZSBpbiBLZXlFdmVudC5LRVlDT0RFX05VTVBBRF8wLi5LZXlFdmVudC5LRVlDT0RFX05VTVBBRF85CiAgICB9Cn0K
+package `in`.screenpe.app
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.view.KeyEvent
+
+/** All ScreenPe data is stored locally on the TV. Nothing is sent anywhere. */
+object ScreenPePrefs {
+    private const val FILE = "screenpe_prefs"
+    private const val KEY_SHOP_NAME = "shop_name"
+    private const val KEY_UPI_ID = "upi_id"
+    private const val KEY_SETUP_DONE = "setup_done"
+    private const val KEY_MAPPED_KEYCODE = "mapped_keycode"
+    const val NO_MAPPING = -1
+
+    private fun prefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+
+    var Context.shopName: String
+        get() = prefs(this).getString(KEY_SHOP_NAME, "") ?: ""
+        set(value) = prefs(this).edit().putString(KEY_SHOP_NAME, value.trim()).apply()
+
+    var Context.upiId: String
+        get() = prefs(this).getString(KEY_UPI_ID, "") ?: ""
+        set(value) = prefs(this).edit().putString(KEY_UPI_ID, value.trim()).apply()
+
+    var Context.setupDone: Boolean
+        get() = prefs(this).getBoolean(KEY_SETUP_DONE, false)
+        set(value) = prefs(this).edit().putBoolean(KEY_SETUP_DONE, value).apply()
+
+    var Context.mappedKeyCode: Int
+        get() = prefs(this).getInt(KEY_MAPPED_KEYCODE, NO_MAPPING)
+        set(value) = prefs(this).edit().putInt(KEY_MAPPED_KEYCODE, value).apply()
+
+    /** Basic UPI ID check: local part, "@", and a handle, with no spaces. */
+    fun isValidUpiId(value: String): Boolean {
+        val v = value.trim()
+        if (v.contains(' ') || v.length < 5) return false
+        val at = v.indexOf('@')
+        return at >= 2 && at < v.length - 1 && v.indexOf('@', at + 1) == -1
+    }
+
+    fun keyName(keyCode: Int): String = KeyEvent.keyCodeToString(keyCode)
+
+    /**
+     * Keys that are system-owned or vendor-locked on most TVs. A normal app
+     * cannot reliably take these over (Home is intercepted by the system, and
+     * Netflix / YouTube / Prime / Assistant buttons are usually handled by
+     * vendor-privileged apps), so the mapper warns instead of promising.
+     */
+    fun lockedKeyWarning(keyCode: Int): String? = when (keyCode) {
+        KeyEvent.KEYCODE_HOME ->
+            "This is the Home button. Android TV reserves it for the system, so ScreenPe cannot use it. Please choose another button."
+        KeyEvent.KEYCODE_ASSIST, KeyEvent.KEYCODE_VOICE_ASSIST ->
+            "This is the Assistant button. It is controlled by the TV system and cannot be reassigned by a normal app. Please choose another button."
+        KeyEvent.KEYCODE_TV, KeyEvent.KEYCODE_TV_INPUT, KeyEvent.KEYCODE_TV_POWER,
+        KeyEvent.KEYCODE_STB_POWER, KeyEvent.KEYCODE_AVR_POWER ->
+            "This looks like a TV / power / input system button. It is controlled by the TV itself and cannot be reassigned. Please choose another button."
+        KeyEvent.KEYCODE_GUIDE, KeyEvent.KEYCODE_DVR, KeyEvent.KEYCODE_CHANNEL_UP,
+        KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_LAST_CHANNEL ->
+            "This is a live-TV function button. Many TVs handle it in the TV tuner app, so it may not reach ScreenPe reliably. It is saved, but please test it — if it does not open ScreenPe, choose another button, for example a colour button."
+        else -> {
+            // Many vendor streaming buttons (Netflix, YouTube, Prime Video...)
+            // arrive as unknown / vendor-specific codes above KEYCODE_LAST.
+            if (keyCode > 300) {
+                "This button sent an unusual vendor code ($keyCode). Buttons like Netflix, YouTube and Prime Video are usually locked to their own apps by the TV maker, so this may open that app instead of ScreenPe. It is saved — please test it, and if it does not work, teach a different button, for example a colour button."
+            } else {
+                null
+            }
+        }
+    }
+
+    /** Buttons the amount pad itself needs — never allow these as the launch button. */
+    fun isReservedForApp(keyCode: Int): Boolean = when (keyCode) {
+        KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER,
+        KeyEvent.KEYCODE_NUMPAD_ENTER, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
+        KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> true
+        else -> keyCode in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 ||
+                keyCode in KeyEvent.KEYCODE_NUMPAD_0..KeyEvent.KEYCODE_NUMPAD_9
+    }
+}

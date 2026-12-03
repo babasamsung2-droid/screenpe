@@ -1,1 +1,18 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBTaW1wbGUgcGxhY2Vob2xkZXIgbGF1bmNoZXIgaWNvbjogYSBRUi1saWtlIGdyaWQgb24gYSByb3VuZGVkIHNxdWFyZS4KICAgICBSZXBsYWNlIHdpdGggYSBkZXNpZ25lZCBpY29uIGJlZm9yZSBwdWJsaXNoaW5nLiAtLT4KPHZlY3RvciB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiCiAgICBhbmRyb2lkOndpZHRoPSIxMDhkcCIKICAgIGFuZHJvaWQ6aGVpZ2h0PSIxMDhkcCIKICAgIGFuZHJvaWQ6dmlld3BvcnRXaWR0aD0iMTA4IgogICAgYW5kcm9pZDp2aWV3cG9ydEhlaWdodD0iMTA4Ij4KICAgIDxwYXRoCiAgICAgICAgYW5kcm9pZDpmaWxsQ29sb3I9IiMxRjZGRUIiCiAgICAgICAgYW5kcm9pZDpwYXRoRGF0YT0iTTAsMGgxMDh2MTA4aC0xMDh6IiAvPgogICAgPHBhdGgKICAgICAgICBhbmRyb2lkOmZpbGxDb2xvcj0iI0ZGRkZGRiIKICAgICAgICBhbmRyb2lkOnBhdGhEYXRhPSJNMjIsMjJoMjZ2MjZoLTI2eiBNNjAsMjJoMjZ2MjZoLTI2eiBNMjIsNjBoMjZ2MjZoLTI2eiIgLz4KICAgIDxwYXRoCiAgICAgICAgYW5kcm9pZDpmaWxsQ29sb3I9IiNGRkM1MzEiCiAgICAgICAgYW5kcm9pZDpwYXRoRGF0YT0iTTYwLDYwaDEydjEyaC0xMnogTTc0LDc0aDEydjEyaC0xMnoiIC8+CjwvdmVjdG9yPgo=
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple placeholder launcher icon: a QR-like grid on a rounded square.
+     Replace with a designed icon before publishing. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#1F6FEB"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,22h26v26h-26z M60,22h26v26h-26z M22,60h26v26h-26z" />
+    <path
+        android:fillColor="#FFC531"
+        android:pathData="M60,60h12v12h-12z M74,74h12v12h-12z" />
+</vector>

@@ -1,1 +1,148 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZQppbXBvcnQgYW5kcm9pZC52aWV3LktleUV2ZW50CmltcG9ydCBhbmRyb2lkLnZpZXcuVmlldwppbXBvcnQgYW5kcm9pZC53aWRnZXQuQnV0dG9uCmltcG9ydCBhbmRyb2lkLndpZGdldC5UZXh0VmlldwppbXBvcnQgYGluYC5zY3JlZW5wZS5hcHAuU2NyZWVuUGVQcmVmcy5zaG9wTmFtZQoKLyoqCiAqIEhvbWUgc2NyZWVuOiBiaWcgY2FsY3VsYXRvci1zdHlsZSBhbW91bnQgcGFkLgogKiBXb3JrcyB3aXRoIHRoZSBvbi1zY3JlZW4gcGFkIChELXBhZCArIE9LKSBhbmQgd2l0aCB0aGUgcmVtb3RlJ3Mgb3duCiAqIG51bWJlciBrZXlzLCAiLiIgLCBCYWNrc3BhY2UvRGVsZXRlIGFuZCBFbnRlci4KICovCmNsYXNzIEFtb3VudFBhZEFjdGl2aXR5IDogQWN0aXZpdHkoKSB7CgogICAgY29tcGFuaW9uIG9iamVjdCB7CiAgICAgICAgY29uc3QgdmFsIEVYVFJBX0FNT1VOVCA9ICJleHRyYV9hbW91bnQiCiAgICAgICAgY29uc3QgdmFsIE1JTl9BTU9VTlQgPSAxLjAKICAgICAgICBjb25zdCB2YWwgTUFYX0FNT1VOVCA9IDEwMDAwMC4wCiAgICAgICAgcHJpdmF0ZSBjb25zdCB2YWwgTUFYX0lOUFVUX0xFTkdUSCA9IDkgLy8gZS5nLiAiMTAwMDAwLjAwIgogICAgfQoKICAgIHByaXZhdGUgdmFyIGlucHV0OiBTdHJpbmcgPSAiIgogICAgcHJpdmF0ZSBsYXRlaW5pdCB2YXIgYW1vdW50RGlzcGxheTogVGV4dFZpZXcKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIGFtb3VudEVycm9yOiBUZXh0VmlldwoKICAgIG92ZXJyaWRlIGZ1biBvbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpCiAgICAgICAgc2V0Q29udGVudFZpZXcoUi5sYXlvdXQuYWN0aXZpdHlfYW1vdW50X3BhZCkKCiAgICAgICAgYW1vdW50RGlzcGxheSA9IGZpbmRWaWV3QnlJZChSLmlkLmFtb3VudERpc3BsYXkpCiAgICAgICAgYW1vdW50RXJyb3IgPSBmaW5kVmlld0J5SWQoUi5pZC5hbW91bnRFcnJvcikKICAgICAgICBmaW5kVmlld0J5SWQ8VGV4dFZpZXc+KFIuaWQucGFkU2hvcE5hbWUpLnRleHQgPSBzaG9wTmFtZQoKICAgICAgICB2YWwgZGlnaXRCdXR0b25zID0gbWFwT2YoCiAgICAgICAgICAgIFIuaWQua2V5MCB0byAiMCIsIFIuaWQua2V5MSB0byAiMSIsIFIuaWQua2V5MiB0byAiMiIsIFIuaWQua2V5MyB0byAiMyIsCiAgICAgICAgICAgIFIuaWQua2V5NCB0byAiNCIsIFIuaWQua2V5NSB0byAiNSIsIFIuaWQua2V5NiB0byAiNiIsIFIuaWQua2V5NyB0byAiNyIsCiAgICAgICAgICAgIFIuaWQua2V5OCB0byAiOCIsIFIuaWQua2V5OSB0byAiOSIKICAgICAgICApCiAgICAgICAgZm9yICgoaWQsIGRpZ2l0KSBpbiBkaWdpdEJ1dHRvbnMpIHsKICAgICAgICAgICAgZmluZFZpZXdCeUlkPEJ1dHRvbj4oaWQpLnNldE9uQ2xpY2tMaXN0ZW5lciB7IGFwcGVuZERpZ2l0KGRpZ2l0KSB9CiAgICAgICAgfQogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQua2V5RG90KS5zZXRPbkNsaWNrTGlzdGVuZXIgeyBhcHBlbmREb3QoKSB9CiAgICAgICAgZmluZFZpZXdCeUlkPEJ1dHRvbj4oUi5pZC5rZXlCYWNrc3BhY2UpLnNldE9uQ2xpY2tMaXN0ZW5lciB7IGJhY2tzcGFjZSgpIH0KICAgICAgICBmaW5kVmlld0J5SWQ8QnV0dG9uPihSLmlkLmtleUNsZWFyKS5zZXRPbkNsaWNrTGlzdGVuZXIgeyBjbGVhcigpIH0KICAgICAgICBmaW5kVmlld0J5SWQ8QnV0dG9uPihSLmlkLmtleVNldHRpbmdzKS5zZXRPbkNsaWNrTGlzdGVuZXIgewogICAgICAgICAgICBzdGFydEFjdGl2aXR5KEludGVudCh0aGlzLCBTZXR0aW5nc0FjdGl2aXR5OjpjbGFzcy5qYXZhKSkKICAgICAgICB9CiAgICAgICAgZmluZFZpZXdCeUlkPEJ1dHRvbj4oUi5pZC5zaG93UXJCdXR0b24pLnNldE9uQ2xpY2tMaXN0ZW5lciB7IHNob3dRcigpIH0KCiAgICAgICAgdXBkYXRlRGlzcGxheSgpCiAgICAgICAgZmluZFZpZXdCeUlkPEJ1dHRvbj4oUi5pZC5rZXk1KS5yZXF1ZXN0Rm9jdXMoKQogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvblJlc3VtZSgpIHsKICAgICAgICBzdXBlci5vblJlc3VtZSgpCiAgICAgICAgLy8gUmV0dXJuaW5nIGZyb20gdGhlIFFSIHNjcmVlbiAob3IgU2V0dGluZ3MpIGFsd2F5cyBzdGFydHMgZnJlc2gsCiAgICAgICAgLy8gc28gYSBjdXN0b21lciBuZXZlciBzZWVzIHRoZSBwcmV2aW91cyBjdXN0b21lcidzIGFtb3VudC4KICAgICAgICBjbGVhcigpCiAgICAgICAgZmluZFZpZXdCeUlkPFRleHRWaWV3PihSLmlkLnBhZFNob3BOYW1lKS50ZXh0ID0gc2hvcE5hbWUKICAgIH0KCiAgICAvLyAtLS0tIFJlbW90ZSBoYXJkd2FyZSBrZXlzIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCgogICAgb3ZlcnJpZGUgZnVuIG9uS2V5RG93bihrZXlDb2RlOiBJbnQsIGV2ZW50OiBLZXlFdmVudCk6IEJvb2xlYW4gewogICAgICAgIHdoZW4gKGtleUNvZGUpIHsKICAgICAgICAgICAgaW4gS2V5RXZlbnQuS0VZQ09ERV8wLi5LZXlFdmVudC5LRVlDT0RFXzkgLT4gewogICAgICAgICAgICAgICAgYXBwZW5kRGlnaXQoKGtleUNvZGUgLSBLZXlFdmVudC5LRVlDT0RFXzApLnRvU3RyaW5nKCkpOyByZXR1cm4gdHJ1ZQogICAgICAgICAgICB9CiAgICAgICAgICAgIGluIEtleUV2ZW50LktFWUNPREVfTlVNUEFEXzAuLktleUV2ZW50LktFWUNPREVfTlVNUEFEXzkgLT4gewogICAgICAgICAgICAgICAgYXBwZW5kRGlnaXQoKGtleUNvZGUgLSBLZXlFdmVudC5LRVlDT0RFX05VTVBBRF8wKS50b1N0cmluZygpKTsgcmV0dXJuIHRydWUKICAgICAgICAgICAgfQogICAgICAgICAgICBLZXlFdmVudC5LRVlDT0RFX1BFUklPRCwgS2V5RXZlbnQuS0VZQ09ERV9OVU1QQURfRE9UIC0+IHsKICAgICAgICAgICAgICAgIGFwcGVuZERvdCgpOyByZXR1cm4gdHJ1ZQogICAgICAgICAgICB9CiAgICAgICAgICAgIEtleUV2ZW50LktFWUNPREVfREVMLCBLZXlFdmVudC5LRVlDT0RFX0ZPUldBUkRfREVMIC0+IHsKICAgICAgICAgICAgICAgIGJhY2tzcGFjZSgpOyByZXR1cm4gdHJ1ZQogICAgICAgICAgICB9CiAgICAgICAgICAgIEtleUV2ZW50LktFWUNPREVfTlVNUEFEX0VOVEVSIC0+IHsKICAgICAgICAgICAgICAgIC8vIERQQURfQ0VOVEVSIC8gRU5URVIgYXJlIGRlbGl2ZXJlZCBhcyBjbGljayBldmVudHMgb24gdGhlCiAgICAgICAgICAgICAgICAvLyBmb2N1c2VkIGJ1dHRvbiwgc28gb25seSB0aGUgbnVtcGFkIEVudGVyIG5lZWRzIGhhbmRsaW5nIGhlcmUuCiAgICAgICAgICAgICAgICBzaG93UXIoKTsgcmV0dXJuIHRydWUKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICByZXR1cm4gc3VwZXIub25LZXlEb3duKGtleUNvZGUsIGV2ZW50KQogICAgfQoKICAgIC8vIC0tLS0gSW5wdXQgbG9naWMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCgogICAgcHJpdmF0ZSBmdW4gYXBwZW5kRGlnaXQoZGlnaXQ6IFN0cmluZykgewogICAgICAgIGhpZGVFcnJvcigpCiAgICAgICAgaWYgKGlucHV0ID09ICIwIikgaW5wdXQgPSAiIgogICAgICAgIHZhbCBkb3RJbmRleCA9IGlucHV0LmluZGV4T2YoJy4nKQogICAgICAgIGlmIChkb3RJbmRleCA+PSAwICYmIGlucHV0Lmxlbmd0aCAtIGRvdEluZGV4ID4gMikgcmV0dXJuIC8vIG1heCAyIHBhaXNlIGRpZ2l0cwogICAgICAgIGlmIChpbnB1dC5sZW5ndGggPj0gTUFYX0lOUFVUX0xFTkdUSCkgcmV0dXJuCiAgICAgICAgaW5wdXQgKz0gZGlnaXQKICAgICAgICB1cGRhdGVEaXNwbGF5KCkKICAgIH0KCiAgICBwcml2YXRlIGZ1biBhcHBlbmREb3QoKSB7CiAgICAgICAgaGlkZUVycm9yKCkKICAgICAgICBpZiAoaW5wdXQuY29udGFpbnMoJy4nKSkgcmV0dXJuCiAgICAgICAgaW5wdXQgPSBpZiAoaW5wdXQuaXNFbXB0eSgpKSAiMC4iIGVsc2UgaW5wdXQgKyAiLiIKICAgICAgICB1cGRhdGVEaXNwbGF5KCkKICAgIH0KCiAgICBwcml2YXRlIGZ1biBiYWNrc3BhY2UoKSB7CiAgICAgICAgaGlkZUVycm9yKCkKICAgICAgICBpZiAoaW5wdXQuaXNOb3RFbXB0eSgpKSBpbnB1dCA9IGlucHV0LmRyb3BMYXN0KDEpCiAgICAgICAgdXBkYXRlRGlzcGxheSgpCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gY2xlYXIoKSB7CiAgICAgICAgaW5wdXQgPSAiIgogICAgICAgIGhpZGVFcnJvcigpCiAgICAgICAgaWYgKDo6YW1vdW50RGlzcGxheS5pc0luaXRpYWxpemVkKSB1cGRhdGVEaXNwbGF5KCkKICAgIH0KCiAgICBwcml2YXRlIGZ1biB1cGRhdGVEaXNwbGF5KCkgewogICAgICAgIGFtb3VudERpc3BsYXkudGV4dCA9IGlmIChpbnB1dC5pc0VtcHR5KCkpICLigrkwIiBlbHNlICLigrkkaW5wdXQiCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gaGlkZUVycm9yKCkgewogICAgICAgIGlmICg6OmFtb3VudEVycm9yLmlzSW5pdGlhbGl6ZWQpIGFtb3VudEVycm9yLnZpc2liaWxpdHkgPSBWaWV3LkdPTkUKICAgIH0KCiAgICBwcml2YXRlIGZ1biBzaG93UXIoKSB7CiAgICAgICAgdmFsIGFtb3VudCA9IGlucHV0LnRvRG91YmxlT3JOdWxsKCkKICAgICAgICBpZiAoYW1vdW50ID09IG51bGwgfHwgYW1vdW50IDwgTUlOX0FNT1VOVCkgewogICAgICAgICAgICBzaG93RXJyb3IoIlBsZWFzZSBlbnRlciBhbiBhbW91bnQgb2YgYXQgbGVhc3Qg4oK5MS4iKQogICAgICAgICAgICByZXR1cm4KICAgICAgICB9CiAgICAgICAgaWYgKGFtb3VudCA+IE1BWF9BTU9VTlQpIHsKICAgICAgICAgICAgc2hvd0Vycm9yKCJBbW91bnQgaXMgdG9vIGxhcmdlLiBTY3JlZW5QZSBzdXBwb3J0cyB1cCB0byDigrkxLDAwLDAwMCBwZXIgUVIuIikKICAgICAgICAgICAgcmV0dXJuCiAgICAgICAgfQogICAgICAgIGhpZGVFcnJvcigpCiAgICAgICAgc3RhcnRBY3Rpdml0eShJbnRlbnQodGhpcywgUXJBY3Rpdml0eTo6Y2xhc3MuamF2YSkucHV0RXh0cmEoRVhUUkFfQU1PVU5ULCBhbW91bnQpKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHNob3dFcnJvcihtZXNzYWdlOiBTdHJpbmcpIHsKICAgICAgICBhbW91bnRFcnJvci50ZXh0ID0gbWVzc2FnZQogICAgICAgIGFtb3VudEVycm9yLnZpc2liaWxpdHkgPSBWaWV3LlZJU0lCTEUKICAgIH0KfQo=
+package `in`.screenpe.app
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.view.KeyEvent
+import android.view.View
+import android.widget.Button
+import android.widget.TextView
+import `in`.screenpe.app.ScreenPePrefs.shopName
+
+/**
+ * Home screen: big calculator-style amount pad.
+ * Works with the on-screen pad (D-pad + OK) and with the remote's own
+ * number keys, "." , Backspace/Delete and Enter.
+ */
+class AmountPadActivity : Activity() {
+
+    companion object {
+        const val EXTRA_AMOUNT = "extra_amount"
+        const val MIN_AMOUNT = 1.0
+        const val MAX_AMOUNT = 100000.0
+        private const val MAX_INPUT_LENGTH = 9 // e.g. "100000.00"
+    }
+
+    private var input: String = ""
+    private lateinit var amountDisplay: TextView
+    private lateinit var amountError: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_amount_pad)
+
+        amountDisplay = findViewById(R.id.amountDisplay)
+        amountError = findViewById(R.id.amountError)
+        findViewById<TextView>(R.id.padShopName).text = shopName
+
+        val digitButtons = mapOf(
+            R.id.key0 to "0", R.id.key1 to "1", R.id.key2 to "2", R.id.key3 to "3",
+            R.id.key4 to "4", R.id.key5 to "5", R.id.key6 to "6", R.id.key7 to "7",
+            R.id.key8 to "8", R.id.key9 to "9"
+        )
+        for ((id, digit) in digitButtons) {
+            findViewById<Button>(id).setOnClickListener { appendDigit(digit) }
+        }
+        findViewById<Button>(R.id.keyDot).setOnClickListener { appendDot() }
+        findViewById<Button>(R.id.keyBackspace).setOnClickListener { backspace() }
+        findViewById<Button>(R.id.keyClear).setOnClickListener { clear() }
+        findViewById<Button>(R.id.keySettings).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+        findViewById<Button>(R.id.showQrButton).setOnClickListener { showQr() }
+
+        updateDisplay()
+        findViewById<Button>(R.id.key5).requestFocus()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Returning from the QR screen (or Settings) always starts fresh,
+        // so a customer never sees the previous customer's amount.
+        clear()
+        findViewById<TextView>(R.id.padShopName).text = shopName
+    }
+
+    // ---- Remote hardware keys --------------------------------------------
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        when (keyCode) {
+            in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> {
+                appendDigit((keyCode - KeyEvent.KEYCODE_0).toString()); return true
+            }
+            in KeyEvent.KEYCODE_NUMPAD_0..KeyEvent.KEYCODE_NUMPAD_9 -> {
+                appendDigit((keyCode - KeyEvent.KEYCODE_NUMPAD_0).toString()); return true
+            }
+            KeyEvent.KEYCODE_PERIOD, KeyEvent.KEYCODE_NUMPAD_DOT -> {
+                appendDot(); return true
+            }
+            KeyEvent.KEYCODE_DEL, KeyEvent.KEYCODE_FORWARD_DEL -> {
+                backspace(); return true
+            }
+            KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                // DPAD_CENTER / ENTER are delivered as click events on the
+                // focused button, so only the numpad Enter needs handling here.
+                showQr(); return true
+            }
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    // ---- Input logic ------------------------------------------------------
+
+    private fun appendDigit(digit: String) {
+        hideError()
+        if (input == "0") input = ""
+        val dotIndex = input.indexOf('.')
+        if (dotIndex >= 0 && input.length - dotIndex > 2) return // max 2 paise digits
+        if (input.length >= MAX_INPUT_LENGTH) return
+        input += digit
+        updateDisplay()
+    }
+
+    private fun appendDot() {
+        hideError()
+        if (input.contains('.')) return
+        input = if (input.isEmpty()) "0." else input + "."
+        updateDisplay()
+    }
+
+    private fun backspace() {
+        hideError()
+        if (input.isNotEmpty()) input = input.dropLast(1)
+        updateDisplay()
+    }
+
+    private fun clear() {
+        input = ""
+        hideError()
+        if (::amountDisplay.isInitialized) updateDisplay()
+    }
+
+    private fun updateDisplay() {
+        amountDisplay.text = if (input.isEmpty()) "₹0" else "₹$input"
+    }
+
+    private fun hideError() {
+        if (::amountError.isInitialized) amountError.visibility = View.GONE
+    }
+
+    private fun showQr() {
+        val amount = input.toDoubleOrNull()
+        if (amount == null || amount < MIN_AMOUNT) {
+            showError("Please enter an amount of at least ₹1.")
+            return
+        }
+        if (amount > MAX_AMOUNT) {
+            showError("Amount is too large. ScreenPe supports up to ₹1,00,000 per QR.")
+            return
+        }
+        hideError()
+        startActivity(Intent(this, QrActivity::class.java).putExtra(EXTRA_AMOUNT, amount))
+    }
+
+    private fun showError(message: String) {
+        amountError.text = message
+        amountError.visibility = View.VISIBLE
+    }
+}

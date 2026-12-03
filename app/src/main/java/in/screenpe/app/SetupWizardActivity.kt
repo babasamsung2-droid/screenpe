@@ -1,1 +1,106 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZQppbXBvcnQgYW5kcm9pZC52aWV3LlZpZXcKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LkJ1dHRvbgppbXBvcnQgYW5kcm9pZC53aWRnZXQuRWRpdFRleHQKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LkltYWdlVmlldwppbXBvcnQgYW5kcm9pZC53aWRnZXQuVGV4dFZpZXcKaW1wb3J0IGBpbmAuc2NyZWVucGUuYXBwLlNjcmVlblBlUHJlZnMuc2V0dXBEb25lCmltcG9ydCBgaW5gLnNjcmVlbnBlLmFwcC5TY3JlZW5QZVByZWZzLnNob3BOYW1lCmltcG9ydCBgaW5gLnNjcmVlbnBlLmFwcC5TY3JlZW5QZVByZWZzLnVwaUlkCgovKiogRmlyc3QtbGF1bmNoIHNldHVwOiBTaG9wIE5hbWUgLT4gVVBJIElEIC0+IENvbmZpcm0gd2l0aCBhIOKCuTEuMDAgdGVzdCBRUiAtPiBTYXZlLiAqLwpjbGFzcyBTZXR1cFdpemFyZEFjdGl2aXR5IDogQWN0aXZpdHkoKSB7CgogICAgcHJpdmF0ZSBsYXRlaW5pdCB2YXIgc3RlcExhYmVsOiBUZXh0VmlldwogICAgcHJpdmF0ZSBsYXRlaW5pdCB2YXIgc3RlcFNob3A6IFZpZXcKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHN0ZXBVcGk6IFZpZXcKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHN0ZXBDb25maXJtOiBWaWV3CiAgICBwcml2YXRlIGxhdGVpbml0IHZhciBzaG9wTmFtZUlucHV0OiBFZGl0VGV4dAogICAgcHJpdmF0ZSBsYXRlaW5pdCB2YXIgdXBpSWRJbnB1dDogRWRpdFRleHQKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHNob3BFcnJvcjogVGV4dFZpZXcKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHVwaUVycm9yOiBUZXh0VmlldwoKICAgIG92ZXJyaWRlIGZ1biBvbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpCiAgICAgICAgc2V0Q29udGVudFZpZXcoUi5sYXlvdXQuYWN0aXZpdHlfc2V0dXBfd2l6YXJkKQoKICAgICAgICBzdGVwTGFiZWwgPSBmaW5kVmlld0J5SWQoUi5pZC5zdGVwTGFiZWwpCiAgICAgICAgc3RlcFNob3AgPSBmaW5kVmlld0J5SWQoUi5pZC5zdGVwU2hvcCkKICAgICAgICBzdGVwVXBpID0gZmluZFZpZXdCeUlkKFIuaWQuc3RlcFVwaSkKICAgICAgICBzdGVwQ29uZmlybSA9IGZpbmRWaWV3QnlJZChSLmlkLnN0ZXBDb25maXJtKQogICAgICAgIHNob3BOYW1lSW5wdXQgPSBmaW5kVmlld0J5SWQoUi5pZC5zaG9wTmFtZUlucHV0KQogICAgICAgIHVwaUlkSW5wdXQgPSBmaW5kVmlld0J5SWQoUi5pZC51cGlJZElucHV0KQogICAgICAgIHNob3BFcnJvciA9IGZpbmRWaWV3QnlJZChSLmlkLnNob3BFcnJvcikKICAgICAgICB1cGlFcnJvciA9IGZpbmRWaWV3QnlJZChSLmlkLnVwaUVycm9yKQoKICAgICAgICAvLyBQcmVmaWxsIGlmIHRoZSB1c2VyIGlzIHJlLXJ1bm5pbmcgc2V0dXAgYWZ0ZXIgYSBwYXJ0aWFsIGF0dGVtcHQuCiAgICAgICAgaWYgKHNob3BOYW1lLmlzTm90RW1wdHkoKSkgc2hvcE5hbWVJbnB1dC5zZXRUZXh0KHNob3BOYW1lKQogICAgICAgIGlmICh1cGlJZC5pc05vdEVtcHR5KCkpIHVwaUlkSW5wdXQuc2V0VGV4dCh1cGlJZCkKCiAgICAgICAgZmluZFZpZXdCeUlkPEJ1dHRvbj4oUi5pZC5zaG9wTmV4dEJ1dHRvbikuc2V0T25DbGlja0xpc3RlbmVyIHsKICAgICAgICAgICAgdmFsIG5hbWUgPSBzaG9wTmFtZUlucHV0LnRleHQudG9TdHJpbmcoKS50cmltKCkKICAgICAgICAgICAgaWYgKG5hbWUubGVuZ3RoIDwgMikgewogICAgICAgICAgICAgICAgc2hvd0Vycm9yKHNob3BFcnJvciwgIlBsZWFzZSBlbnRlciB5b3VyIHNob3AgbmFtZS4iKQogICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgc2hvcEVycm9yLnZpc2liaWxpdHkgPSBWaWV3LkdPTkUKICAgICAgICAgICAgICAgIHNob3dTdGVwKDIpCiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQudXBpQmFja0J1dHRvbikuc2V0T25DbGlja0xpc3RlbmVyIHsgc2hvd1N0ZXAoMSkgfQogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQudXBpTmV4dEJ1dHRvbikuc2V0T25DbGlja0xpc3RlbmVyIHsKICAgICAgICAgICAgdmFsIGlkID0gdXBpSWRJbnB1dC50ZXh0LnRvU3RyaW5nKCkudHJpbSgpCiAgICAgICAgICAgIGlmICghU2NyZWVuUGVQcmVmcy5pc1ZhbGlkVXBpSWQoaWQpKSB7CiAgICAgICAgICAgICAgICBzaG93RXJyb3IodXBpRXJyb3IsICJUaGlzIFVQSSBJRCBkb2VzIG5vdCBsb29rIHJpZ2h0LiBJdCBtdXN0IGNvbnRhaW4gXCJAXCIsIGZvciBleGFtcGxlIHlvdXJuYW1lQG9rYmFuay4gUGxlYXNlIGNoZWNrIGFuZCB0cnkgYWdhaW4uIikKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIHVwaUVycm9yLnZpc2liaWxpdHkgPSBWaWV3LkdPTkUKICAgICAgICAgICAgICAgIHNob3dTdGVwKDMpCiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQuY29uZmlybUJhY2tCdXR0b24pLnNldE9uQ2xpY2tMaXN0ZW5lciB7IHNob3dTdGVwKDIpIH0KICAgICAgICBmaW5kVmlld0J5SWQ8QnV0dG9uPihSLmlkLnNhdmVCdXR0b24pLnNldE9uQ2xpY2tMaXN0ZW5lciB7CiAgICAgICAgICAgIHNob3BOYW1lID0gc2hvcE5hbWVJbnB1dC50ZXh0LnRvU3RyaW5nKCkKICAgICAgICAgICAgdXBpSWQgPSB1cGlJZElucHV0LnRleHQudG9TdHJpbmcoKQogICAgICAgICAgICBzZXR1cERvbmUgPSB0cnVlCiAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHkoSW50ZW50KHRoaXMsIEFtb3VudFBhZEFjdGl2aXR5OjpjbGFzcy5qYXZhKSkKICAgICAgICAgICAgZmluaXNoKCkKICAgICAgICB9CgogICAgICAgIHNob3dTdGVwKDEpCiAgICAgICAgc2hvcE5hbWVJbnB1dC5yZXF1ZXN0Rm9jdXMoKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHNob3dFcnJvcih2aWV3OiBUZXh0VmlldywgbWVzc2FnZTogU3RyaW5nKSB7CiAgICAgICAgdmlldy50ZXh0ID0gbWVzc2FnZQogICAgICAgIHZpZXcudmlzaWJpbGl0eSA9IFZpZXcuVklTSUJMRQogICAgfQoKICAgIHByaXZhdGUgZnVuIHNob3dTdGVwKHN0ZXA6IEludCkgewogICAgICAgIHN0ZXBTaG9wLnZpc2liaWxpdHkgPSBpZiAoc3RlcCA9PSAxKSBWaWV3LlZJU0lCTEUgZWxzZSBWaWV3LkdPTkUKICAgICAgICBzdGVwVXBpLnZpc2liaWxpdHkgPSBpZiAoc3RlcCA9PSAyKSBWaWV3LlZJU0lCTEUgZWxzZSBWaWV3LkdPTkUKICAgICAgICBzdGVwQ29uZmlybS52aXNpYmlsaXR5ID0gaWYgKHN0ZXAgPT0gMykgVmlldy5WSVNJQkxFIGVsc2UgVmlldy5HT05FCiAgICAgICAgc3RlcExhYmVsLnRleHQgPSB3aGVuIChzdGVwKSB7CiAgICAgICAgICAgIDEgLT4gIlN0ZXAgMSBvZiAzIOKAlCBZb3VyIFNob3AiCiAgICAgICAgICAgIDIgLT4gIlN0ZXAgMiBvZiAzIOKAlCBZb3VyIFVQSSBJRCIKICAgICAgICAgICAgZWxzZSAtPiAiU3RlcCAzIG9mIDMg4oCUIENoZWNrIGFuZCBTYXZlIgogICAgICAgIH0KICAgICAgICB3aGVuIChzdGVwKSB7CiAgICAgICAgICAgIDEgLT4gc2hvcE5hbWVJbnB1dC5yZXF1ZXN0Rm9jdXMoKQogICAgICAgICAgICAyIC0+IHVwaUlkSW5wdXQucmVxdWVzdEZvY3VzKCkKICAgICAgICAgICAgMyAtPiB7CiAgICAgICAgICAgICAgICB2YWwgbmFtZSA9IHNob3BOYW1lSW5wdXQudGV4dC50b1N0cmluZygpLnRyaW0oKQogICAgICAgICAgICAgICAgdmFsIGlkID0gdXBpSWRJbnB1dC50ZXh0LnRvU3RyaW5nKCkudHJpbSgpCiAgICAgICAgICAgICAgICBmaW5kVmlld0J5SWQ8VGV4dFZpZXc+KFIuaWQuY29uZmlybVNob3BOYW1lKS50ZXh0ID0gbmFtZQogICAgICAgICAgICAgICAgZmluZFZpZXdCeUlkPFRleHRWaWV3PihSLmlkLmNvbmZpcm1VcGlJZCkudGV4dCA9IGlkCiAgICAgICAgICAgICAgICB2YWwgdGVzdFFyID0gUXJIZWxwZXIucXJCaXRtYXAoUXJIZWxwZXIudXBpVXJpKGlkLCBuYW1lLCAxLjApLCA2MDApCiAgICAgICAgICAgICAgICBmaW5kVmlld0J5SWQ8SW1hZ2VWaWV3PihSLmlkLnRlc3RRckltYWdlKS5zZXRJbWFnZUJpdG1hcCh0ZXN0UXIpCiAgICAgICAgICAgICAgICBmaW5kVmlld0J5SWQ8QnV0dG9uPihSLmlkLnNhdmVCdXR0b24pLnJlcXVlc3RGb2N1cygpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0K
+package `in`.screenpe.app
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import `in`.screenpe.app.ScreenPePrefs.setupDone
+import `in`.screenpe.app.ScreenPePrefs.shopName
+import `in`.screenpe.app.ScreenPePrefs.upiId
+
+/** First-launch setup: Shop Name -> UPI ID -> Confirm with a ₹1.00 test QR -> Save. */
+class SetupWizardActivity : Activity() {
+
+    private lateinit var stepLabel: TextView
+    private lateinit var stepShop: View
+    private lateinit var stepUpi: View
+    private lateinit var stepConfirm: View
+    private lateinit var shopNameInput: EditText
+    private lateinit var upiIdInput: EditText
+    private lateinit var shopError: TextView
+    private lateinit var upiError: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_setup_wizard)
+
+        stepLabel = findViewById(R.id.stepLabel)
+        stepShop = findViewById(R.id.stepShop)
+        stepUpi = findViewById(R.id.stepUpi)
+        stepConfirm = findViewById(R.id.stepConfirm)
+        shopNameInput = findViewById(R.id.shopNameInput)
+        upiIdInput = findViewById(R.id.upiIdInput)
+        shopError = findViewById(R.id.shopError)
+        upiError = findViewById(R.id.upiError)
+
+        // Prefill if the user is re-running setup after a partial attempt.
+        if (shopName.isNotEmpty()) shopNameInput.setText(shopName)
+        if (upiId.isNotEmpty()) upiIdInput.setText(upiId)
+
+        findViewById<Button>(R.id.shopNextButton).setOnClickListener {
+            val name = shopNameInput.text.toString().trim()
+            if (name.length < 2) {
+                showError(shopError, "Please enter your shop name.")
+            } else {
+                shopError.visibility = View.GONE
+                showStep(2)
+            }
+        }
+
+        findViewById<Button>(R.id.upiBackButton).setOnClickListener { showStep(1) }
+        findViewById<Button>(R.id.upiNextButton).setOnClickListener {
+            val id = upiIdInput.text.toString().trim()
+            if (!ScreenPePrefs.isValidUpiId(id)) {
+                showError(upiError, "This UPI ID does not look right. It must contain \"@\", for example yourname@okbank. Please check and try again.")
+            } else {
+                upiError.visibility = View.GONE
+                showStep(3)
+            }
+        }
+
+        findViewById<Button>(R.id.confirmBackButton).setOnClickListener { showStep(2) }
+        findViewById<Button>(R.id.saveButton).setOnClickListener {
+            shopName = shopNameInput.text.toString()
+            upiId = upiIdInput.text.toString()
+            setupDone = true
+            startActivity(Intent(this, AmountPadActivity::class.java))
+            finish()
+        }
+
+        showStep(1)
+        shopNameInput.requestFocus()
+    }
+
+    private fun showError(view: TextView, message: String) {
+        view.text = message
+        view.visibility = View.VISIBLE
+    }
+
+    private fun showStep(step: Int) {
+        stepShop.visibility = if (step == 1) View.VISIBLE else View.GONE
+        stepUpi.visibility = if (step == 2) View.VISIBLE else View.GONE
+        stepConfirm.visibility = if (step == 3) View.VISIBLE else View.GONE
+        stepLabel.text = when (step) {
+            1 -> "Step 1 of 3 — Your Shop"
+            2 -> "Step 2 of 3 — Your UPI ID"
+            else -> "Step 3 of 3 — Check and Save"
+        }
+        when (step) {
+            1 -> shopNameInput.requestFocus()
+            2 -> upiIdInput.requestFocus()
+            3 -> {
+                val name = shopNameInput.text.toString().trim()
+                val id = upiIdInput.text.toString().trim()
+                findViewById<TextView>(R.id.confirmShopName).text = name
+                findViewById<TextView>(R.id.confirmUpiId).text = id
+                val testQr = QrHelper.qrBitmap(QrHelper.upiUri(id, name, 1.0), 600)
+                findViewById<ImageView>(R.id.testQrImage).setImageBitmap(testQr)
+                findViewById<Button>(R.id.saveButton).requestFocus()
+            }
+        }
+    }
+}

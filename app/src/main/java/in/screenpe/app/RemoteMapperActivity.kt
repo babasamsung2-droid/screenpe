@@ -1,1 +1,125 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZQppbXBvcnQgYW5kcm9pZC5wcm92aWRlci5TZXR0aW5ncwppbXBvcnQgYW5kcm9pZC52aWV3LktleUV2ZW50CmltcG9ydCBhbmRyb2lkLnZpZXcuVmlldwppbXBvcnQgYW5kcm9pZC53aWRnZXQuQnV0dG9uCmltcG9ydCBhbmRyb2lkLndpZGdldC5UZXh0VmlldwppbXBvcnQgYGluYC5zY3JlZW5wZS5hcHAuU2NyZWVuUGVQcmVmcy5tYXBwZWRLZXlDb2RlCgovKioKICogIlRlYWNoIFlvdXIgQnV0dG9uIjogdGhlIHNob3BrZWVwZXIgcHJlc3NlcyBhbnkgcmVtb3RlIGJ1dHRvbiBhbmQgU2NyZWVuUGUKICogbGVhcm5zIGl0cyBBbmRyb2lkIGtleWNvZGUuIEJlY2F1c2UgdGhlIGNvZGUgaXMgbGVhcm5lZCAobm90IGhhcmQtY29kZWQpLAogKiB0aGUgbWFwcGVyIHdvcmtzIHdpdGggYW55IFRWIGJyYW5kJ3MgcmVtb3RlLgogKgogKiBMaXN0ZW5pbmcgd29ya3MgdGhyb3VnaCBkaXNwYXRjaEtleUV2ZW50LCB3aGljaCBzZWVzIGV2ZXJ5IGtleSBkZWxpdmVyZWQgdG8KICogdGhpcyBhY3Rpdml0eSDigJQgaW5jbHVkaW5nIEhvbWUgb24gc29tZSBUVnMuIEhvbWUgYW5kIHZlbmRvciBzdHJlYW1pbmcKICogYnV0dG9ucyBhcmUgc3RpbGwgaW50ZXJjZXB0ZWQgYnkgdGhlIHN5c3RlbSAvIHZlbmRvciBhcHBzIHN5c3RlbS13aWRlLCBzbwogKiB0aGUgbWFwcGVyIHdhcm5zIGFib3V0IHRoZW0gaW5zdGVhZCBvZiBwcmV0ZW5kaW5nIHRoZXkgd2lsbCB3b3JrLgogKi8KY2xhc3MgUmVtb3RlTWFwcGVyQWN0aXZpdHkgOiBBY3Rpdml0eSgpIHsKCiAgICBwcml2YXRlIHZhciBsaXN0ZW5pbmcgPSBmYWxzZQogICAgcHJpdmF0ZSB2YXIgZGV0ZWN0ZWRLZXlDb2RlOiBJbnQgPSBTY3JlZW5QZVByZWZzLk5PX01BUFBJTkcKCiAgICBwcml2YXRlIGxhdGVpbml0IHZhciBjdXJyZW50VmlldzogVGV4dFZpZXcKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHN0YXR1c1ZpZXc6IFRleHRWaWV3CiAgICBwcml2YXRlIGxhdGVpbml0IHZhciB3YXJuaW5nVmlldzogVGV4dFZpZXcKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHNhdmVCdXR0b246IEJ1dHRvbgogICAgcHJpdmF0ZSBsYXRlaW5pdCB2YXIgdGVhY2hCdXR0b246IEJ1dHRvbgoKICAgIG92ZXJyaWRlIGZ1biBvbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpCiAgICAgICAgc2V0Q29udGVudFZpZXcoUi5sYXlvdXQuYWN0aXZpdHlfcmVtb3RlX21hcHBlcikKCiAgICAgICAgY3VycmVudFZpZXcgPSBmaW5kVmlld0J5SWQoUi5pZC5tYXBwZXJDdXJyZW50KQogICAgICAgIHN0YXR1c1ZpZXcgPSBmaW5kVmlld0J5SWQoUi5pZC5tYXBwZXJTdGF0dXMpCiAgICAgICAgd2FybmluZ1ZpZXcgPSBmaW5kVmlld0J5SWQoUi5pZC5tYXBwZXJXYXJuaW5nKQogICAgICAgIHNhdmVCdXR0b24gPSBmaW5kVmlld0J5SWQoUi5pZC5tYXBwZXJTYXZlQnV0dG9uKQogICAgICAgIHRlYWNoQnV0dG9uID0gZmluZFZpZXdCeUlkKFIuaWQudGVhY2hCdXR0b24pCgogICAgICAgIHRlYWNoQnV0dG9uLnNldE9uQ2xpY2tMaXN0ZW5lciB7CiAgICAgICAgICAgIGxpc3RlbmluZyA9IHRydWUKICAgICAgICAgICAgZGV0ZWN0ZWRLZXlDb2RlID0gU2NyZWVuUGVQcmVmcy5OT19NQVBQSU5HCiAgICAgICAgICAgIHNhdmVCdXR0b24uaXNFbmFibGVkID0gZmFsc2UKICAgICAgICAgICAgd2FybmluZ1ZpZXcudmlzaWJpbGl0eSA9IFZpZXcuR09ORQogICAgICAgICAgICBzdGF0dXNWaWV3LnRleHQgPSAiTm93IHByZXNzIHRoZSByZW1vdGUgYnV0dG9uIHlvdSB3YW50IHRvIHVzZSBmb3IgU2NyZWVuUGXigKYiCiAgICAgICAgICAgIC8vIEtlZXAgZm9jdXMgb24gdGhpcyBzY3JlZW4gc28gdGhlIG5leHQga2V5IHByZXNzIGlzIGNhcHR1cmVkIGhlcmUuCiAgICAgICAgICAgIHRlYWNoQnV0dG9uLnJlcXVlc3RGb2N1cygpCiAgICAgICAgfQoKICAgICAgICBzYXZlQnV0dG9uLnNldE9uQ2xpY2tMaXN0ZW5lciB7CiAgICAgICAgICAgIGlmIChkZXRlY3RlZEtleUNvZGUgIT0gU2NyZWVuUGVQcmVmcy5OT19NQVBQSU5HKSB7CiAgICAgICAgICAgICAgICBtYXBwZWRLZXlDb2RlID0gZGV0ZWN0ZWRLZXlDb2RlCiAgICAgICAgICAgICAgICBzdGF0dXNWaWV3LnRleHQgPQogICAgICAgICAgICAgICAgICAgICJTYXZlZC4gWW91ciBTY3JlZW5QZSBidXR0b24gaXMgbm93OiAke1NjcmVlblBlUHJlZnMua2V5TmFtZShkZXRlY3RlZEtleUNvZGUpfSAoY29kZSAkZGV0ZWN0ZWRLZXlDb2RlKS5cbiIgKwogICAgICAgICAgICAgICAgICAgICAgICAiVHVybiBPbiB0aGUgU2NyZWVuUGUgQnV0dG9uIExpc3RlbmVyIGluIEFjY2Vzc2liaWxpdHkgU2V0dGluZ3MsIHRoZW4gdGVzdCB5b3VyIGJ1dHRvbiBmcm9tIHRoZSBUViBob21lIHNjcmVlbi4iCiAgICAgICAgICAgICAgICByZWZyZXNoQ3VycmVudCgpCiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQubWFwcGVyQ2xlYXJCdXR0b24pLnNldE9uQ2xpY2tMaXN0ZW5lciB7CiAgICAgICAgICAgIG1hcHBlZEtleUNvZGUgPSBTY3JlZW5QZVByZWZzLk5PX01BUFBJTkcKICAgICAgICAgICAgZGV0ZWN0ZWRLZXlDb2RlID0gU2NyZWVuUGVQcmVmcy5OT19NQVBQSU5HCiAgICAgICAgICAgIHNhdmVCdXR0b24uaXNFbmFibGVkID0gZmFsc2UKICAgICAgICAgICAgd2FybmluZ1ZpZXcudmlzaWJpbGl0eSA9IFZpZXcuR09ORQogICAgICAgICAgICBzdGF0dXNWaWV3LnRleHQgPSAiTWFwcGluZyBjbGVhcmVkLiBObyByZW1vdGUgYnV0dG9uIHdpbGwgb3BlbiBTY3JlZW5QZSB1bnRpbCB5b3UgdGVhY2ggb25lLiIKICAgICAgICAgICAgcmVmcmVzaEN1cnJlbnQoKQogICAgICAgIH0KCiAgICAgICAgZmluZFZpZXdCeUlkPEJ1dHRvbj4oUi5pZC5tYXBwZXJBY2Nlc3NpYmlsaXR5QnV0dG9uKS5zZXRPbkNsaWNrTGlzdGVuZXIgewogICAgICAgICAgICBzdGFydEFjdGl2aXR5KEludGVudChTZXR0aW5ncy5BQ1RJT05fQUNDRVNTSUJJTElUWV9TRVRUSU5HUykpCiAgICAgICAgfQoKICAgICAgICBzdGF0dXNWaWV3LnRleHQgPSAiUHJlc3Mg4oCcVGVhY2ggWW91ciBCdXR0b27igJ0sIHRoZW4gcHJlc3MgYSBidXR0b24gb24geW91ciByZW1vdGUuIgogICAgICAgIHJlZnJlc2hDdXJyZW50KCkKICAgICAgICB0ZWFjaEJ1dHRvbi5yZXF1ZXN0Rm9jdXMoKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHJlZnJlc2hDdXJyZW50KCkgewogICAgICAgIGN1cnJlbnRWaWV3LnRleHQgPSBpZiAobWFwcGVkS2V5Q29kZSA9PSBTY3JlZW5QZVByZWZzLk5PX01BUFBJTkcpIHsKICAgICAgICAgICAgIkN1cnJlbnQgU2NyZWVuUGUgYnV0dG9uOiBub25lIgogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICJDdXJyZW50IFNjcmVlblBlIGJ1dHRvbjogJHtTY3JlZW5QZVByZWZzLmtleU5hbWUobWFwcGVkS2V5Q29kZSl9IChjb2RlICRtYXBwZWRLZXlDb2RlKSIKICAgICAgICB9CiAgICB9CgogICAgb3ZlcnJpZGUgZnVuIGRpc3BhdGNoS2V5RXZlbnQoZXZlbnQ6IEtleUV2ZW50KTogQm9vbGVhbiB7CiAgICAgICAgaWYgKGxpc3RlbmluZyAmJiBldmVudC5hY3Rpb24gPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04gJiYgZXZlbnQucmVwZWF0Q291bnQgPT0gMCkgewogICAgICAgICAgICB2YWwgY29kZSA9IGV2ZW50LmtleUNvZGUKICAgICAgICAgICAgLy8gVGhlIFRlYWNoIGJ1dHRvbiBpdHNlbGYgaXMgb3BlcmF0ZWQgd2l0aCBPSy9FbnRlciDigJQgbmV2ZXIgbGVhcm4gdGhvc2UsCiAgICAgICAgICAgIC8vIG5vciB0aGUgbmF2aWdhdGlvbiBrZXlzIFNjcmVlblBlIG5lZWRzIGZvciBpdHMgb3duIHNjcmVlbnMuCiAgICAgICAgICAgIGlmIChjb2RlID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9DRU5URVIgfHwgY29kZSA9PSBLZXlFdmVudC5LRVlDT0RFX0VOVEVSIHx8CiAgICAgICAgICAgICAgICBjb2RlID09IEtleUV2ZW50LktFWUNPREVfTlVNUEFEX0VOVEVSCiAgICAgICAgICAgICkgewogICAgICAgICAgICAgICAgcmV0dXJuIHN1cGVyLmRpc3BhdGNoS2V5RXZlbnQoZXZlbnQpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgbGlzdGVuaW5nID0gZmFsc2UKICAgICAgICAgICAgaWYgKFNjcmVlblBlUHJlZnMuaXNSZXNlcnZlZEZvckFwcChjb2RlKSkgewogICAgICAgICAgICAgICAgZGV0ZWN0ZWRLZXlDb2RlID0gU2NyZWVuUGVQcmVmcy5OT19NQVBQSU5HCiAgICAgICAgICAgICAgICBzYXZlQnV0dG9uLmlzRW5hYmxlZCA9IGZhbHNlCiAgICAgICAgICAgICAgICB3YXJuaW5nVmlldy50ZXh0ID0KICAgICAgICAgICAgICAgICAgICAiVGhhdCBidXR0b24gKCR7U2NyZWVuUGVQcmVmcy5rZXlOYW1lKGNvZGUpfSkgaXMgbmVlZGVkIHRvIHVzZSBTY3JlZW5QZSdzIG93biBzY3JlZW5zLCBzbyBpdCBjYW5ub3QgYmUgeW91ciBTY3JlZW5QZSBidXR0b24uIFBsZWFzZSB0ZWFjaCBhIGRpZmZlcmVudCBidXR0b24uIgogICAgICAgICAgICAgICAgd2FybmluZ1ZpZXcudmlzaWJpbGl0eSA9IFZpZXcuVklTSUJMRQogICAgICAgICAgICAgICAgc3RhdHVzVmlldy50ZXh0ID0gIlBsZWFzZSB0ZWFjaCBhIGRpZmZlcmVudCBidXR0b24uIgogICAgICAgICAgICAgICAgcmV0dXJuIHRydWUKICAgICAgICAgICAgfQogICAgICAgICAgICBkZXRlY3RlZEtleUNvZGUgPSBjb2RlCiAgICAgICAgICAgIHNhdmVCdXR0b24uaXNFbmFibGVkID0gdHJ1ZQogICAgICAgICAgICBzdGF0dXNWaWV3LnRleHQgPSAiRGV0ZWN0ZWQgYnV0dG9uOiAke1NjcmVlblBlUHJlZnMua2V5TmFtZShjb2RlKX0gKGNvZGUgJGNvZGUpLlxuUHJlc3Mg4oCcU2F2ZSBCdXR0b27igJ0gdG8gdXNlIGl0LCBvciB0ZWFjaCBhZ2Fpbi4iCiAgICAgICAgICAgIHZhbCB3YXJuaW5nID0gU2NyZWVuUGVQcmVmcy5sb2NrZWRLZXlXYXJuaW5nKGNvZGUpCiAgICAgICAgICAgIGlmICh3YXJuaW5nICE9IG51bGwpIHsKICAgICAgICAgICAgICAgIHdhcm5pbmdWaWV3LnRleHQgPSB3YXJuaW5nCiAgICAgICAgICAgICAgICB3YXJuaW5nVmlldy52aXNpYmlsaXR5ID0gVmlldy5WSVNJQkxFCiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICB3YXJuaW5nVmlldy52aXNpYmlsaXR5ID0gVmlldy5HT05FCiAgICAgICAgICAgIH0KICAgICAgICAgICAgc2F2ZUJ1dHRvbi5yZXF1ZXN0Rm9jdXMoKQogICAgICAgICAgICByZXR1cm4gdHJ1ZQogICAgICAgIH0KICAgICAgICByZXR1cm4gc3VwZXIuZGlzcGF0Y2hLZXlFdmVudChldmVudCkKICAgIH0KfQo=
+package `in`.screenpe.app
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.provider.Settings
+import android.view.KeyEvent
+import android.view.View
+import android.widget.Button
+import android.widget.TextView
+import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
+
+/**
+ * "Teach Your Button": the shopkeeper presses any remote button and ScreenPe
+ * learns its Android keycode. Because the code is learned (not hard-coded),
+ * the mapper works with any TV brand's remote.
+ *
+ * Listening works through dispatchKeyEvent, which sees every key delivered to
+ * this activity — including Home on some TVs. Home and vendor streaming
+ * buttons are still intercepted by the system / vendor apps system-wide, so
+ * the mapper warns about them instead of pretending they will work.
+ */
+class RemoteMapperActivity : Activity() {
+
+    private var listening = false
+    private var detectedKeyCode: Int = ScreenPePrefs.NO_MAPPING
+
+    private lateinit var currentView: TextView
+    private lateinit var statusView: TextView
+    private lateinit var warningView: TextView
+    private lateinit var saveButton: Button
+    private lateinit var teachButton: Button
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_remote_mapper)
+
+        currentView = findViewById(R.id.mapperCurrent)
+        statusView = findViewById(R.id.mapperStatus)
+        warningView = findViewById(R.id.mapperWarning)
+        saveButton = findViewById(R.id.mapperSaveButton)
+        teachButton = findViewById(R.id.teachButton)
+
+        teachButton.setOnClickListener {
+            listening = true
+            detectedKeyCode = ScreenPePrefs.NO_MAPPING
+            saveButton.isEnabled = false
+            warningView.visibility = View.GONE
+            statusView.text = "Now press the remote button you want to use for ScreenPe…"
+            // Keep focus on this screen so the next key press is captured here.
+            teachButton.requestFocus()
+        }
+
+        saveButton.setOnClickListener {
+            if (detectedKeyCode != ScreenPePrefs.NO_MAPPING) {
+                mappedKeyCode = detectedKeyCode
+                statusView.text =
+                    "Saved. Your ScreenPe button is now: ${ScreenPePrefs.keyName(detectedKeyCode)} (code $detectedKeyCode).\n" +
+                        "Turn On the ScreenPe Button Listener in Accessibility Settings, then test your button from the TV home screen."
+                refreshCurrent()
+            }
+        }
+
+        findViewById<Button>(R.id.mapperClearButton).setOnClickListener {
+            mappedKeyCode = ScreenPePrefs.NO_MAPPING
+            detectedKeyCode = ScreenPePrefs.NO_MAPPING
+            saveButton.isEnabled = false
+            warningView.visibility = View.GONE
+            statusView.text = "Mapping cleared. No remote button will open ScreenPe until you teach one."
+            refreshCurrent()
+        }
+
+        findViewById<Button>(R.id.mapperAccessibilityButton).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
+
+        statusView.text = "Press “Teach Your Button”, then press a button on your remote."
+        refreshCurrent()
+        teachButton.requestFocus()
+    }
+
+    private fun refreshCurrent() {
+        currentView.text = if (mappedKeyCode == ScreenPePrefs.NO_MAPPING) {
+            "Current ScreenPe button: none"
+        } else {
+            "Current ScreenPe button: ${ScreenPePrefs.keyName(mappedKeyCode)} (code $mappedKeyCode)"
+        }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (listening && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+            val code = event.keyCode
+            // The Teach button itself is operated with OK/Enter — never learn those,
+            // nor the navigation keys ScreenPe needs for its own screens.
+            if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER ||
+                code == KeyEvent.KEYCODE_NUMPAD_ENTER
+            ) {
+                return super.dispatchKeyEvent(event)
+            }
+            listening = false
+            if (ScreenPePrefs.isReservedForApp(code)) {
+                detectedKeyCode = ScreenPePrefs.NO_MAPPING
+                saveButton.isEnabled = false
+                warningView.text =
+                    "That button (${ScreenPePrefs.keyName(code)}) is needed to use ScreenPe's own screens, so it cannot be your ScreenPe button. Please teach a different button."
+                warningView.visibility = View.VISIBLE
+                statusView.text = "Please teach a different button."
+                return true
+            }
+            detectedKeyCode = code
+            saveButton.isEnabled = true
+            statusView.text = "Detected button: ${ScreenPePrefs.keyName(code)} (code $code).\nPress “Save Button” to use it, or teach again."
+            val warning = ScreenPePrefs.lockedKeyWarning(code)
+            if (warning != null) {
+                warningView.text = warning
+                warningView.visibility = View.VISIBLE
+            } else {
+                warningView.visibility = View.GONE
+            }
+            saveButton.requestFocus()
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+}

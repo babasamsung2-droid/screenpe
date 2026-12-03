@@ -1,1 +1,45 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuQml0bWFwCmltcG9ydCBhbmRyb2lkLmdyYXBoaWNzLkNvbG9yCmltcG9ydCBjb20uZ29vZ2xlLnp4aW5nLkJhcmNvZGVGb3JtYXQKaW1wb3J0IGNvbS5nb29nbGUuenhpbmcuRW5jb2RlSGludFR5cGUKaW1wb3J0IGNvbS5nb29nbGUuenhpbmcuTXVsdGlGb3JtYXRXcml0ZXIKaW1wb3J0IGphdmEubmV0LlVSTEVuY29kZXIKaW1wb3J0IGphdmEudXRpbC5FbnVtTWFwCmltcG9ydCBqYXZhLnV0aWwuTG9jYWxlCgovKiogQnVpbGRzIFVQSSBwYXltZW50IHN0cmluZ3MgYW5kIHJlbmRlcnMgUVIgYml0bWFwcyBmdWxseSBvZmZsaW5lIHdpdGggWlhpbmcuICovCm9iamVjdCBRckhlbHBlciB7CgogICAgLyoqCiAgICAgKiB1cGk6Ly9wYXk/cGE9PHVwaUlkPiZwbj08c2hvcE5hbWU+JmFtPTxhbW91bnQ+JmN1PUlOUgogICAgICogVGhlIGFtb3VudCBpcyBhbHdheXMgZm9ybWF0dGVkIHdpdGggZXhhY3RseSB0d28gZGVjaW1hbCBwbGFjZXMuCiAgICAgKi8KICAgIGZ1biB1cGlVcmkodXBpSWQ6IFN0cmluZywgc2hvcE5hbWU6IFN0cmluZywgYW1vdW50OiBEb3VibGUpOiBTdHJpbmcgewogICAgICAgIHZhbCBwYSA9IFVSTEVuY29kZXIuZW5jb2RlKHVwaUlkLnRyaW0oKSwgIlVURi04IikKICAgICAgICB2YWwgcG4gPSBVUkxFbmNvZGVyLmVuY29kZShzaG9wTmFtZS50cmltKCksICJVVEYtOCIpCiAgICAgICAgdmFsIGFtID0gU3RyaW5nLmZvcm1hdChMb2NhbGUuVVMsICIlLjJmIiwgYW1vdW50KQogICAgICAgIHJldHVybiAidXBpOi8vcGF5P3BhPSRwYSZwbj0kcG4mYW09JGFtJmN1PUlOUiIKICAgIH0KCiAgICAvKiogUmVuZGVycyBbY29udGVudF0gYXMgYSBzcXVhcmUgYmxhY2stb24td2hpdGUgUVIgYml0bWFwLiBSdW5zIGZpbmUgb24gdGhlIFVJIHRocmVhZCBmb3Igb25lIFFSLiAqLwogICAgZnVuIHFyQml0bWFwKGNvbnRlbnQ6IFN0cmluZywgc2l6ZVB4OiBJbnQgPSA4ODApOiBCaXRtYXAgewogICAgICAgIHZhbCBoaW50cyA9IEVudW1NYXA8RW5jb2RlSGludFR5cGUsIEFueT4oRW5jb2RlSGludFR5cGU6OmNsYXNzLmphdmEpLmFwcGx5IHsKICAgICAgICAgICAgcHV0KEVuY29kZUhpbnRUeXBlLkNIQVJBQ1RFUl9TRVQsICJVVEYtOCIpCiAgICAgICAgICAgIHB1dChFbmNvZGVIaW50VHlwZS5NQVJHSU4sIDEpCiAgICAgICAgfQogICAgICAgIHZhbCBtYXRyaXggPSBNdWx0aUZvcm1hdFdyaXRlcigpLmVuY29kZShjb250ZW50LCBCYXJjb2RlRm9ybWF0LlFSX0NPREUsIHNpemVQeCwgc2l6ZVB4LCBoaW50cykKICAgICAgICB2YWwgYml0bWFwID0gQml0bWFwLmNyZWF0ZUJpdG1hcChzaXplUHgsIHNpemVQeCwgQml0bWFwLkNvbmZpZy5SR0JfNTY1KQogICAgICAgIGZvciAoeCBpbiAwIHVudGlsIHNpemVQeCkgewogICAgICAgICAgICBmb3IgKHkgaW4gMCB1bnRpbCBzaXplUHgpIHsKICAgICAgICAgICAgICAgIGJpdG1hcC5zZXRQaXhlbCh4LCB5LCBpZiAobWF0cml4LmdldCh4LCB5KSkgQ29sb3IuQkxBQ0sgZWxzZSBDb2xvci5XSElURSkKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICByZXR1cm4gYml0bWFwCiAgICB9CgogICAgLyoqICLigrkxLDI1MC41MCIgc3R5bGUgZm9ybWF0dGluZyBmb3IgZGlzcGxheS4gKi8KICAgIGZ1biBmb3JtYXRBbW91bnQoYW1vdW50OiBEb3VibGUpOiBTdHJpbmcgPQogICAgICAgICLigrkiICsgU3RyaW5nLmZvcm1hdChMb2NhbGUuVVMsICIlLC4yZiIsIGFtb3VudCkKfQo=
+package `in`.screenpe.app
+
+import android.graphics.Bitmap
+import android.graphics.Color
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.MultiFormatWriter
+import java.net.URLEncoder
+import java.util.EnumMap
+import java.util.Locale
+
+/** Builds UPI payment strings and renders QR bitmaps fully offline with ZXing. */
+object QrHelper {
+
+    /**
+     * upi://pay?pa=<upiId>&pn=<shopName>&am=<amount>&cu=INR
+     * The amount is always formatted with exactly two decimal places.
+     */
+    fun upiUri(upiId: String, shopName: String, amount: Double): String {
+        val pa = URLEncoder.encode(upiId.trim(), "UTF-8")
+        val pn = URLEncoder.encode(shopName.trim(), "UTF-8")
+        val am = String.format(Locale.US, "%.2f", amount)
+        return "upi://pay?pa=$pa&pn=$pn&am=$am&cu=INR"
+    }
+
+    /** Renders [content] as a square black-on-white QR bitmap. Runs fine on the UI thread for one QR. */
+    fun qrBitmap(content: String, sizePx: Int = 880): Bitmap {
+        val hints = EnumMap<EncodeHintType, Any>(EncodeHintType::class.java).apply {
+            put(EncodeHintType.CHARACTER_SET, "UTF-8")
+            put(EncodeHintType.MARGIN, 1)
+        }
+        val matrix = MultiFormatWriter().encode(content, BarcodeFormat.QR_CODE, sizePx, sizePx, hints)
+        val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.RGB_565)
+        for (x in 0 until sizePx) {
+            for (y in 0 until sizePx) {
+                bitmap.setPixel(x, y, if (matrix.get(x, y)) Color.BLACK else Color.WHITE)
+            }
+        }
+        return bitmap
+    }
+
+    /** "₹1,250.50" style formatting for display. */
+    fun formatAmount(amount: Double): String =
+        "₹" + String.format(Locale.US, "%,.2f", amount)
+}

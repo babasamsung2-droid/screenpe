@@ -1,1 +1,43 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuYWNjZXNzaWJpbGl0eXNlcnZpY2UuQWNjZXNzaWJpbGl0eVNlcnZpY2UKaW1wb3J0IGFuZHJvaWQuY29udGVudC5JbnRlbnQKaW1wb3J0IGFuZHJvaWQudmlldy5LZXlFdmVudAppbXBvcnQgYW5kcm9pZC52aWV3LmFjY2Vzc2liaWxpdHkuQWNjZXNzaWJpbGl0eUV2ZW50CmltcG9ydCBgaW5gLnNjcmVlbnBlLmFwcC5TY3JlZW5QZVByZWZzLm1hcHBlZEtleUNvZGUKCi8qKgogKiBMaXN0ZW5zIHN5c3RlbS13aWRlIGZvciB0aGUgc2luZ2xlIHJlbW90ZSBidXR0b24gdGhlIHNob3BrZWVwZXIgdGF1Z2h0IGluCiAqIHRoZSBSZW1vdGUgTWFwcGVyLCBhbmQgb3BlbnMgU2NyZWVuUGUgd2hlbiBpdCBpcyBwcmVzc2VkLgogKgogKiBBbmRyb2lkIG9ubHkgZGVsaXZlcnMga2V5IGV2ZW50cyB0byB0aGlzIHNlcnZpY2UgYWZ0ZXIgdGhlIHVzZXIgbWFudWFsbHkKICogZW5hYmxlcyAiU2NyZWVuUGUgQnV0dG9uIExpc3RlbmVyIiBpbiBTZXR0aW5ncyA+IEFjY2Vzc2liaWxpdHkuIFRoZXJlIGlzCiAqIG5vIHdheSBmb3IgYW4gYXBwIHRvIGVuYWJsZSBpdCBpdHNlbGYsIGFuZCBTY3JlZW5QZSBkb2VzIG5vdCB0cnkuCiAqIFRoZSBzZXJ2aWNlIHJlYWRzIG5vIHNjcmVlbiBjb250ZW50IGFuZCBjb2xsZWN0cyBubyBkYXRhLgogKi8KY2xhc3MgS2V5TWFwcGVyU2VydmljZSA6IEFjY2Vzc2liaWxpdHlTZXJ2aWNlKCkgewoKICAgIG92ZXJyaWRlIGZ1biBvbkFjY2Vzc2liaWxpdHlFdmVudChldmVudDogQWNjZXNzaWJpbGl0eUV2ZW50PykgewogICAgICAgIC8vIEludGVudGlvbmFsbHkgZW1wdHk6IFNjcmVlblBlIG9ubHkgbmVlZHMga2V5IGV2ZW50cywgbm90IHNjcmVlbiBldmVudHMuCiAgICB9CgogICAgb3ZlcnJpZGUgZnVuIG9uSW50ZXJydXB0KCkgewogICAgICAgIC8vIE5vdGhpbmcgdG8gaW50ZXJydXB0OyBrZXkgbGlzdGVuaW5nIHNpbXBseSBzdG9wcyB3aXRoIHRoZSBzZXJ2aWNlLgogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvbktleUV2ZW50KGV2ZW50OiBLZXlFdmVudCk6IEJvb2xlYW4gewogICAgICAgIHZhbCBzYXZlZCA9IG1hcHBlZEtleUNvZGUKICAgICAgICBpZiAoc2F2ZWQgPT0gU2NyZWVuUGVQcmVmcy5OT19NQVBQSU5HKSByZXR1cm4gZmFsc2UKICAgICAgICBpZiAoZXZlbnQuYWN0aW9uICE9IEtleUV2ZW50LkFDVElPTl9ET1dOIHx8IGV2ZW50LnJlcGVhdENvdW50ICE9IDApIHJldHVybiBmYWxzZQogICAgICAgIGlmIChldmVudC5rZXlDb2RlICE9IHNhdmVkKSByZXR1cm4gZmFsc2UKCiAgICAgICAgdmFsIGludGVudCA9IEludGVudCh0aGlzLCBNYWluQWN0aXZpdHk6OmNsYXNzLmphdmEpLmFkZEZsYWdzKAogICAgICAgICAgICBJbnRlbnQuRkxBR19BQ1RJVklUWV9ORVdfVEFTSyBvcgogICAgICAgICAgICAgICAgSW50ZW50LkZMQUdfQUNUSVZJVFlfQ0xFQVJfVE9QIG9yCiAgICAgICAgICAgICAgICBJbnRlbnQuRkxBR19BQ1RJVklUWV9TSU5HTEVfVE9QCiAgICAgICAgKQogICAgICAgIHN0YXJ0QWN0aXZpdHkoaW50ZW50KQogICAgICAgIC8vIENvbnN1bWUgdGhlIHByZXNzIHNvIHRoZSBidXR0b24gZG9lcyBub3QgYWxzbyBhY3QgaW4gdGhlIGFwcCB1bmRlcm5lYXRoLgogICAgICAgIHJldHVybiB0cnVlCiAgICB9Cn0K
+package `in`.screenpe.app
+
+import android.accessibilityservice.AccessibilityService
+import android.content.Intent
+import android.view.KeyEvent
+import android.view.accessibility.AccessibilityEvent
+import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
+
+/**
+ * Listens system-wide for the single remote button the shopkeeper taught in
+ * the Remote Mapper, and opens ScreenPe when it is pressed.
+ *
+ * Android only delivers key events to this service after the user manually
+ * enables "ScreenPe Button Listener" in Settings > Accessibility. There is
+ * no way for an app to enable it itself, and ScreenPe does not try.
+ * The service reads no screen content and collects no data.
+ */
+class KeyMapperService : AccessibilityService() {
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        // Intentionally empty: ScreenPe only needs key events, not screen events.
+    }
+
+    override fun onInterrupt() {
+        // Nothing to interrupt; key listening simply stops with the service.
+    }
+
+    override fun onKeyEvent(event: KeyEvent): Boolean {
+        val saved = mappedKeyCode
+        if (saved == ScreenPePrefs.NO_MAPPING) return false
+        if (event.action != KeyEvent.ACTION_DOWN || event.repeatCount != 0) return false
+        if (event.keyCode != saved) return false
+
+        val intent = Intent(this, MainActivity::class.java).addFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+        )
+        startActivity(intent)
+        // Consume the press so the button does not also act in the app underneath.
+        return true
+    }
+}

@@ -1,1 +1,80 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZQppbXBvcnQgYW5kcm9pZC5wcm92aWRlci5TZXR0aW5ncwppbXBvcnQgYW5kcm9pZC52aWV3LlZpZXcKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LkJ1dHRvbgppbXBvcnQgYW5kcm9pZC53aWRnZXQuRWRpdFRleHQKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LlRleHRWaWV3CmltcG9ydCBgaW5gLnNjcmVlbnBlLmFwcC5TY3JlZW5QZVByZWZzLm1hcHBlZEtleUNvZGUKaW1wb3J0IGBpbmAuc2NyZWVucGUuYXBwLlNjcmVlblBlUHJlZnMuc2hvcE5hbWUKaW1wb3J0IGBpbmAuc2NyZWVucGUuYXBwLlNjcmVlblBlUHJlZnMudXBpSWQKCi8qKiBDaGFuZ2Ugc2hvcCBuYW1lIC8gVVBJIElELCBvcGVuIHRoZSBSZW1vdGUgTWFwcGVyLCBvcGVuIEFjY2Vzc2liaWxpdHkgU2V0dGluZ3MsIEFib3V0LiAqLwpjbGFzcyBTZXR0aW5nc0FjdGl2aXR5IDogQWN0aXZpdHkoKSB7CgogICAgcHJpdmF0ZSBsYXRlaW5pdCB2YXIgc2hvcE5hbWVJbnB1dDogRWRpdFRleHQKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHVwaUlkSW5wdXQ6IEVkaXRUZXh0CiAgICBwcml2YXRlIGxhdGVpbml0IHZhciBlcnJvclZpZXc6IFRleHRWaWV3CiAgICBwcml2YXRlIGxhdGVpbml0IHZhciBzYXZlZFZpZXc6IFRleHRWaWV3CiAgICBwcml2YXRlIGxhdGVpbml0IHZhciBtYXBwZWRWaWV3OiBUZXh0VmlldwoKICAgIG92ZXJyaWRlIGZ1biBvbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpCiAgICAgICAgc2V0Q29udGVudFZpZXcoUi5sYXlvdXQuYWN0aXZpdHlfc2V0dGluZ3MpCgogICAgICAgIHNob3BOYW1lSW5wdXQgPSBmaW5kVmlld0J5SWQoUi5pZC5zZXR0aW5nc1Nob3BOYW1lKQogICAgICAgIHVwaUlkSW5wdXQgPSBmaW5kVmlld0J5SWQoUi5pZC5zZXR0aW5nc1VwaUlkKQogICAgICAgIGVycm9yVmlldyA9IGZpbmRWaWV3QnlJZChSLmlkLnNldHRpbmdzRXJyb3IpCiAgICAgICAgc2F2ZWRWaWV3ID0gZmluZFZpZXdCeUlkKFIuaWQuc2V0dGluZ3NTYXZlZCkKICAgICAgICBtYXBwZWRWaWV3ID0gZmluZFZpZXdCeUlkKFIuaWQuc2V0dGluZ3NNYXBwZWRCdXR0b24pCgogICAgICAgIHNob3BOYW1lSW5wdXQuc2V0VGV4dChzaG9wTmFtZSkKICAgICAgICB1cGlJZElucHV0LnNldFRleHQodXBpSWQpCgogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQuc2V0dGluZ3NTYXZlQnV0dG9uKS5zZXRPbkNsaWNrTGlzdGVuZXIgeyBzYXZlKCkgfQogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQuc2V0dGluZ3NNYXBwZXJCdXR0b24pLnNldE9uQ2xpY2tMaXN0ZW5lciB7CiAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHkoSW50ZW50KHRoaXMsIFJlbW90ZU1hcHBlckFjdGl2aXR5OjpjbGFzcy5qYXZhKSkKICAgICAgICB9CiAgICAgICAgZmluZFZpZXdCeUlkPEJ1dHRvbj4oUi5pZC5zZXR0aW5nc0FjY2Vzc2liaWxpdHlCdXR0b24pLnNldE9uQ2xpY2tMaXN0ZW5lciB7CiAgICAgICAgICAgIG9wZW5BY2Nlc3NpYmlsaXR5U2V0dGluZ3MoKQogICAgICAgIH0KICAgIH0KCiAgICBvdmVycmlkZSBmdW4gb25SZXN1bWUoKSB7CiAgICAgICAgc3VwZXIub25SZXN1bWUoKQogICAgICAgIG1hcHBlZFZpZXcudGV4dCA9IGlmIChtYXBwZWRLZXlDb2RlID09IFNjcmVlblBlUHJlZnMuTk9fTUFQUElORykgewogICAgICAgICAgICAiWW91ciBTY3JlZW5QZSBidXR0b246IG5vdCBzZXQgeWV0LiBVc2UgdGhlIFJlbW90ZSBNYXBwZXIgYWJvdmUgdG8gY2hvb3NlIG9uZS4iCiAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgIllvdXIgU2NyZWVuUGUgYnV0dG9uOiAke1NjcmVlblBlUHJlZnMua2V5TmFtZShtYXBwZWRLZXlDb2RlKX0gKGNvZGUgJG1hcHBlZEtleUNvZGUpIgogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIGZ1biBzYXZlKCkgewogICAgICAgIHZhbCBuYW1lID0gc2hvcE5hbWVJbnB1dC50ZXh0LnRvU3RyaW5nKCkudHJpbSgpCiAgICAgICAgdmFsIGlkID0gdXBpSWRJbnB1dC50ZXh0LnRvU3RyaW5nKCkudHJpbSgpCiAgICAgICAgc2F2ZWRWaWV3LnZpc2liaWxpdHkgPSBWaWV3LkdPTkUKICAgICAgICBpZiAobmFtZS5sZW5ndGggPCAyKSB7CiAgICAgICAgICAgIGVycm9yVmlldy50ZXh0ID0gIlBsZWFzZSBlbnRlciB5b3VyIHNob3AgbmFtZS4iCiAgICAgICAgICAgIGVycm9yVmlldy52aXNpYmlsaXR5ID0gVmlldy5WSVNJQkxFCiAgICAgICAgICAgIHJldHVybgogICAgICAgIH0KICAgICAgICBpZiAoIVNjcmVlblBlUHJlZnMuaXNWYWxpZFVwaUlkKGlkKSkgewogICAgICAgICAgICBlcnJvclZpZXcudGV4dCA9ICJUaGlzIFVQSSBJRCBkb2VzIG5vdCBsb29rIHJpZ2h0LiBJdCBtdXN0IGNvbnRhaW4gXCJAXCIsIGZvciBleGFtcGxlIHlvdXJuYW1lQG9rYmFuay4iCiAgICAgICAgICAgIGVycm9yVmlldy52aXNpYmlsaXR5ID0gVmlldy5WSVNJQkxFCiAgICAgICAgICAgIHJldHVybgogICAgICAgIH0KICAgICAgICBlcnJvclZpZXcudmlzaWJpbGl0eSA9IFZpZXcuR09ORQogICAgICAgIHNob3BOYW1lID0gbmFtZQogICAgICAgIHVwaUlkID0gaWQKICAgICAgICBzYXZlZFZpZXcudmlzaWJpbGl0eSA9IFZpZXcuVklTSUJMRQogICAgfQoKICAgIHByaXZhdGUgZnVuIG9wZW5BY2Nlc3NpYmlsaXR5U2V0dGluZ3MoKSB7CiAgICAgICAgLy8gQW5kcm9pZCBkb2VzIG5vdCBhbGxvdyBhbiBhcHAgdG8gZW5hYmxlIGl0cyBvd24gYWNjZXNzaWJpbGl0eQogICAgICAgIC8vIHNlcnZpY2U7IHRoZSB1c2VyIG11c3Qgc3dpdGNoIGl0IG9uIGhlcmUsIG9uY2UuCiAgICAgICAgc3RhcnRBY3Rpdml0eShJbnRlbnQoU2V0dGluZ3MuQUNUSU9OX0FDQ0VTU0lCSUxJVFlfU0VUVElOR1MpKQogICAgfQp9Cg==
+package `in`.screenpe.app
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.provider.Settings
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
+import `in`.screenpe.app.ScreenPePrefs.shopName
+import `in`.screenpe.app.ScreenPePrefs.upiId
+
+/** Change shop name / UPI ID, open the Remote Mapper, open Accessibility Settings, About. */
+class SettingsActivity : Activity() {
+
+    private lateinit var shopNameInput: EditText
+    private lateinit var upiIdInput: EditText
+    private lateinit var errorView: TextView
+    private lateinit var savedView: TextView
+    private lateinit var mappedView: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_settings)
+
+        shopNameInput = findViewById(R.id.settingsShopName)
+        upiIdInput = findViewById(R.id.settingsUpiId)
+        errorView = findViewById(R.id.settingsError)
+        savedView = findViewById(R.id.settingsSaved)
+        mappedView = findViewById(R.id.settingsMappedButton)
+
+        shopNameInput.setText(shopName)
+        upiIdInput.setText(upiId)
+
+        findViewById<Button>(R.id.settingsSaveButton).setOnClickListener { save() }
+        findViewById<Button>(R.id.settingsMapperButton).setOnClickListener {
+            startActivity(Intent(this, RemoteMapperActivity::class.java))
+        }
+        findViewById<Button>(R.id.settingsAccessibilityButton).setOnClickListener {
+            openAccessibilitySettings()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mappedView.text = if (mappedKeyCode == ScreenPePrefs.NO_MAPPING) {
+            "Your ScreenPe button: not set yet. Use the Remote Mapper above to choose one."
+        } else {
+            "Your ScreenPe button: ${ScreenPePrefs.keyName(mappedKeyCode)} (code $mappedKeyCode)"
+        }
+    }
+
+    private fun save() {
+        val name = shopNameInput.text.toString().trim()
+        val id = upiIdInput.text.toString().trim()
+        savedView.visibility = View.GONE
+        if (name.length < 2) {
+            errorView.text = "Please enter your shop name."
+            errorView.visibility = View.VISIBLE
+            return
+        }
+        if (!ScreenPePrefs.isValidUpiId(id)) {
+            errorView.text = "This UPI ID does not look right. It must contain \"@\", for example yourname@okbank."
+            errorView.visibility = View.VISIBLE
+            return
+        }
+        errorView.visibility = View.GONE
+        shopName = name
+        upiId = id
+        savedView.visibility = View.VISIBLE
+    }
+
+    private fun openAccessibilitySettings() {
+        // Android does not allow an app to enable its own accessibility
+        // service; the user must switch it on here, once.
+        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+    }
+}

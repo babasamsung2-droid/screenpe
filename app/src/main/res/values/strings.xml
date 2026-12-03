@@ -1,1 +1,7 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPlNjcmVlblBlPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InRhZ2xpbmUiPkJpZyBTY3JlZW4uIEJhZGEgUVIuIFNpbXBsZSBQYXltZW50Ljwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJhY2Nlc3NpYmlsaXR5X3NlcnZpY2VfbGFiZWwiPlNjcmVlblBlIEJ1dHRvbiBMaXN0ZW5lcjwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJhY2Nlc3NpYmlsaXR5X3NlcnZpY2VfZGVzY3JpcHRpb24iPk9wZW5zIFNjcmVlblBlIHdoZW4geW91IHByZXNzIHRoZSByZW1vdGUgYnV0dG9uIHlvdSBzZWxlY3RlZCBpbiB0aGUgUmVtb3RlIE1hcHBlci4gSXQgZG9lcyBub3QgcmVhZCB5b3VyIHNjcmVlbiBvciBjb2xsZWN0IGFueSBkYXRhLjwvc3RyaW5nPgo8L3Jlc291cmNlcz4K
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScreenPe</string>
+    <string name="tagline">Big Screen. Bada QR. Simple Payment.</string>
+    <string name="accessibility_service_label">ScreenPe Button Listener</string>
+    <string name="accessibility_service_description">Opens ScreenPe when you press the remote button you selected in the Remote Mapper. It does not read your screen or collect any data.</string>
+</resources>

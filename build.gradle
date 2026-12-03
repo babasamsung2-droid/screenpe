@@ -1,1 +1,5 @@
-Ly8gVG9wLWxldmVsIGJ1aWxkIGZpbGUgZm9yIFNjcmVlblBlLgpwbHVnaW5zIHsKICAgIGlkICdjb20uYW5kcm9pZC5hcHBsaWNhdGlvbicgdmVyc2lvbiAnOC41LjInIGFwcGx5IGZhbHNlCiAgICBpZCAnb3JnLmpldGJyYWlucy5rb3RsaW4uYW5kcm9pZCcgdmVyc2lvbiAnMS45LjI0JyBhcHBseSBmYWxzZQp9Cg==
+// Top-level build file for ScreenPe.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.24' apply false
+}

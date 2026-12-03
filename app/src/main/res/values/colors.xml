@@ -1,1 +1,11 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxjb2xvciBuYW1lPSJzY3JlZW5wZV9iYWNrZ3JvdW5kIj4jMEIxMjIwPC9jb2xvcj4KICAgIDxjb2xvciBuYW1lPSJzY3JlZW5wZV9zdXJmYWNlIj4jMTYyMzNDPC9jb2xvcj4KICAgIDxjb2xvciBuYW1lPSJzY3JlZW5wZV9zdXJmYWNlX2ZvY3VzZWQiPiMxRjZGRUI8L2NvbG9yPgogICAgPGNvbG9yIG5hbWU9InNjcmVlbnBlX3RleHRfcHJpbWFyeSI+I0ZGRkZGRjwvY29sb3I+CiAgICA8Y29sb3IgbmFtZT0ic2NyZWVucGVfdGV4dF9zZWNvbmRhcnkiPiNCOEM0RDY8L2NvbG9yPgogICAgPGNvbG9yIG5hbWU9InNjcmVlbnBlX2FjY2VudCI+I0ZGQzUzMTwvY29sb3I+CiAgICA8Y29sb3IgbmFtZT0ic2NyZWVucGVfZXJyb3IiPiNGRjZCNkI8L2NvbG9yPgogICAgPGNvbG9yIG5hbWU9InNjcmVlbnBlX3FyX2JhY2tncm91bmQiPiNGRkZGRkY8L2NvbG9yPgo8L3Jlc291cmNlcz4K
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="screenpe_background">#0B1220</color>
+    <color name="screenpe_surface">#16233C</color>
+    <color name="screenpe_surface_focused">#1F6FEB</color>
+    <color name="screenpe_text_primary">#FFFFFF</color>
+    <color name="screenpe_text_secondary">#B8C4D6</color>
+    <color name="screenpe_accent">#FFC531</color>
+    <color name="screenpe_error">#FF6B6B</color>
+    <color name="screenpe_qr_background">#FFFFFF</color>
+</resources>

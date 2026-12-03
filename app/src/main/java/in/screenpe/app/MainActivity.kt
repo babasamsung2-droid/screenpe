@@ -1,1 +1,35 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZQppbXBvcnQgYGluYC5zY3JlZW5wZS5hcHAuU2NyZWVuUGVQcmVmcy5zZXR1cERvbmUKCi8qKgogKiBMYXVuY2hlciBlbnRyeSBwb2ludC4gSXQgbmV2ZXIgc2hvd3MgaXRzIG93biBzY3JlZW46IGl0IHNlbmRzIHRoZSB1c2VyIHRvCiAqIHRoZSBTZXR1cCBXaXphcmQgb24gZmlyc3QgbGF1bmNoLCBhbmQgc3RyYWlnaHQgdG8gdGhlIEFtb3VudCBQYWQgYWZ0ZXIgdGhhdC4KICogS2V5TWFwcGVyU2VydmljZSBhbHNvIGxhdW5jaGVzIHRoaXMgYWN0aXZpdHksIHNvIHRoZSBtYXBwZWQgcmVtb3RlIGJ1dHRvbgogKiBmb2xsb3dzIGV4YWN0bHkgdGhlIHNhbWUgcnVsZS4KICovCmNsYXNzIE1haW5BY3Rpdml0eSA6IEFjdGl2aXR5KCkgewoKICAgIG92ZXJyaWRlIGZ1biBvbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpCiAgICAgICAgcm91dGUoKQogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvbk5ld0ludGVudChpbnRlbnQ6IEludGVudD8pIHsKICAgICAgICBzdXBlci5vbk5ld0ludGVudChpbnRlbnQpCiAgICAgICAgcm91dGUoKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHJvdXRlKCkgewogICAgICAgIHZhbCB0YXJnZXQgPSBpZiAoc2V0dXBEb25lKSBBbW91bnRQYWRBY3Rpdml0eTo6Y2xhc3MuamF2YSBlbHNlIFNldHVwV2l6YXJkQWN0aXZpdHk6OmNsYXNzLmphdmEKICAgICAgICBzdGFydEFjdGl2aXR5KAogICAgICAgICAgICBJbnRlbnQodGhpcywgdGFyZ2V0KS5hZGRGbGFncygKICAgICAgICAgICAgICAgIEludGVudC5GTEFHX0FDVElWSVRZX0NMRUFSX1RPUCBvciBJbnRlbnQuRkxBR19BQ1RJVklUWV9TSU5HTEVfVE9QCiAgICAgICAgICAgICkKICAgICAgICApCiAgICAgICAgZmluaXNoKCkKICAgIH0KfQo=
+package `in`.screenpe.app
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import `in`.screenpe.app.ScreenPePrefs.setupDone
+
+/**
+ * Launcher entry point. It never shows its own screen: it sends the user to
+ * the Setup Wizard on first launch, and straight to the Amount Pad after that.
+ * KeyMapperService also launches this activity, so the mapped remote button
+ * follows exactly the same rule.
+ */
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        route()
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        route()
+    }
+
+    private fun route() {
+        val target = if (setupDone) AmountPadActivity::class.java else SetupWizardActivity::class.java
+        startActivity(
+            Intent(this, target).addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            )
+        )
+        finish()
+    }
+}

@@ -1,1 +1,32 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5CmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZQppbXBvcnQgYW5kcm9pZC53aWRnZXQuSW1hZ2VWaWV3CmltcG9ydCBhbmRyb2lkLndpZGdldC5UZXh0VmlldwppbXBvcnQgYGluYC5zY3JlZW5wZS5hcHAuU2NyZWVuUGVQcmVmcy5zaG9wTmFtZQppbXBvcnQgYGluYC5zY3JlZW5wZS5hcHAuU2NyZWVuUGVQcmVmcy51cGlJZAoKLyoqCiAqIEZ1bGwtc2NyZWVuIHBheW1lbnQgUVIuIEJhY2sgcmV0dXJucyB0byB0aGUgQW1vdW50IFBhZCwgd2hpY2ggY2xlYXJzCiAqIGl0c2VsZiBpbiBvblJlc3VtZSwgc28gdGhlIG5leHQgY3VzdG9tZXIgc3RhcnRzIGZyb20g4oK5MC4KICovCmNsYXNzIFFyQWN0aXZpdHkgOiBBY3Rpdml0eSgpIHsKCiAgICBvdmVycmlkZSBmdW4gb25DcmVhdGUoc2F2ZWRJbnN0YW5jZVN0YXRlOiBCdW5kbGU/KSB7CiAgICAgICAgc3VwZXIub25DcmVhdGUoc2F2ZWRJbnN0YW5jZVN0YXRlKQogICAgICAgIHNldENvbnRlbnRWaWV3KFIubGF5b3V0LmFjdGl2aXR5X3FyKQoKICAgICAgICB2YWwgYW1vdW50ID0gaW50ZW50LmdldERvdWJsZUV4dHJhKEFtb3VudFBhZEFjdGl2aXR5LkVYVFJBX0FNT1VOVCwgMC4wKQogICAgICAgIGlmIChhbW91bnQgPD0gMC4wIHx8IHVwaUlkLmlzRW1wdHkoKSkgewogICAgICAgICAgICBmaW5pc2goKQogICAgICAgICAgICByZXR1cm4KICAgICAgICB9CgogICAgICAgIGZpbmRWaWV3QnlJZDxUZXh0Vmlldz4oUi5pZC5xclNob3BOYW1lKS50ZXh0ID0gc2hvcE5hbWUKICAgICAgICBmaW5kVmlld0J5SWQ8VGV4dFZpZXc+KFIuaWQucXJBbW91bnQpLnRleHQgPSBRckhlbHBlci5mb3JtYXRBbW91bnQoYW1vdW50KQogICAgICAgIGZpbmRWaWV3QnlJZDxUZXh0Vmlldz4oUi5pZC5xclVwaUlkKS50ZXh0ID0gIlBheWluZyB0bzogJHVwaUlkIgogICAgICAgIHZhbCBiaXRtYXAgPSBRckhlbHBlci5xckJpdG1hcChRckhlbHBlci51cGlVcmkodXBpSWQsIHNob3BOYW1lLCBhbW91bnQpKQogICAgICAgIGZpbmRWaWV3QnlJZDxJbWFnZVZpZXc+KFIuaWQucXJJbWFnZSkuc2V0SW1hZ2VCaXRtYXAoYml0bWFwKQogICAgfQp9Cg==
+package `in`.screenpe.app
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.TextView
+import `in`.screenpe.app.ScreenPePrefs.shopName
+import `in`.screenpe.app.ScreenPePrefs.upiId
+
+/**
+ * Full-screen payment QR. Back returns to the Amount Pad, which clears
+ * itself in onResume, so the next customer starts from ₹0.
+ */
+class QrActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_qr)
+
+        val amount = intent.getDoubleExtra(AmountPadActivity.EXTRA_AMOUNT, 0.0)
+        if (amount <= 0.0 || upiId.isEmpty()) {
+            finish()
+            return
+        }
+
+        findViewById<TextView>(R.id.qrShopName).text = shopName
+        findViewById<TextView>(R.id.qrAmount).text = QrHelper.formatAmount(amount)
+        findViewById<TextView>(R.id.qrUpiId).text = "Paying to: $upiId"
+        val bitmap = QrHelper.qrBitmap(QrHelper.upiUri(upiId, shopName, amount))
+        findViewById<ImageView>(R.id.qrImage).setImageBitmap(bitmap)
+    }
+}

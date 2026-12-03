@@ -1,1 +1,28 @@
-cGFja2FnZSBgaW5gLnNjcmVlbnBlLmFwcAoKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Ccm9hZGNhc3RSZWNlaXZlcgppbXBvcnQgYW5kcm9pZC5jb250ZW50LkNvbnRleHQKaW1wb3J0IGFuZHJvaWQuY29udGVudC5JbnRlbnQKaW1wb3J0IGFuZHJvaWQudXRpbC5Mb2cKCi8qKgogKiBCb290IGhhbmRsaW5nIOKAlCBzdGF0ZWQgaG9uZXN0bHk6CiAqCiAqIEFuZHJvaWQgZG9lcyBOT1QgbGV0IGFuIGFwcCBzdGFydCBhbiBBY2Nlc3NpYmlsaXR5U2VydmljZSBieSBpdHNlbGYsIGFuZAogKiBTY3JlZW5QZSBkb2VzIG5vdCBhdHRlbXB0IGFueSB3b3JrYXJvdW5kLiBJZiB0aGUgdXNlciBlbmFibGVkIHRoZQogKiAiU2NyZWVuUGUgQnV0dG9uIExpc3RlbmVyIiBpbiBBY2Nlc3NpYmlsaXR5IFNldHRpbmdzLCBBbmRyb2lkIGl0c2VsZgogKiByZXN0YXJ0cyB0aGF0IHNlcnZpY2UgYWZ0ZXIgYSByZWJvb3Qgb24gbW9zdCBUVnMsIHNvIHRoZSBtYXBwZWQgcmVtb3RlCiAqIGJ1dHRvbiBrZWVwcyB3b3JraW5nIHdpdGggbm90aGluZyBmb3IgdGhpcyByZWNlaXZlciB0byBkby4KICoKICogVGhpcyByZWNlaXZlciB0aGVyZWZvcmUgb25seSBsb2dzIHRoZSBib290LiBPbiB0aGUgbWlub3JpdHkgb2YgVFZzIHdoZXJlCiAqIHRoZSBtYW51ZmFjdHVyZXIgc3RvcHMgYWNjZXNzaWJpbGl0eSBzZXJ2aWNlcyBhZnRlciBhIHJlYm9vdCwgdGhlIHVzZXIKICogbXVzdCB0dXJuIHRoZSBsaXN0ZW5lciBvZmYgYW5kIG9uIGFnYWluIG9uY2UgaW4gQWNjZXNzaWJpbGl0eSBTZXR0aW5ncyDigJQKICogdGhlIFNldHRpbmdzIHNjcmVlbiBpbnNpZGUgU2NyZWVuUGUgZXhwbGFpbnMgdGhpcy4KICovCmNsYXNzIEJvb3RSZWNlaXZlciA6IEJyb2FkY2FzdFJlY2VpdmVyKCkgewogICAgb3ZlcnJpZGUgZnVuIG9uUmVjZWl2ZShjb250ZXh0OiBDb250ZXh0LCBpbnRlbnQ6IEludGVudCkgewogICAgICAgIGlmIChpbnRlbnQuYWN0aW9uID09IEludGVudC5BQ1RJT05fQk9PVF9DT01QTEVURUQpIHsKICAgICAgICAgICAgTG9nLmkoIlNjcmVlblBlIiwgIkJvb3QgY29tcGxldGVkLiBUaGUgQWNjZXNzaWJpbGl0eSBidXR0b24gbGlzdGVuZXIsIGlmIGVuYWJsZWQgYnkgdGhlIHVzZXIsIGlzIHJlc3RhcnRlZCBieSBBbmRyb2lkIGl0c2VsZi4iKQogICAgICAgIH0KICAgIH0KfQo=
+package `in`.screenpe.app
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.util.Log
+
+/**
+ * Boot handling — stated honestly:
+ *
+ * Android does NOT let an app start an AccessibilityService by itself, and
+ * ScreenPe does not attempt any workaround. If the user enabled the
+ * "ScreenPe Button Listener" in Accessibility Settings, Android itself
+ * restarts that service after a reboot on most TVs, so the mapped remote
+ * button keeps working with nothing for this receiver to do.
+ *
+ * This receiver therefore only logs the boot. On the minority of TVs where
+ * the manufacturer stops accessibility services after a reboot, the user
+ * must turn the listener off and on again once in Accessibility Settings —
+ * the Settings screen inside ScreenPe explains this.
+ */
+class BootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
+            Log.i("ScreenPe", "Boot completed. The Accessibility button listener, if enabled by the user, is restarted by Android itself.")
+        }
+    }
+}

@@ -1,1 +1,2 @@
-IyBTY3JlZW5QZTogbWluaWZ5IGlzIGRpc2FibGVkIGZvciBWMS4gS2VlcCBaWGluZyBjbGFzc2VzIGlmIG1pbmlmeSBpcyBlbmFibGVkIGxhdGVyLgota2VlcCBjbGFzcyBjb20uZ29vZ2xlLnp4aW5nLioqIHsgKjsgfQo=
+# ScreenPe: minify is disabled for V1. Keep ZXing classes if minify is enabled later.
+-keep class com.google.zxing.** { *; }

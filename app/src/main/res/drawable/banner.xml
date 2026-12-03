@@ -1,1 +1,18 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBQbGFjZWhvbGRlciBUViBob21lLXNjcmVlbiBiYW5uZXIgKDMyMHgxODAgcmVjb21tZW5kZWQpLgogICAgIFJlcGxhY2UgdGhpcyBkcmF3YWJsZSB3aXRoIGEgcmVhbCAzMjB4MTgwIFBORyBuYW1lZCBiYW5uZXIucG5nIGJlZm9yZQogICAgIHB1Ymxpc2hpbmcgKGFuZCBkZWxldGUgdGhpcyBmaWxlKSBmb3IgYSBwb2xpc2hlZCBQbGF5IFN0b3JlIGxpc3RpbmcuIC0tPgo8bGF5ZXItbGlzdCB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiPgogICAgPGl0ZW0+CiAgICAgICAgPHNoYXBlIGFuZHJvaWQ6c2hhcGU9InJlY3RhbmdsZSI+CiAgICAgICAgICAgIDxzb2xpZCBhbmRyb2lkOmNvbG9yPSIjMUY2RkVCIiAvPgogICAgICAgIDwvc2hhcGU+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgICA8c2hhcGUgYW5kcm9pZDpzaGFwZT0icmVjdGFuZ2xlIj4KICAgICAgICAgICAgPHNvbGlkIGFuZHJvaWQ6Y29sb3I9IiMxNjIzM0MiIC8+CiAgICAgICAgICAgIDxjb3JuZXJzIGFuZHJvaWQ6cmFkaXVzPSI4ZHAiIC8+CiAgICAgICAgICAgIDxwYWRkaW5nIGFuZHJvaWQ6bGVmdD0iMjRkcCIgYW5kcm9pZDp0b3A9IjI0ZHAiIGFuZHJvaWQ6cmlnaHQ9IjI0ZHAiIGFuZHJvaWQ6Ym90dG9tPSIyNGRwIiAvPgogICAgICAgIDwvc2hhcGU+CiAgICA8L2l0ZW0+CjwvbGF5ZXItbGlzdD4K
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder TV home-screen banner (320x180 recommended).
+     Replace this drawable with a real 320x180 PNG named banner.png before
+     publishing (and delete this file) for a polished Play Store listing. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1F6FEB" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#16233C" />
+            <corners android:radius="8dp" />
+            <padding android:left="24dp" android:top="24dp" android:right="24dp" android:bottom="24dp" />
+        </shape>
+    </item>
+</layer-list>
