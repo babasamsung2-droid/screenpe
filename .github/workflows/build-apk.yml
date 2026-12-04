@@ -31,7 +31,10 @@ jobs:
           "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Decode signing keystore
-        run: echo "${{ secrets.SCREENPE_KEYSTORE_BASE64 }}" | base64 --decode > "${{ runner.temp }}/screenpe-release.p12"
+        run: |
+          echo "${{ secrets.SCREENPE_KEYSTORE_BASE64 }}" | base64 --decode > "${{ runner.temp }}/screenpe-release.p12"
+          ls -la "${{ runner.temp }}/screenpe-release.p12"
+          sha256sum "${{ runner.temp }}/screenpe-release.p12"
 
       - name: Generate Gradle wrapper
         run: gradle wrapper --gradle-version 8.7
