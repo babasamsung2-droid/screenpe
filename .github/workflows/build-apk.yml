@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -60,3 +62,15 @@ jobs:
           name: ScreenPe-v${{ steps.version.outputs.v }}-apk
           path: app/build/outputs/apk/release/ScreenPe-v${{ steps.version.outputs.v }}.apk
           if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ steps.version.outputs.v }}"
+          APK="app/build/outputs/apk/release/ScreenPe-v${{ steps.version.outputs.v }}.apk"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --title "ScreenPe $TAG" --notes "ScreenPe $TAG - signed release APK for Android TV / Google TV. Download the APK file below and install it on your TV."
+          fi
