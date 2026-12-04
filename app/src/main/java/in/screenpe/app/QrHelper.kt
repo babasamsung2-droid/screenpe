@@ -39,7 +39,21 @@ object QrHelper {
         return bitmap
     }
 
-    /** "₹1,250.50" style formatting for display. */
-    fun formatAmount(amount: Double): String =
-        "₹" + String.format(Locale.US, "%,.2f", amount)
+    /**
+     * Display formatting with Indian digit grouping: "₹250", "₹1,250",
+     * "₹1,00,000". Whole rupees are shown with no decimal part; paise, when
+     * present, are always shown as exactly two digits ("₹250.50").
+     * (The QR itself still encodes the exact amount — see [upiUri].)
+     */
+    fun formatAmount(amount: Double): String {
+        val totalPaise = Math.round(amount * 100)
+        val rupees = totalPaise / 100
+        val paise = totalPaise % 100
+        val grouped = String.format(Locale("en", "IN"), "%,d", rupees)
+        return if (paise == 0L) {
+            "₹$grouped"
+        } else {
+            "₹$grouped." + String.format(Locale.US, "%02d", paise)
+        }
+    }
 }

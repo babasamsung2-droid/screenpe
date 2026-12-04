@@ -1,105 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- QR screen, top to bottom: shop name (one line), QR, amount,
-     scan line, payment chips, auto-back countdown hint.
-     The QR image size is set in QrActivity so the whole screen always
-     fits the TV without overflowing. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- QR screen: shop name (one line) at the top; a middle row with a UPI
+     badge on the left, the QR as large as possible in the centre and the
+     amount on the right; one scan line at the bottom. The auto-back
+     countdown is only a tiny hint in the bottom-right corner.
+     The QR image size is set in QrActivity so it always fits the TV. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/screenpe_background"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
     android:padding="40dp">
 
-    <TextView
-        android:id="@+id/qrShopName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:singleLine="true"
-        android:textColor="@color/screenpe_text_primary"
-        android:textSize="36sp"
-        android:textStyle="bold" />
-
-    <ImageView
-        android:id="@+id/qrImage"
-        android:layout_width="280dp"
-        android:layout_height="280dp"
-        android:layout_marginTop="14dp"
-        android:background="@color/screenpe_qr_background"
-        android:contentDescription="Payment QR code"
-        android:padding="12dp" />
-
-    <TextView
-        android:id="@+id/qrAmount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/screenpe_accent"
-        android:textSize="56sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Scan with any UPI app"
-        android:textColor="@color/screenpe_text_primary"
-        android:textSize="24sp" />
-
-    <!-- Payment app name chips (text only, not official logos) -->
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="horizontal">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:id="@+id/qrShopName"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_chip_upi"
-            android:text="UPI"
-            android:textColor="#0B8043"
-            android:textSize="20sp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:singleLine="true"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="36sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:background="@drawable/bg_chip_gpay"
-            android:text="G Pay"
-            android:textColor="#1A73E8"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- UPI text badge (drawn by ScreenPe, not the official logo) -->
+            <LinearLayout
+                android:layout_width="180dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_upi_badge"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="UPI"
+                    android:textColor="#3D8B37"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="Unified Payments Interface"
+                    android:textColor="#757575"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/qrImage"
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                android:layout_marginStart="24dp"
+                android:background="@color/screenpe_qr_background"
+                android:contentDescription="Payment QR code"
+                android:padding="12dp" />
+
+            <TextView
+                android:id="@+id/qrAmount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="@color/screenpe_accent"
+                android:textSize="64sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:background="@drawable/bg_chip_phonepe"
-            android:text="PhonePe"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:background="@drawable/bg_chip_paytm"
-            android:text="Paytm"
-            android:textColor="#002E6E"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Scan with any UPI app"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="24sp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/qrCountdown"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
+        android:layout_gravity="bottom|end"
         android:textColor="@color/screenpe_text_secondary"
-        android:textSize="20sp" />
-</LinearLayout>
+        android:textSize="14sp" />
+</FrameLayout>

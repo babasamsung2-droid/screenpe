@@ -3,6 +3,12 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Fixed release signing (see signingConfigs below) is supplied entirely
+// through environment variables, so no keystore or password ever lives in
+// this repository. When the variables are absent — normal local and debug
+// builds — signing is left exactly as Android's defaults.
+def screenpeKeystorePath = System.getenv("SCREENPE_KEYSTORE_PATH")
+
 android {
     namespace 'in.screenpe.app'
     compileSdk 34
@@ -11,12 +17,27 @@ android {
         applicationId "in.screenpe.app"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 3
+        versionName "2.1"
+    }
+
+    signingConfigs {
+        release {
+            if (screenpeKeystorePath) {
+                storeFile file(screenpeKeystorePath)
+                storePassword System.getenv("SCREENPE_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("SCREENPE_KEY_ALIAS")
+                keyPassword System.getenv("SCREENPE_KEY_PASSWORD")
+                storeType "PKCS12"
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (screenpeKeystorePath) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

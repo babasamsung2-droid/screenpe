@@ -43,7 +43,7 @@ class QrActivity : Activity() {
                 finish()
                 return
             }
-            countdownView.text = "Going back in ${secondsLeft}s — press any key to keep this QR on screen"
+            countdownView.text = "Going back in ${secondsLeft}s"
             secondsLeft--
             handler.postDelayed(this, 1000)
         }
@@ -85,8 +85,9 @@ class QrActivity : Activity() {
         findViewById<TextView>(R.id.qrShopName).text = shopName
         findViewById<TextView>(R.id.qrAmount).text = QrHelper.formatAmount(amount)
 
-        // Fit the QR inside whatever height the TV actually has left after
-        // the shop name, amount, chips and hints — never overflow the screen.
+        // Make the QR as large as the TV allows: the height left between
+        // the shop name line and the scan line, and the width left between
+        // the UPI badge on the left and the amount area on the right.
         val qrImage = findViewById<ImageView>(R.id.qrImage)
         val metrics = DisplayMetrics()
         @Suppress("DEPRECATION")
@@ -94,7 +95,7 @@ class QrActivity : Activity() {
         val density = metrics.density
         val heightDp = metrics.heightPixels / density
         val widthDp = metrics.widthPixels / density
-        val qrSizeDp = minOf(heightDp - 300f, widthDp - 80f, 520f).coerceAtLeast(160f)
+        val qrSizeDp = minOf(heightDp - 220f, widthDp - 560f, 560f).coerceAtLeast(200f)
         val qrSizePx = (qrSizeDp * density).toInt()
         qrImage.layoutParams = qrImage.layoutParams.apply {
             width = qrSizePx

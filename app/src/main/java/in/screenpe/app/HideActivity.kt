@@ -17,7 +17,8 @@ import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
  * itself also watches for the Show QR button as a fallback.
  *
  * Backspace/Delete corrects the amount, Back exits, and the remote's Menu
- * key opens Settings.
+ * key or OK button opens Settings — the way back to the settings when Hide
+ * Mode is on.
  */
 class HideActivity : Activity() {
 
@@ -53,7 +54,8 @@ class HideActivity : Activity() {
             KeyEvent.KEYCODE_DEL, KeyEvent.KEYCODE_FORWARD_DEL -> {
                 backspace(); return true
             }
-            KeyEvent.KEYCODE_MENU -> {
+            KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_DPAD_CENTER,
+            KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                 startActivity(Intent(this, SettingsActivity::class.java)); return true
             }
             else -> {

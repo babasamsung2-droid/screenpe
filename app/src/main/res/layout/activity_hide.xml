@@ -21,7 +21,7 @@
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginBottom="8dp"
         android:gravity="center"
-        android:text="Type the amount on your remote, then press your Show QR button"
+        android:text="Type the amount on your remote, then press your Show QR button • Press OK for Settings"
         android:textColor="#8FA6BC"
         android:textSize="16sp" />
 </FrameLayout>
