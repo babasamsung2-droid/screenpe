@@ -42,7 +42,7 @@ jobs:
 
       - name: Build release APK
         env:
-          SCREENPE_KEYSTORE_PATH: ${{ runner.temp }}/screenpe-release.p12 }}
+          SCREENPE_KEYSTORE_PATH: ${{ runner.temp }}/screenpe-release.p12
           SCREENPE_KEYSTORE_PASSWORD: ${{ secrets.SCREENPE_KEYSTORE_PASSWORD }}
           SCREENPE_KEY_ALIAS: screenpe
           SCREENPE_KEY_PASSWORD: ${{ secrets.SCREENPE_KEYSTORE_PASSWORD }}
