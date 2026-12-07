@@ -65,9 +65,9 @@
             android:screenOrientation="landscape" />
 
         <!-- Listens (only when the user enables it in Android Settings) for the
-             two remote buttons the shopkeeper taught in the Remote Mapper, and
-             opens ScreenPe or the payment QR when they are pressed anywhere
-             in the system. -->
+             three remote buttons the shopkeeper taught in the Remote Mapper, and
+             opens ScreenPe, the payment QR, or the static QR when they are
+             pressed anywhere in the system. -->
         <service
             android:name=".KeyMapperService"
             android:exported="true"

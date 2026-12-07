@@ -18,6 +18,28 @@
         <item name="android:textSize">24sp</item>
     </style>
 
+    <!-- Settings screen: section heading inside / above a card. -->
+    <style name="ScreenPeSectionHeading">
+        <item name="android:textColor">@color/screenpe_accent</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <!-- Settings screen: small field label above an input. -->
+    <style name="ScreenPeFieldLabel">
+        <item name="android:textColor">@color/screenpe_text_secondary</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Settings screen: explanatory text under a control. -->
+    <style name="ScreenPeHint">
+        <item name="android:textColor">@color/screenpe_text_secondary</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+
     <style name="ScreenPePadButton">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>

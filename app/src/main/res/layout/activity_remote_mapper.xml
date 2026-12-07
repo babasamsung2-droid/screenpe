@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="Teach ScreenPe two buttons on your remote: one to open ScreenPe from anywhere, and one to show the payment QR directly. The two buttons must be different. A colour button, or any button you never use, works best." />
+            android:text="Teach ScreenPe three buttons on your remote: one to open ScreenPe from anywhere, one to show the payment QR for a typed amount, and one to show your static QR (no fixed amount). All three buttons must be different. A colour button, or any button you never use, works best." />
 
         <!-- ===== Open Button ===== -->
         <TextView
@@ -188,6 +188,97 @@
 
             <Button
                 android:id="@+id/mapperClearQrButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:background="@drawable/bg_button"
+                android:focusable="true"
+                android:minWidth="260dp"
+                android:text="Clear Mapping"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <!-- ===== Static QR Button ===== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="44dp"
+            android:text="Static QR Button"
+            android:textColor="@color/screenpe_accent"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/ScreenPeSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Shows your static QR — your UPI ID with no fixed amount. The customer enters the amount in their own UPI app, just like a printed QR stand."
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/mapperStaticCurrent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="26sp" />
+
+        <Button
+            android:id="@+id/teachStaticButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:minWidth="420dp"
+            android:padding="16dp"
+            android:text="Teach Static QR Button"
+            android:textColor="@color/screenpe_accent"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/mapperStaticStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="26sp" />
+
+        <TextView
+            android:id="@+id/mapperStaticWarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textColor="@color/screenpe_error"
+            android:textSize="23sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/mapperSaveStaticButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_button"
+                android:enabled="false"
+                android:focusable="true"
+                android:minWidth="260dp"
+                android:text="Save Button"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="28sp" />
+
+            <Button
+                android:id="@+id/mapperClearStaticButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"

@@ -62,6 +62,17 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:text="Type the amount on your remote, or use the number pad. Then press Show QR." />
+
+        <Button
+            android:id="@+id/staticQrButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:text="Static QR — Customer Enters Amount"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="24sp" />
     </LinearLayout>
 
     <!-- Right: calculator pad. Each row takes an equal share of the

@@ -13,6 +13,7 @@ import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
 import `in`.screenpe.app.ScreenPePrefs.qrAutoBackSeconds
 import `in`.screenpe.app.ScreenPePrefs.shopName
 import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
+import `in`.screenpe.app.ScreenPePrefs.staticQrKeyCode
 import `in`.screenpe.app.ScreenPePrefs.upiId
 
 /**
@@ -51,6 +52,18 @@ class SettingsActivity : Activity() {
         qrTimerButton = findViewById(R.id.settingsQrTimerButton)
 
         findViewById<Button>(R.id.settingsSaveButton).setOnClickListener { save() }
+        findViewById<Button>(R.id.settingsStaticQrButton).setOnClickListener {
+            if (upiId.isEmpty()) {
+                errorView.text = "Please save your shop name and UPI ID above first."
+                errorView.visibility = View.VISIBLE
+                return@setOnClickListener
+            }
+            errorView.visibility = View.GONE
+            startActivity(
+                Intent(this, QrActivity::class.java)
+                    .putExtra(QrActivity.EXTRA_STATIC_QR, true)
+            )
+        }
         findViewById<Button>(R.id.settingsMapperButton).setOnClickListener {
             startActivity(Intent(this, RemoteMapperActivity::class.java))
         }
@@ -82,6 +95,11 @@ class SettingsActivity : Activity() {
             append(
                 if (showQrKeyCode == ScreenPePrefs.NO_MAPPING) "not set yet"
                 else "${ScreenPePrefs.keyName(showQrKeyCode)} (code $showQrKeyCode)"
+            )
+            append("\nYour Static QR Button: ")
+            append(
+                if (staticQrKeyCode == ScreenPePrefs.NO_MAPPING) "not set yet"
+                else "${ScreenPePrefs.keyName(staticQrKeyCode)} (code $staticQrKeyCode)"
             )
             append("\nUse the Remote Mapper above to teach or change them.")
         }

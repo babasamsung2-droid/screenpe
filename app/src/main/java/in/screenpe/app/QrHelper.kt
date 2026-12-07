@@ -23,6 +23,17 @@ object QrHelper {
         return "upi://pay?pa=$pa&pn=$pn&am=$am&cu=INR"
     }
 
+    /**
+     * Static QR: upi://pay?pa=<upiId>&pn=<shopName>&cu=INR — deliberately NO
+     * "am" parameter, so the customer enters the amount in their own UPI app,
+     * exactly like a printed QR stand.
+     */
+    fun staticUpiUri(upiId: String, shopName: String): String {
+        val pa = URLEncoder.encode(upiId.trim(), "UTF-8")
+        val pn = URLEncoder.encode(shopName.trim(), "UTF-8")
+        return "upi://pay?pa=$pa&pn=$pn&cu=INR"
+    }
+
     /** Renders [content] as a square black-on-white QR bitmap. Runs fine on the UI thread for one QR. */
     fun qrBitmap(content: String, sizePx: Int = 880): Bitmap {
         val hints = EnumMap<EncodeHintType, Any>(EncodeHintType::class.java).apply {

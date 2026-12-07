@@ -7,14 +7,17 @@ import android.view.accessibility.AccessibilityEvent
 import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
 import `in`.screenpe.app.ScreenPePrefs.mapperActive
 import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
+import `in`.screenpe.app.ScreenPePrefs.staticQrKeyCode
 
 /**
- * Listens system-wide for the two remote buttons the shopkeeper taught in
+ * Listens system-wide for the three remote buttons the shopkeeper taught in
  * the Remote Mapper:
  *  - the Open Button opens ScreenPe (through MainActivity, which routes to
- *    the Hide screen or the Amount Pad), and
+ *    the Hide screen or the Amount Pad),
  *  - the Show QR Button opens the QR screen directly for the amount that is
- *    currently typed (the draft amount).
+ *    currently typed (the draft amount), and
+ *  - the Static QR Button opens the QR screen with the shop's static QR
+ *    (UPI ID only, no fixed amount).
  *
  * Android only delivers key events to this service after the user manually
  * enables "ScreenPe Button Listener" in Settings > Accessibility. There is
@@ -37,26 +40,24 @@ class KeyMapperService : AccessibilityService() {
         // a saved button must not trigger its own action during teaching.
         if (mapperActive) return false
 
-        val target: Class<*> = when (event.keyCode) {
-            mappedKeyCode -> {
-                if (mappedKeyCode == ScreenPePrefs.NO_MAPPING) return false
-                MainActivity::class.java
-            }
-            showQrKeyCode -> {
-                if (showQrKeyCode == ScreenPePrefs.NO_MAPPING) return false
-                QrActivity::class.java
-            }
+        val code = event.keyCode
+        val intent = when {
+            code == mappedKeyCode && mappedKeyCode != ScreenPePrefs.NO_MAPPING ->
+                Intent(this, MainActivity::class.java)
+            code == showQrKeyCode && showQrKeyCode != ScreenPePrefs.NO_MAPPING ->
+                Intent(this, QrActivity::class.java)
+                    .putExtra(QrActivity.EXTRA_USE_DRAFT, true)
+            code == staticQrKeyCode && staticQrKeyCode != ScreenPePrefs.NO_MAPPING ->
+                Intent(this, QrActivity::class.java)
+                    .putExtra(QrActivity.EXTRA_STATIC_QR, true)
             else -> return false
         }
 
-        val intent = Intent(this, target).addFlags(
+        intent.addFlags(
             Intent.FLAG_ACTIVITY_NEW_TASK or
                 Intent.FLAG_ACTIVITY_CLEAR_TOP or
                 Intent.FLAG_ACTIVITY_SINGLE_TOP
         )
-        if (target == QrActivity::class.java) {
-            intent.putExtra(QrActivity.EXTRA_USE_DRAFT, true)
-        }
         startActivity(intent)
         // Consume the press so the button does not also act in the app underneath.
         return true

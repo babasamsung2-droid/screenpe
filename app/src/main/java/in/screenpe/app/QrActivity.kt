@@ -24,13 +24,20 @@ import `in`.screenpe.app.ScreenPePrefs.upiId
  *    there is no valid draft amount, it opens the Amount Pad instead.
  *
  * The screen goes back on its own after the number of seconds set in
- * Settings (default 30, can be set to Never). Any remote key press restarts
- * the countdown, because the shopkeeper is still looking at the QR.
+ * Settings (default 30, can be set to Never). When the timer expires, the
+ * WHOLE ScreenPe task is moved to the background (moveTaskToBack), so
+ * whatever was on the TV before ScreenPe opened comes back — the app does
+ * not just navigate back to its own previous screen. Any remote key press
+ * restarts the countdown, because the shopkeeper is still looking at the QR.
+ *
+ * With EXTRA_STATIC_QR it instead shows the static QR: the shop's UPI ID
+ * with no fixed amount, so the customer enters the amount in their own app.
  */
 class QrActivity : Activity() {
 
     companion object {
         const val EXTRA_USE_DRAFT = "extra_use_draft"
+        const val EXTRA_STATIC_QR = "extra_static_qr"
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -40,7 +47,9 @@ class QrActivity : Activity() {
     private val tick = object : Runnable {
         override fun run() {
             if (secondsLeft <= 0) {
-                finish()
+                // Minimise the whole app: whatever was on the TV before
+                // ScreenPe opened should come back, not a ScreenPe screen.
+                if (!moveTaskToBack(true)) finish()
                 return
             }
             countdownView.text = "Going back in ${secondsLeft}s"
@@ -52,8 +61,15 @@ class QrActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val staticMode = intent.getBooleanExtra(EXTRA_STATIC_QR, false)
         val amount: Double
-        if (intent.getBooleanExtra(EXTRA_USE_DRAFT, false)) {
+        if (staticMode) {
+            if (upiId.isEmpty()) {
+                finish()
+                return
+            }
+            amount = 0.0
+        } else if (intent.getBooleanExtra(EXTRA_USE_DRAFT, false)) {
             val draft = draftAmount.toDoubleOrNull()
             if (draft == null || draft < AmountPadActivity.MIN_AMOUNT ||
                 draft > AmountPadActivity.MAX_AMOUNT || upiId.isEmpty()
@@ -83,7 +99,14 @@ class QrActivity : Activity() {
         countdownView = findViewById(R.id.qrCountdown)
 
         findViewById<TextView>(R.id.qrShopName).text = shopName
-        findViewById<TextView>(R.id.qrAmount).text = QrHelper.formatAmount(amount)
+        val amountView = findViewById<TextView>(R.id.qrAmount)
+        if (staticMode) {
+            // No fixed amount on a static QR — the customer types it.
+            amountView.text = "Any Amount"
+            amountView.textSize = 44f
+        } else {
+            amountView.text = QrHelper.formatAmount(amount)
+        }
 
         // Make the QR as large as the TV allows: the height left between
         // the shop name line and the scan line, and the width left between
@@ -102,7 +125,11 @@ class QrActivity : Activity() {
             height = qrSizePx
         }
 
-        val bitmap = QrHelper.qrBitmap(QrHelper.upiUri(upiId, shopName, amount))
+        val bitmap = if (staticMode) {
+            QrHelper.qrBitmap(QrHelper.staticUpiUri(upiId, shopName))
+        } else {
+            QrHelper.qrBitmap(QrHelper.upiUri(upiId, shopName, amount))
+        }
         qrImage.setImageBitmap(bitmap)
 
         startCountdown()

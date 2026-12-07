@@ -12,6 +12,7 @@ object ScreenPePrefs {
     private const val KEY_SETUP_DONE = "setup_done"
     private const val KEY_MAPPED_KEYCODE = "mapped_keycode"
     private const val KEY_SHOW_QR_KEYCODE = "show_qr_keycode"
+    private const val KEY_STATIC_QR_KEYCODE = "static_qr_keycode"
     private const val KEY_DRAFT_AMOUNT = "draft_amount"
     private const val KEY_QR_AUTO_BACK_SECONDS = "qr_auto_back_seconds"
     private const val KEY_HIDE_MODE = "hide_mode"
@@ -42,6 +43,11 @@ object ScreenPePrefs {
     var Context.showQrKeyCode: Int
         get() = prefs(this).getInt(KEY_SHOW_QR_KEYCODE, NO_MAPPING)
         set(value) = prefs(this).edit().putInt(KEY_SHOW_QR_KEYCODE, value).apply()
+
+    /** The third taught button: pressing it shows the static (no fixed amount) QR directly. */
+    var Context.staticQrKeyCode: Int
+        get() = prefs(this).getInt(KEY_STATIC_QR_KEYCODE, NO_MAPPING)
+        set(value) = prefs(this).edit().putInt(KEY_STATIC_QR_KEYCODE, value).apply()
 
     /**
      * The amount currently being typed, stored as the raw input text

@@ -11,16 +11,19 @@ import android.widget.TextView
 import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
 import `in`.screenpe.app.ScreenPePrefs.mapperActive
 import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
+import `in`.screenpe.app.ScreenPePrefs.staticQrKeyCode
 
 /**
- * "Teach Your Buttons": the shopkeeper teaches ScreenPe TWO remote buttons —
- *  - the Open Button, which opens ScreenPe from anywhere, and
+ * "Teach Your Buttons": the shopkeeper teaches ScreenPe THREE remote buttons —
+ *  - the Open Button, which opens ScreenPe from anywhere,
  *  - the Show QR Button, which shows the payment QR for the amount being
- *    typed, without opening the amount screen first.
+ *    typed, without opening the amount screen first, and
+ *  - the Static QR Button, which shows the static QR (the shop's UPI ID with
+ *    no fixed amount; the customer enters the amount in their own app).
  *
  * The shopkeeper presses a remote button and ScreenPe learns its Android
  * keycode. Because the code is learned (not hard-coded), the mapper works
- * with any TV brand's remote. The two buttons must be different.
+ * with any TV brand's remote. All three buttons must be different.
  *
  * Listening works through dispatchKeyEvent, which sees every key delivered
  * to this activity — including Home on some TVs. Home and vendor streaming
@@ -29,7 +32,7 @@ import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
  */
 class RemoteMapperActivity : Activity() {
 
-    private enum class Target { OPEN, QR }
+    private enum class Target { OPEN, QR, STATIC }
 
     /** The views of one teach section. */
     private class Section(
@@ -45,6 +48,7 @@ class RemoteMapperActivity : Activity() {
 
     private lateinit var openSection: Section
     private lateinit var qrSection: Section
+    private lateinit var staticSection: Section
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,9 +68,17 @@ class RemoteMapperActivity : Activity() {
             teach = findViewById(R.id.teachQrButton),
             save = findViewById(R.id.mapperSaveQrButton)
         )
+        staticSection = Section(
+            current = findViewById(R.id.mapperStaticCurrent),
+            status = findViewById(R.id.mapperStaticStatus),
+            warning = findViewById(R.id.mapperStaticWarning),
+            teach = findViewById(R.id.teachStaticButton),
+            save = findViewById(R.id.mapperSaveStaticButton)
+        )
 
         wireSection(Target.OPEN, openSection)
         wireSection(Target.QR, qrSection)
+        wireSection(Target.STATIC, staticSection)
 
         findViewById<Button>(R.id.mapperClearOpenButton).setOnClickListener {
             mappedKeyCode = ScreenPePrefs.NO_MAPPING
@@ -80,12 +92,19 @@ class RemoteMapperActivity : Activity() {
             qrSection.status.text = "Show QR Button cleared. Teach a button here to show the QR directly."
             refreshCurrents()
         }
+        findViewById<Button>(R.id.mapperClearStaticButton).setOnClickListener {
+            staticQrKeyCode = ScreenPePrefs.NO_MAPPING
+            cancelDetection(Target.STATIC)
+            staticSection.status.text = "Static QR Button cleared. Teach a button here to show the static QR directly."
+            refreshCurrents()
+        }
         findViewById<Button>(R.id.mapperAccessibilityButton).setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
 
         openSection.status.text = "Press “Teach Open Button”, then press a button on your remote."
         qrSection.status.text = "Press “Teach Show QR Button”, then press a button on your remote."
+        staticSection.status.text = "Press “Teach Static QR Button”, then press a button on your remote."
         refreshCurrents()
         openSection.teach.requestFocus()
     }
@@ -109,10 +128,10 @@ class RemoteMapperActivity : Activity() {
             detectedKeyCode = ScreenPePrefs.NO_MAPPING
             section.save.isEnabled = false
             section.warning.visibility = View.GONE
-            section.status.text = if (target == Target.OPEN) {
-                "Now press the remote button you want to use to open ScreenPe…"
-            } else {
-                "Now press the remote button you want to use to show the QR…"
+            section.status.text = when (target) {
+                Target.OPEN -> "Now press the remote button you want to use to open ScreenPe…"
+                Target.QR -> "Now press the remote button you want to use to show the QR…"
+                Target.STATIC -> "Now press the remote button you want to use to show the static QR…"
             }
             // Keep focus on this screen so the next key press is captured here.
             section.teach.requestFocus()
@@ -120,16 +139,25 @@ class RemoteMapperActivity : Activity() {
         section.save.setOnClickListener {
             if (detectedKeyCode == ScreenPePrefs.NO_MAPPING) return@setOnClickListener
             val name = "${ScreenPePrefs.keyName(detectedKeyCode)} (code $detectedKeyCode)"
-            if (target == Target.OPEN) {
-                mappedKeyCode = detectedKeyCode
-                section.status.text =
-                    "Saved. Your Open Button is now: $name.\n" +
-                        "Turn On the ScreenPe Button Listener in Accessibility Settings, then test your button from the TV home screen."
-            } else {
-                showQrKeyCode = detectedKeyCode
-                section.status.text =
-                    "Saved. Your Show QR Button is now: $name.\n" +
-                        "Type an amount, press this button, and the QR opens directly."
+            when (target) {
+                Target.OPEN -> {
+                    mappedKeyCode = detectedKeyCode
+                    section.status.text =
+                        "Saved. Your Open Button is now: $name.\n" +
+                            "Turn On the ScreenPe Button Listener in Accessibility Settings, then test your button from the TV home screen."
+                }
+                Target.QR -> {
+                    showQrKeyCode = detectedKeyCode
+                    section.status.text =
+                        "Saved. Your Show QR Button is now: $name.\n" +
+                            "Type an amount, press this button, and the QR opens directly."
+                }
+                Target.STATIC -> {
+                    staticQrKeyCode = detectedKeyCode
+                    section.status.text =
+                        "Saved. Your Static QR Button is now: $name.\n" +
+                            "Press this button any time to show your static QR — the customer enters the amount in their own UPI app."
+                }
             }
             detectedKeyCode = ScreenPePrefs.NO_MAPPING
             section.save.isEnabled = false
@@ -145,11 +173,23 @@ class RemoteMapperActivity : Activity() {
         section.warning.visibility = View.GONE
     }
 
-    private fun sectionFor(target: Target): Section =
-        if (target == Target.OPEN) openSection else qrSection
+    private fun sectionFor(target: Target): Section = when (target) {
+        Target.OPEN -> openSection
+        Target.QR -> qrSection
+        Target.STATIC -> staticSection
+    }
 
-    private fun savedCodeFor(target: Target): Int =
-        if (target == Target.OPEN) mappedKeyCode else showQrKeyCode
+    private fun savedCodeFor(target: Target): Int = when (target) {
+        Target.OPEN -> mappedKeyCode
+        Target.QR -> showQrKeyCode
+        Target.STATIC -> staticQrKeyCode
+    }
+
+    private fun labelFor(target: Target): String = when (target) {
+        Target.OPEN -> "Open Button"
+        Target.QR -> "Show QR Button"
+        Target.STATIC -> "Static QR Button"
+    }
 
     private fun refreshCurrents() {
         openSection.current.text = if (mappedKeyCode == ScreenPePrefs.NO_MAPPING) {
@@ -161,6 +201,11 @@ class RemoteMapperActivity : Activity() {
             "Current Show QR Button: none"
         } else {
             "Current Show QR Button: ${ScreenPePrefs.keyName(showQrKeyCode)} (code $showQrKeyCode)"
+        }
+        staticSection.current.text = if (staticQrKeyCode == ScreenPePrefs.NO_MAPPING) {
+            "Current Static QR Button: none"
+        } else {
+            "Current Static QR Button: ${ScreenPePrefs.keyName(staticQrKeyCode)} (code $staticQrKeyCode)"
         }
     }
 
@@ -186,14 +231,14 @@ class RemoteMapperActivity : Activity() {
                 section.status.text = "Please teach a different button."
                 return true
             }
-            // The two taught buttons must be different buttons.
-            val other = if (target == Target.OPEN) Target.QR else Target.OPEN
-            if (code == savedCodeFor(other)) {
+            // All three taught buttons must be different buttons.
+            val conflict = Target.values().firstOrNull { it != target && code == savedCodeFor(it) }
+            if (conflict != null) {
                 detectedKeyCode = ScreenPePrefs.NO_MAPPING
                 section.save.isEnabled = false
                 section.warning.text =
-                    "That button is already your ${if (other == Target.OPEN) "Open Button" else "Show QR Button"}. " +
-                        "The two buttons must be different — please teach a different button here."
+                    "That button is already your ${labelFor(conflict)}. " +
+                        "All three buttons must be different — please teach a different button here."
                 section.warning.visibility = View.VISIBLE
                 section.status.text = "Please teach a different button."
                 return true

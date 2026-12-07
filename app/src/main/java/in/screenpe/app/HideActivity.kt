@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.KeyEvent
 import `in`.screenpe.app.ScreenPePrefs.draftAmount
 import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
+import `in`.screenpe.app.ScreenPePrefs.staticQrKeyCode
 
 /**
  * Hide Mode home screen: only the ScreenPe logo, nothing else.
@@ -65,6 +66,13 @@ class HideActivity : Activity() {
                     startActivity(
                         Intent(this, QrActivity::class.java)
                             .putExtra(QrActivity.EXTRA_USE_DRAFT, true)
+                    )
+                    return true
+                }
+                if (keyCode == staticQrKeyCode && staticQrKeyCode != ScreenPePrefs.NO_MAPPING) {
+                    startActivity(
+                        Intent(this, QrActivity::class.java)
+                            .putExtra(QrActivity.EXTRA_STATIC_QR, true)
                     )
                     return true
                 }

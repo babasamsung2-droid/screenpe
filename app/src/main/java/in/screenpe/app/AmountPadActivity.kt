@@ -10,6 +10,7 @@ import android.widget.TextView
 import `in`.screenpe.app.ScreenPePrefs.draftAmount
 import `in`.screenpe.app.ScreenPePrefs.shopName
 import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
+import `in`.screenpe.app.ScreenPePrefs.staticQrKeyCode
 
 /**
  * Home screen: big calculator-style amount pad.
@@ -52,6 +53,7 @@ class AmountPadActivity : Activity() {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
         findViewById<Button>(R.id.showQrButton).setOnClickListener { showQr() }
+        findViewById<Button>(R.id.staticQrButton).setOnClickListener { showStaticQr() }
 
         updateDisplay()
         findViewById<Button>(R.id.key5).requestFocus()
@@ -94,6 +96,9 @@ class AmountPadActivity : Activity() {
                 // which this screen keeps updated — same result.)
                 if (keyCode == showQrKeyCode && showQrKeyCode != ScreenPePrefs.NO_MAPPING) {
                     showQr(); return true
+                }
+                if (keyCode == staticQrKeyCode && staticQrKeyCode != ScreenPePrefs.NO_MAPPING) {
+                    showStaticQr(); return true
                 }
             }
         }
@@ -154,6 +159,15 @@ class AmountPadActivity : Activity() {
         }
         hideError()
         startActivity(Intent(this, QrActivity::class.java).putExtra(EXTRA_AMOUNT, amount))
+    }
+
+    /** Static QR: no fixed amount — the customer enters it in their own app. */
+    private fun showStaticQr() {
+        hideError()
+        startActivity(
+            Intent(this, QrActivity::class.java)
+                .putExtra(QrActivity.EXTRA_STATIC_QR, true)
+        )
     }
 
     private fun showError(message: String) {
