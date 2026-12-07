@@ -97,7 +97,7 @@ class SetupWizardActivity : Activity() {
                 val id = upiIdInput.text.toString().trim()
                 findViewById<TextView>(R.id.confirmShopName).text = name
                 findViewById<TextView>(R.id.confirmUpiId).text = id
-                val testQr = QrHelper.qrBitmap(QrHelper.upiUri(id, name, 1.0), 600)
+                val testQr = QrHelper.qrBitmap(QrHelper.upiUri(id, 1.0), 600)
                 findViewById<ImageView>(R.id.testQrImage).setImageBitmap(testQr)
                 findViewById<Button>(R.id.saveButton).requestFocus()
             }

@@ -126,9 +126,9 @@ class QrActivity : Activity() {
         }
 
         val bitmap = if (staticMode) {
-            QrHelper.qrBitmap(QrHelper.staticUpiUri(upiId, shopName))
+            QrHelper.qrBitmap(QrHelper.staticUpiUri(upiId))
         } else {
-            QrHelper.qrBitmap(QrHelper.upiUri(upiId, shopName, amount))
+            QrHelper.qrBitmap(QrHelper.upiUri(upiId, amount))
         }
         qrImage.setImageBitmap(bitmap)
 

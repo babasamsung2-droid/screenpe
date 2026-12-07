@@ -13,25 +13,30 @@ import java.util.Locale
 object QrHelper {
 
     /**
-     * upi://pay?pa=<upiId>&pn=<shopName>&am=<amount>&cu=INR
+     * upi://pay?pa=<upiId>&am=<amount>&cu=INR
      * The amount is always formatted with exactly two decimal places.
+     *
+     * Deliberately NO "pn" (payee name) parameter: the name shown to the
+     * customer must be the name registered against the UPI ID itself, which
+     * the customer's UPI app fetches from the bank/NPCI. Sending the shop's
+     * display name here caused "invalid" errors when it did not match the
+     * name registered on the UPI ID. The shop name is only shown on the TV
+     * screen, never inside the QR.
      */
-    fun upiUri(upiId: String, shopName: String, amount: Double): String {
+    fun upiUri(upiId: String, amount: Double): String {
         val pa = URLEncoder.encode(upiId.trim(), "UTF-8")
-        val pn = URLEncoder.encode(shopName.trim(), "UTF-8")
         val am = String.format(Locale.US, "%.2f", amount)
-        return "upi://pay?pa=$pa&pn=$pn&am=$am&cu=INR"
+        return "upi://pay?pa=$pa&am=$am&cu=INR"
     }
 
     /**
-     * Static QR: upi://pay?pa=<upiId>&pn=<shopName>&cu=INR — deliberately NO
-     * "am" parameter, so the customer enters the amount in their own UPI app,
-     * exactly like a printed QR stand.
+     * Static QR: upi://pay?pa=<upiId>&cu=INR — deliberately NO "am"
+     * parameter, so the customer enters the amount in their own UPI app,
+     * exactly like a printed QR stand. Also no "pn" — see [upiUri].
      */
-    fun staticUpiUri(upiId: String, shopName: String): String {
+    fun staticUpiUri(upiId: String): String {
         val pa = URLEncoder.encode(upiId.trim(), "UTF-8")
-        val pn = URLEncoder.encode(shopName.trim(), "UTF-8")
-        return "upi://pay?pa=$pa&pn=$pn&cu=INR"
+        return "upi://pay?pa=$pa&cu=INR"
     }
 
     /** Renders [content] as a square black-on-white QR bitmap. Runs fine on the UI thread for one QR. */
