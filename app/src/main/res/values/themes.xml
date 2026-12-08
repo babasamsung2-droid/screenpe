@@ -26,6 +26,33 @@
         <item name="android:letterSpacing">0.04</item>
     </style>
 
+    <!-- Settings list (phone-style): small section header above a group of rows. -->
+    <style name="ScreenPeListSection">
+        <item name="android:textColor">@color/screenpe_accent</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Settings list: the setting's name, left side of a row. -->
+    <style name="ScreenPeRowName">
+        <item name="android:textColor">@color/screenpe_text_primary</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- Settings list: one-line summary under a row's name. -->
+    <style name="ScreenPeRowSummary">
+        <item name="android:textColor">@color/screenpe_text_secondary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <!-- Settings list: the setting's current value, right side of a row. -->
+    <style name="ScreenPeRowValue">
+        <item name="android:textColor">@color/screenpe_accent</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
     <!-- Settings screen: small field label above an input. -->
     <style name="ScreenPeFieldLabel">
         <item name="android:textColor">@color/screenpe_text_secondary</item>

@@ -11,107 +11,148 @@ import android.widget.TextView
 import `in`.screenpe.app.ScreenPePrefs.hideMode
 import `in`.screenpe.app.ScreenPePrefs.mappedKeyCode
 import `in`.screenpe.app.ScreenPePrefs.qrAutoBackSeconds
+import `in`.screenpe.app.ScreenPePrefs.qrTemplate
 import `in`.screenpe.app.ScreenPePrefs.shopName
 import `in`.screenpe.app.ScreenPePrefs.showQrKeyCode
 import `in`.screenpe.app.ScreenPePrefs.staticQrKeyCode
 import `in`.screenpe.app.ScreenPePrefs.upiId
 
 /**
- * Change shop name / UPI ID, open the Remote Mapper, open Accessibility
- * Settings, set Hide Mode and the QR auto-back time, About.
+ * Settings as a phone-style list of slim rows (name on the left, current
+ * value on the right). Selecting the Shop Name or UPI ID row opens the
+ * editor panel under the Shop Details rows; the other rows act at once
+ * (toggle / cycle) or open their screen (Remote Mapper, Accessibility,
+ * Static QR). All settings from the old card layout remain here.
  */
 class SettingsActivity : Activity() {
 
     companion object {
-        /** Choices for the QR auto-back button, in cycle order. 0 = Never. */
+        /** Choices for the QR auto-back row, in cycle order. 0 = Never. */
         private val QR_TIMER_CHOICES = intArrayOf(15, 30, 60, 0)
     }
 
+    private lateinit var editorPanel: View
     private lateinit var shopNameInput: EditText
     private lateinit var upiIdInput: EditText
     private lateinit var errorView: TextView
     private lateinit var savedView: TextView
+    private lateinit var shopNameValue: TextView
+    private lateinit var upiIdValue: TextView
     private lateinit var mappedView: TextView
-    private lateinit var hideModeButton: Button
-    private lateinit var qrTimerButton: Button
+    private lateinit var qrTemplateValue: TextView
+    private lateinit var hideModeValue: TextView
+    private lateinit var qrTimerValue: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
 
+        editorPanel = findViewById(R.id.settingsEditorPanel)
         shopNameInput = findViewById(R.id.settingsShopName)
         upiIdInput = findViewById(R.id.settingsUpiId)
         errorView = findViewById(R.id.settingsError)
         savedView = findViewById(R.id.settingsSaved)
+        shopNameValue = findViewById(R.id.settingsShopNameValue)
+        upiIdValue = findViewById(R.id.settingsUpiIdValue)
         mappedView = findViewById(R.id.settingsMappedButton)
+        qrTemplateValue = findViewById(R.id.settingsQrTemplateValue)
+        hideModeValue = findViewById(R.id.settingsHideModeValue)
+        qrTimerValue = findViewById(R.id.settingsQrTimerValue)
 
         shopNameInput.setText(shopName)
         upiIdInput.setText(upiId)
 
-        hideModeButton = findViewById(R.id.settingsHideModeButton)
-        qrTimerButton = findViewById(R.id.settingsQrTimerButton)
-
+        findViewById<View>(R.id.settingsShopNameRow).setOnClickListener { openEditor(shopNameInput) }
+        findViewById<View>(R.id.settingsUpiIdRow).setOnClickListener { openEditor(upiIdInput) }
         findViewById<Button>(R.id.settingsSaveButton).setOnClickListener { save() }
-        findViewById<Button>(R.id.settingsStaticQrButton).setOnClickListener {
+        findViewById<Button>(R.id.settingsDoneButton).setOnClickListener {
+            editorPanel.visibility = View.GONE
+            errorView.visibility = View.GONE
+            savedView.visibility = View.GONE
+        }
+        findViewById<View>(R.id.settingsStaticQrRow).setOnClickListener {
             if (upiId.isEmpty()) {
-                errorView.text = "Please save your shop name and UPI ID above first."
+                openEditor(upiIdInput)
+                errorView.text = "Please save your shop name and UPI ID first."
                 errorView.visibility = View.VISIBLE
                 return@setOnClickListener
             }
-            errorView.visibility = View.GONE
             startActivity(
                 Intent(this, QrActivity::class.java)
                     .putExtra(QrActivity.EXTRA_STATIC_QR, true)
             )
         }
-        findViewById<Button>(R.id.settingsMapperButton).setOnClickListener {
+        findViewById<View>(R.id.settingsMapperRow).setOnClickListener {
             startActivity(Intent(this, RemoteMapperActivity::class.java))
         }
-        findViewById<Button>(R.id.settingsAccessibilityButton).setOnClickListener {
+        findViewById<View>(R.id.settingsAccessibilityRow).setOnClickListener {
             openAccessibilitySettings()
         }
-        hideModeButton.setOnClickListener {
-            hideMode = !hideMode
-            refreshOptionButtons()
+        findViewById<View>(R.id.settingsQrTemplateRow).setOnClickListener {
+            qrTemplate = if (qrTemplate == ScreenPePrefs.TEMPLATE_FULL_SCREEN) {
+                ScreenPePrefs.TEMPLATE_CLASSIC
+            } else {
+                ScreenPePrefs.TEMPLATE_FULL_SCREEN
+            }
+            refreshValues()
         }
-        qrTimerButton.setOnClickListener {
+        findViewById<View>(R.id.settingsHideModeRow).setOnClickListener {
+            hideMode = !hideMode
+            refreshValues()
+        }
+        findViewById<View>(R.id.settingsQrTimerRow).setOnClickListener {
             val current = QR_TIMER_CHOICES.indexOf(qrAutoBackSeconds)
             val next = QR_TIMER_CHOICES[(current + 1) % QR_TIMER_CHOICES.size]
             qrAutoBackSeconds = next
-            refreshOptionButtons()
+            refreshValues()
         }
-        refreshOptionButtons()
+        refreshValues()
     }
 
     override fun onResume() {
         super.onResume()
         mappedView.text = buildString {
-            append("Your Open Button: ")
+            append("Open Button: ")
             append(
                 if (mappedKeyCode == ScreenPePrefs.NO_MAPPING) "not set yet"
                 else "${ScreenPePrefs.keyName(mappedKeyCode)} (code $mappedKeyCode)"
             )
-            append("\nYour Show QR Button: ")
+            append("\nShow QR Button: ")
             append(
                 if (showQrKeyCode == ScreenPePrefs.NO_MAPPING) "not set yet"
                 else "${ScreenPePrefs.keyName(showQrKeyCode)} (code $showQrKeyCode)"
             )
-            append("\nYour Static QR Button: ")
+            append("\nStatic QR Button: ")
             append(
                 if (staticQrKeyCode == ScreenPePrefs.NO_MAPPING) "not set yet"
                 else "${ScreenPePrefs.keyName(staticQrKeyCode)} (code $staticQrKeyCode)"
             )
-            append("\nUse the Remote Mapper above to teach or change them.")
+            append("\nPress to teach or change them in the Remote Mapper.")
         }
-        refreshOptionButtons()
+        refreshValues()
     }
 
-    private fun refreshOptionButtons() {
-        hideModeButton.text = if (hideMode) "Hide Mode: On" else "Hide Mode: Off"
-        qrTimerButton.text = if (qrAutoBackSeconds <= 0) {
-            "QR Screen Auto-Back: Never"
+    /** Shows the shop name / UPI ID editor and puts the cursor in [field]. */
+    private fun openEditor(field: EditText) {
+        shopNameInput.setText(shopName)
+        upiIdInput.setText(upiId)
+        errorView.visibility = View.GONE
+        savedView.visibility = View.GONE
+        editorPanel.visibility = View.VISIBLE
+        field.requestFocus()
+        field.setSelection(field.text.length)
+    }
+
+    private fun refreshValues() {
+        shopNameValue.text = shopName.ifEmpty { "Not set" }
+        upiIdValue.text = upiId.ifEmpty { "Not set" }
+        qrTemplateValue.text =
+            if (qrTemplate == ScreenPePrefs.TEMPLATE_FULL_SCREEN) "Full Screen" else "Classic"
+        hideModeValue.text = if (hideMode) "On" else "Off"
+        qrTimerValue.text = if (qrAutoBackSeconds <= 0) {
+            "Never"
         } else {
-            "QR Screen Auto-Back: $qrAutoBackSeconds seconds"
+            "$qrAutoBackSeconds seconds"
         }
     }
 
@@ -133,6 +174,7 @@ class SettingsActivity : Activity() {
         shopName = name
         upiId = id
         savedView.visibility = View.VISIBLE
+        refreshValues()
     }
 
     private fun openAccessibilitySettings() {

@@ -15,10 +15,15 @@ object ScreenPePrefs {
     private const val KEY_STATIC_QR_KEYCODE = "static_qr_keycode"
     private const val KEY_DRAFT_AMOUNT = "draft_amount"
     private const val KEY_QR_AUTO_BACK_SECONDS = "qr_auto_back_seconds"
+    private const val KEY_QR_TEMPLATE = "qr_template"
     private const val KEY_HIDE_MODE = "hide_mode"
     private const val KEY_MAPPER_ACTIVE = "mapper_active"
     const val NO_MAPPING = -1
     const val DEFAULT_QR_AUTO_BACK_SECONDS = 30
+
+    /** QR screen layouts offered in Settings > Display > QR Template. */
+    const val TEMPLATE_CLASSIC = 0
+    const val TEMPLATE_FULL_SCREEN = 1
 
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -62,6 +67,11 @@ object ScreenPePrefs {
     var Context.qrAutoBackSeconds: Int
         get() = prefs(this).getInt(KEY_QR_AUTO_BACK_SECONDS, DEFAULT_QR_AUTO_BACK_SECONDS)
         set(value) = prefs(this).edit().putInt(KEY_QR_AUTO_BACK_SECONDS, value).apply()
+
+    /** Which QR screen layout to use: [TEMPLATE_CLASSIC] or [TEMPLATE_FULL_SCREEN]. */
+    var Context.qrTemplate: Int
+        get() = prefs(this).getInt(KEY_QR_TEMPLATE, TEMPLATE_CLASSIC)
+        set(value) = prefs(this).edit().putInt(KEY_QR_TEMPLATE, value).apply()
 
     /** Hide Mode: opening ScreenPe shows only the logo, no amount screen. */
     var Context.hideMode: Boolean

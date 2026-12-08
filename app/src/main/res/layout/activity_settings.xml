@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings: a header, then clearly separated section cards —
-     Shop Details, Payments, Remote Buttons, Display, About.
-     Every control keeps its original id so SettingsActivity is unchanged
-     in behaviour; only the presentation is more structured. -->
+<!-- Settings: a phone-style list, like Android phone Settings. One
+     scrolling column of slim rows grouped under small section headers.
+     Each row shows the setting name (and a short summary) on the left
+     and its current value on the right; thin dividers separate rows.
+     Rows are focusable and highlight clearly for the TV remote.
+     The shop name / UPI ID editor is a panel that opens under the
+     Shop Details rows when one of them is selected. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -13,269 +16,558 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="40dp">
+        android:paddingStart="160dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="160dp"
+        android:paddingBottom="40dp">
 
         <!-- ===== Header ===== -->
         <TextView
-            style="@style/ScreenPeTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Settings" />
+            android:text="Settings"
+            android:textColor="@color/screenpe_text_primary"
+            android:textSize="32sp"
+            android:textStyle="bold" />
 
         <TextView
-            style="@style/ScreenPeSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:text="ScreenPe — Big Screen. Bada QR. Simple Payment."
-            android:textSize="22sp" />
+            android:textColor="@color/screenpe_text_secondary"
+            android:textSize="18sp" />
 
         <!-- ===== Shop Details ===== -->
         <TextView
-            style="@style/ScreenPeSectionHeading"
+            style="@style/ScreenPeListSection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="28dp"
             android:text="SHOP DETAILS" />
 
         <LinearLayout
+            android:id="@+id/settingsShopNameRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Shop Name" />
+
+                <TextView
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Shown on the QR screen" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/settingsShopNameValue"
+                style="@style/ScreenPeRowValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:ellipsize="end"
+                android:maxWidth="320dp"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@color/screenpe_divider" />
+
+        <LinearLayout
+            android:id="@+id/settingsUpiIdRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="UPI ID" />
+
+                <TextView
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Payments go directly to this UPI ID" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/settingsUpiIdValue"
+                style="@style/ScreenPeRowValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:ellipsize="end"
+                android:maxWidth="320dp"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <!-- Editor panel: opens when the Shop Name or UPI ID row is selected. -->
+        <LinearLayout
+            android:id="@+id/settingsEditorPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:padding="28dp">
+            android:padding="20dp"
+            android:visibility="gone">
 
             <TextView
                 style="@style/ScreenPeFieldLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Shop Name" />
+                android:text="Shop Name"
+                android:textSize="17sp" />
 
             <EditText
                 android:id="@+id/settingsShopName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input"
                 android:inputType="text"
                 android:maxLines="1"
                 android:textColor="#111111"
-                android:textSize="28sp" />
+                android:textSize="22sp" />
 
             <TextView
                 style="@style/ScreenPeFieldLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="UPI ID" />
+                android:layout_marginTop="18dp"
+                android:text="UPI ID"
+                android:textSize="17sp" />
 
             <EditText
                 android:id="@+id/settingsUpiId"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input"
                 android:inputType="textEmailAddress"
                 android:maxLines="1"
                 android:textColor="#111111"
-                android:textSize="28sp" />
+                android:textSize="22sp" />
 
             <TextView
                 android:id="@+id/settingsError"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:textColor="@color/screenpe_error"
-                android:textSize="22sp"
+                android:textSize="18sp"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/settingsSaved"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:text="Saved."
                 android:textColor="@color/screenpe_accent"
-                android:textSize="22sp"
+                android:textSize="18sp"
                 android:visibility="gone" />
 
-            <Button
-                android:id="@+id/settingsSaveButton"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_button"
-                android:focusable="true"
-                android:minWidth="280dp"
-                android:text="Save Changes"
-                android:textColor="@color/screenpe_text_primary"
-                android:textSize="28sp" />
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/settingsSaveButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_button"
+                    android:focusable="true"
+                    android:minWidth="200dp"
+                    android:text="Save Changes"
+                    android:textColor="@color/screenpe_text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/settingsDoneButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/bg_button"
+                    android:focusable="true"
+                    android:minWidth="140dp"
+                    android:text="Done"
+                    android:textColor="@color/screenpe_text_primary"
+                    android:textSize="20sp" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- ===== Payments ===== -->
         <TextView
-            style="@style/ScreenPeSectionHeading"
+            style="@style/ScreenPeListSection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="28dp"
             android:text="PAYMENTS" />
 
         <LinearLayout
+            android:id="@+id/settingsStaticQrRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="28dp">
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
 
-            <Button
-                android:id="@+id/settingsStaticQrButton"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_button"
-                android:focusable="true"
-                android:text="Show Static QR Code"
-                android:textColor="@color/screenpe_text_primary"
-                android:textSize="26sp" />
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Show Static QR Code" />
+
+                <TextView
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="No fixed amount — the customer enters the amount in their own UPI app, just like a printed QR stand. You can also teach a remote button for it in the Remote Mapper." />
+            </LinearLayout>
 
             <TextView
-                style="@style/ScreenPeHint"
-                android:layout_width="match_parent"
+                style="@style/ScreenPeRowValue"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="The static QR shows your UPI ID with no fixed amount — the customer enters the amount in their own UPI app, just like a printed QR stand. You can also teach a dedicated remote button for it in the Remote Mapper." />
+                android:layout_marginStart="16dp"
+                android:text="›"
+                android:textColor="@color/screenpe_text_secondary"
+                android:textSize="26sp" />
         </LinearLayout>
 
         <!-- ===== Remote Buttons ===== -->
         <TextView
-            style="@style/ScreenPeSectionHeading"
+            style="@style/ScreenPeListSection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="28dp"
             android:text="REMOTE BUTTONS" />
 
         <LinearLayout
+            android:id="@+id/settingsMapperRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="28dp">
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
 
-            <Button
-                android:id="@+id/settingsMapperButton"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_button"
-                android:focusable="true"
-                android:text="Remote Mapper — Choose Your Remote Buttons"
-                android:textColor="@color/screenpe_text_primary"
-                android:textSize="26sp" />
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Remote Mapper" />
+
+                <TextView
+                    android:id="@+id/settingsMappedButton"
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:lineSpacingMultiplier="1.3" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/settingsMappedButton"
+                style="@style/ScreenPeRowValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:lineSpacingMultiplier="1.3"
+                android:layout_marginStart="16dp"
+                android:text="›"
                 android:textColor="@color/screenpe_text_secondary"
-                android:textSize="22sp" />
-
-            <Button
-                android:id="@+id/settingsAccessibilityButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_button"
-                android:focusable="true"
-                android:text="Open Accessibility Settings"
-                android:textColor="@color/screenpe_text_primary"
                 android:textSize="26sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@color/screenpe_divider" />
+
+        <LinearLayout
+            android:id="@+id/settingsAccessibilityRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Accessibility Settings" />
+
+                <TextView
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="To make your chosen remote buttons work from anywhere: open Accessibility Settings, go to Installed Services, select “ScreenPe Button Listener” and turn it On. You only do this once. If your TV stops listening after a restart, turn it Off and On again there." />
+            </LinearLayout>
 
             <TextView
-                style="@style/ScreenPeHint"
-                android:layout_width="match_parent"
+                style="@style/ScreenPeRowValue"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="To make your chosen remote buttons work from anywhere: open Accessibility Settings, go to Installed Services, select “ScreenPe Button Listener” and turn it On. You only do this once. If your TV stops listening after a restart, turn it Off and On again there." />
+                android:layout_marginStart="16dp"
+                android:text="›"
+                android:textColor="@color/screenpe_text_secondary"
+                android:textSize="26sp" />
         </LinearLayout>
 
         <!-- ===== Display ===== -->
         <TextView
-            style="@style/ScreenPeSectionHeading"
+            style="@style/ScreenPeListSection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="28dp"
             android:text="DISPLAY" />
 
         <LinearLayout
+            android:id="@+id/settingsQrTemplateRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="28dp">
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
 
-            <Button
-                android:id="@+id/settingsHideModeButton"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_button"
-                android:focusable="true"
-                android:text="Hide Mode: Off"
-                android:textColor="@color/screenpe_text_primary"
-                android:textSize="26sp" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                style="@style/ScreenPeHint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="When Hide Mode is On, opening ScreenPe shows only the ScreenPe logo — no amount screen. Type the amount on your remote, then press your Show QR button to show the QR. On the logo screen, press the remote's Menu key or OK button to open Settings." />
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="QR Template" />
 
-            <Button
-                android:id="@+id/settingsQrTimerButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
-                android:background="@drawable/bg_button"
-                android:focusable="true"
-                android:text="QR Screen Auto-Back: 30 seconds"
-                android:textColor="@color/screenpe_text_primary"
-                android:textSize="26sp" />
+                <TextView
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Classic shows the QR in the centre. Full Screen fills the right side of the screen with the QR, and the UPI ID is not shown as text. Press to change." />
+            </LinearLayout>
 
             <TextView
-                style="@style/ScreenPeHint"
-                android:layout_width="match_parent"
+                android:id="@+id/settingsQrTemplateValue"
+                style="@style/ScreenPeRowValue"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="After this time, the QR screen closes and ScreenPe goes to the background, so whatever was on the TV before comes back. Pressing any key while the QR is showing restarts the timer. Press this button to change the time." />
+                android:layout_marginStart="16dp"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@color/screenpe_divider" />
+
+        <LinearLayout
+            android:id="@+id/settingsHideModeRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hide Mode" />
+
+                <TextView
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Opening ScreenPe shows only the ScreenPe logo — no amount screen. Type the amount on your remote, then press your Show QR button. On the logo screen, press Menu or OK to open Settings." />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/settingsHideModeValue"
+                style="@style/ScreenPeRowValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@color/screenpe_divider" />
+
+        <LinearLayout
+            android:id="@+id/settingsQrTimerRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ScreenPeRowName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="QR Screen Auto-Back" />
+
+                <TextView
+                    style="@style/ScreenPeRowSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="After this time, the QR screen closes and ScreenPe goes to the background, so whatever was on the TV before comes back. Pressing any key while the QR is showing restarts the timer. Press to change." />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/settingsQrTimerValue"
+                style="@style/ScreenPeRowValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:singleLine="true" />
         </LinearLayout>
 
         <!-- ===== About ===== -->
         <TextView
-            style="@style/ScreenPeSectionHeading"
+            style="@style/ScreenPeListSection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="28dp"
             android:text="ABOUT" />
 
-        <LinearLayout
+        <TextView
+            style="@style/ScreenPeRowSummary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="28dp">
-
-            <TextView
-                style="@style/ScreenPeHint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="ScreenPe 2.2 — Big Screen. Bada QR. Simple Payment.\n\nScreenPe shows a UPI payment QR for the amount you enter, using your own UPI ID. The QR is made on this TV — ScreenPe works fully offline, has no account, and never receives, holds or sends your money. Payments go directly from the customer to your UPI ID.\n\nScreenPe does not confirm payments. Please check payment on your phone or soundbox, as you normally do."
-                android:textColor="@color/screenpe_text_primary"
-                android:textSize="22sp" />
-        </LinearLayout>
+            android:layout_marginTop="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="ScreenPe 2.4 — Big Screen. Bada QR. Simple Payment.\n\nScreenPe shows a UPI payment QR for the amount you enter, using your own UPI ID. The QR is made on this TV — ScreenPe works fully offline, has no account, and never receives, holds or sends your money. Payments go directly from the customer to your UPI ID.\n\nScreenPe does not confirm payments. Please check payment on your phone or soundbox, as you normally do."
+            android:textSize="16sp" />
     </LinearLayout>
 </ScrollView>

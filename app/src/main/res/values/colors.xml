@@ -8,6 +8,7 @@
     <color name="screenpe_accent">#FFC531</color>
     <color name="screenpe_error">#FF6B6B</color>
     <color name="screenpe_qr_background">#FFFFFF</color>
+    <color name="screenpe_divider">#22304A</color>
     <color name="screenpe_navy">#0F2B46</color>
     <color name="screenpe_amber">#FFB300</color>
 </resources>
