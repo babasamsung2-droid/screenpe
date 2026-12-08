@@ -440,7 +440,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Classic shows the QR in the centre. Full Screen fills the right side of the screen with the QR, and the UPI ID is not shown as text. Press to change." />
+                    android:text="Classic: QR in the centre with the UPI badge and amount beside it. Full Screen: QR fills the right side. Centre Big: QR as large as possible in the centre, amount below it. Full Screen Left: QR fills the left side. On Full Screen, Centre Big and Full Screen Left the UPI ID is not shown as text. Press to change." />
             </LinearLayout>
 
             <TextView

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QR screen, Template 4 (Full Screen Left): mirror of Template 2 —
+     the QR fills the entire LEFT side of the screen, top to bottom, as
+     large as the TV allows, with only the small white quiet zone the QR
+     bitmap itself carries. The right side (navy) shows the shop name at
+     the top, the amount in the middle at a moderate size, and the scan
+     line at the bottom. The UPI ID is never shown as text on this
+     template; it is only inside the QR. The QR image width is set in
+     QrActivity to the full screen height so the QR stays square and
+     full-height. Same view ids as activity_qr.xml. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screenpe_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/qrImage"
+            android:layout_width="100dp"
+            android:layout_height="match_parent"
+            android:background="@color/screenpe_qr_background"
+            android:contentDescription="Payment QR code" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="40dp">
+
+            <TextView
+                android:id="@+id/qrShopName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="start"
+                android:singleLine="true"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/qrAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:singleLine="true"
+                android:textColor="@color/screenpe_accent"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:text="Scan with any UPI app"
+                android:textColor="@color/screenpe_text_primary"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/qrCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/screenpe_text_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

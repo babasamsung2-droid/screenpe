@@ -24,6 +24,8 @@ object ScreenPePrefs {
     /** QR screen layouts offered in Settings > Display > QR Template. */
     const val TEMPLATE_CLASSIC = 0
     const val TEMPLATE_FULL_SCREEN = 1
+    const val TEMPLATE_CENTRE_BIG = 2
+    const val TEMPLATE_FULL_SCREEN_LEFT = 3
 
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)

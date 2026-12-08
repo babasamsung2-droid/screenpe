@@ -29,6 +29,17 @@ class SettingsActivity : Activity() {
     companion object {
         /** Choices for the QR auto-back row, in cycle order. 0 = Never. */
         private val QR_TIMER_CHOICES = intArrayOf(15, 30, 60, 0)
+
+        /** QR templates, in the order the QR Template row cycles through them. */
+        private val QR_TEMPLATE_CHOICES = intArrayOf(
+            ScreenPePrefs.TEMPLATE_CLASSIC,
+            ScreenPePrefs.TEMPLATE_FULL_SCREEN,
+            ScreenPePrefs.TEMPLATE_CENTRE_BIG,
+            ScreenPePrefs.TEMPLATE_FULL_SCREEN_LEFT
+        )
+        private val QR_TEMPLATE_NAMES = arrayOf(
+            "Classic", "Full Screen", "Centre Big", "Full Screen Left"
+        )
     }
 
     private lateinit var editorPanel: View
@@ -89,11 +100,9 @@ class SettingsActivity : Activity() {
             openAccessibilitySettings()
         }
         findViewById<View>(R.id.settingsQrTemplateRow).setOnClickListener {
-            qrTemplate = if (qrTemplate == ScreenPePrefs.TEMPLATE_FULL_SCREEN) {
-                ScreenPePrefs.TEMPLATE_CLASSIC
-            } else {
-                ScreenPePrefs.TEMPLATE_FULL_SCREEN
-            }
+            val current = QR_TEMPLATE_CHOICES.indexOf(qrTemplate)
+            val next = QR_TEMPLATE_CHOICES[(current + 1) % QR_TEMPLATE_CHOICES.size]
+            qrTemplate = next
             refreshValues()
         }
         findViewById<View>(R.id.settingsHideModeRow).setOnClickListener {
@@ -146,8 +155,9 @@ class SettingsActivity : Activity() {
     private fun refreshValues() {
         shopNameValue.text = shopName.ifEmpty { "Not set" }
         upiIdValue.text = upiId.ifEmpty { "Not set" }
+        val templateIndex = QR_TEMPLATE_CHOICES.indexOf(qrTemplate)
         qrTemplateValue.text =
-            if (qrTemplate == ScreenPePrefs.TEMPLATE_FULL_SCREEN) "Full Screen" else "Classic"
+            if (templateIndex >= 0) QR_TEMPLATE_NAMES[templateIndex] else "Classic"
         hideModeValue.text = if (hideMode) "On" else "Off"
         qrTimerValue.text = if (qrAutoBackSeconds <= 0) {
             "Never"

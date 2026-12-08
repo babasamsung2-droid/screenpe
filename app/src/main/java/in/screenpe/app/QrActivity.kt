@@ -36,9 +36,12 @@ import `in`.screenpe.app.ScreenPePrefs.upiId
  * with no fixed amount, so the customer enters the amount in their own app.
  *
  * The layout is the template chosen in Settings: Template 1 (Classic,
- * activity_qr) or Template 2 (Full Screen QR, activity_qr_fullscreen —
- * QR filling the right side of the screen full-height, details on the
- * left, and the UPI ID never shown as text).
+ * activity_qr), Template 2 (Full Screen, activity_qr_fullscreen — QR
+ * full-height on the right, details on the left), Template 3 (Centre
+ * Big, activity_qr_centre — QR as large as possible in the centre,
+ * amount below it) or Template 4 (Full Screen Left,
+ * activity_qr_fullscreen_left — mirror of Template 2). Templates 2–4
+ * never show the UPI ID as text.
  */
 class QrActivity : Activity() {
 
@@ -102,26 +105,34 @@ class QrActivity : Activity() {
             }
         }
 
-        // Two layouts, chosen in Settings > Display > QR Template. Both
-        // layouts use the same view ids, so the rest of this screen is
-        // shared. Template 2 (Full Screen) never shows the UPI ID as text.
-        val fullScreen = qrTemplate == ScreenPePrefs.TEMPLATE_FULL_SCREEN
+        // Four layouts, chosen in Settings > Display > QR Template. All
+        // use the same view ids, so the rest of this screen is shared.
+        // Templates 2, 3 and 4 never show the UPI ID as text — it is
+        // only inside the QR, exactly as on Template 1.
+        val template = qrTemplate
+        val fullScreenSide = template == ScreenPePrefs.TEMPLATE_FULL_SCREEN ||
+            template == ScreenPePrefs.TEMPLATE_FULL_SCREEN_LEFT
         setContentView(
-            if (fullScreen) R.layout.activity_qr_fullscreen else R.layout.activity_qr
+            when (template) {
+                ScreenPePrefs.TEMPLATE_FULL_SCREEN -> R.layout.activity_qr_fullscreen
+                ScreenPePrefs.TEMPLATE_FULL_SCREEN_LEFT -> R.layout.activity_qr_fullscreen_left
+                ScreenPePrefs.TEMPLATE_CENTRE_BIG -> R.layout.activity_qr_centre
+                else -> R.layout.activity_qr
+            }
         )
         countdownView = findViewById(R.id.qrCountdown)
 
         findViewById<TextView>(R.id.qrShopName).text = shopName
         val amountView = findViewById<TextView>(R.id.qrAmount)
         if (staticMode) {
-            if (fullScreen) {
-                // Static QR on Template 2: no amount area at all — the
-                // left side shows only the shop name and the scan line.
-                amountView.visibility = View.GONE
-            } else {
+            if (template == ScreenPePrefs.TEMPLATE_CLASSIC) {
                 // No fixed amount on a static QR — the customer types it.
                 amountView.text = "Any Amount"
                 amountView.textSize = 44f
+            } else {
+                // Templates 2–4 omit the amount area entirely on a
+                // static QR; only the shop name and the scan line show.
+                amountView.visibility = View.GONE
             }
         } else {
             amountView.text = QrHelper.formatAmount(amount)
@@ -131,28 +142,43 @@ class QrActivity : Activity() {
         val metrics = DisplayMetrics()
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getMetrics(metrics)
-        if (fullScreen) {
-            // The QR is a square as tall as the whole screen, sitting on
-            // the right; the left panel takes whatever width is left. The
-            // bitmap's own ZXing quiet zone is the only white border.
-            val sidePx = minOf(metrics.heightPixels, metrics.widthPixels)
-            qrImage.layoutParams = qrImage.layoutParams.apply {
-                width = sidePx
-                height = sidePx
+        val density = metrics.density
+        val heightDp = metrics.heightPixels / density
+        val widthDp = metrics.widthPixels / density
+        when {
+            fullScreenSide -> {
+                // The QR is a square as tall as the whole screen, on the
+                // right (Template 2) or the left (Template 4); the details
+                // panel takes whatever width is left. The bitmap's own
+                // ZXing quiet zone is the only white border.
+                val sidePx = minOf(metrics.heightPixels, metrics.widthPixels)
+                qrImage.layoutParams = qrImage.layoutParams.apply {
+                    width = sidePx
+                    height = sidePx
+                }
             }
-        } else {
-            // Make the QR as large as the TV allows: the height left
-            // between the shop name line and the scan line, and the width
-            // left between the UPI badge on the left and the amount area
-            // on the right.
-            val density = metrics.density
-            val heightDp = metrics.heightPixels / density
-            val widthDp = metrics.widthPixels / density
-            val qrSizeDp = minOf(heightDp - 220f, widthDp - 560f, 560f).coerceAtLeast(200f)
-            val qrSizePx = (qrSizeDp * density).toInt()
-            qrImage.layoutParams = qrImage.layoutParams.apply {
-                width = qrSizePx
-                height = qrSizePx
+            template == ScreenPePrefs.TEMPLATE_CENTRE_BIG -> {
+                // As large as fits in the centre: the screen height minus
+                // the shop name line, the amount line and the scan line,
+                // or the screen width minus the side padding.
+                val qrSizeDp = minOf(heightDp - 260f, widthDp - 80f).coerceAtLeast(200f)
+                val qrSizePx = (qrSizeDp * density).toInt()
+                qrImage.layoutParams = qrImage.layoutParams.apply {
+                    width = qrSizePx
+                    height = qrSizePx
+                }
+            }
+            else -> {
+                // Template 1 (Classic): the height left between the shop
+                // name line and the scan line, and the width left between
+                // the UPI badge on the left and the amount area on the
+                // right.
+                val qrSizeDp = minOf(heightDp - 220f, widthDp - 560f, 560f).coerceAtLeast(200f)
+                val qrSizePx = (qrSizeDp * density).toInt()
+                qrImage.layoutParams = qrImage.layoutParams.apply {
+                    width = qrSizePx
+                    height = qrSizePx
+                }
             }
         }
 
